@@ -9,6 +9,7 @@ import { readFile, writeFile, mkdir, stat } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { publicFetch } from "./netguard.mjs";
 import { normalizeState, hubList, hubTagger, cleanEvent, cleanFeed, EVENT_KINDS, httpsUrl, renameMap, renamedTo, feedKey } from "./admin.mjs";
 
 const UA = { "user-agent": "TheYappiePro/1.0 (open-source policy index; events)", accept: "*/*" };
@@ -225,7 +226,7 @@ async function collectGrants(ctx, prev) {
 async function collectFeed(ctx, feed, prev) {
   const at = new Date(ctx.now).toISOString();
   try {
-    const res = await fetch(feed.url, { headers: { ...UA, accept: "text/calendar, text/plain, */*" }, signal: AbortSignal.timeout(25000) });
+    const res = await publicFetch(feed.url, { headers: { ...UA, accept: "text/calendar, text/plain, */*" }, signal: AbortSignal.timeout(25000) }); // refuses private and internal addresses, also after a redirect
     if (!res.ok) throw new Error("HTTP " + res.status);
     const text = await boundedText(res); if (!/BEGIN:VCALENDAR/i.test(text)) throw new Error("not a calendar file");
     const events = [];

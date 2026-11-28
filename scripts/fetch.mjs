@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { XMLParser } from "fast-xml-parser";
+import { publicFetch } from "./netguard.mjs"; // fetch that refuses private and internal addresses, also after a redirect
 import { makeTagger, TAXO_PATH } from "./tag.mjs";
 import { makeEnglishCheck } from "./lang.mjs";
 import { expandYears } from "./years.mjs";
@@ -289,7 +290,16 @@ const dropLeadPhoto = (body, hero) => {
 
 // WordPress adds "The post <title> appeared first on <site>." as the last paragraph of a feed's full text. It is not part of the story, so it is removed.
 // Only the final paragraph is touched; a sentence that happens to start with "The post" earlier in the story stays.
-const dropFooter = body => String(body ?? "").replace(/\s*<p\b[^>]*>\s*(?:<(?:em|i|strong|b|span)\b[^>]*>\s*)*The post\b(?:(?!<\/p>)[\s\S])*?\bappeared first on\b(?:(?!<\/p>)[\s\S])*?<\/p>\s*$/i, "");
+// It looks only at the text after the last "<p": one pass over the end of the story. (The single pattern used before tried every paragraph and every position, and slowed down with the cube of the text's length: 32 KB took 17 seconds.)
+const FOOTER = /^<p\b[^>]*>\s*(?:<(?:em|i|strong|b|span)\b[^>]*>\s*)*The post\b[\s\S]*?\bappeared first on\b[\s\S]*?<\/p>\s*$/i;
+const dropFooter = body => {
+  const s = String(body ?? ""), low = s.toLowerCase();
+  let i = low.length;
+  while ((i = low.lastIndexOf("<p", i - 1)) >= 0 && !/[\s>/]/.test(low[i + 2] ?? "")) { /* "<pre" or "<path" is not a paragraph; keep looking */ }
+  if (i < 0) return s;
+  const tail = s.slice(i), close = tail.toLowerCase().indexOf("</p>");
+  return close === tail.toLowerCase().lastIndexOf("</p>") && FOOTER.test(tail) ? s.slice(0, i).replace(/\s+$/, "") : s;
+};
 // The site writes "AAPI", not "AANHPI", in the summaries and article text it shows (headlines stay exactly as the outlet wrote them; web addresses are left alone).
 const plainTerms = t => typeof t === "string" ? t.replace(/(?<![\/=.])\bAANHPI(s?)\b/g, "AAPI$1") : t;
 const tidyBody = (body, hero) => plainTerms(dropFooter(dropLeadPhoto(body, hero)));
@@ -319,7 +329,7 @@ const getText = (url, accept) => oneSiteAtATime(url, async () => {
   if (cooling.has(host)) throw new Error(`HTTP ${cooling.get(host)} (the site asked for a pause; not asked again in this run)`);
   let res;
   for (let k = 0; ; k++) { // a connection that fails or times out is tried once more; the error then says why (ETIMEDOUT, ECONNRESET, ...)
-    try { res = await fetch(url, { headers: { "user-agent": "TheYappiePro/1.0 (open-source news index)", ...(accept ? { accept } : {}) }, signal: AbortSignal.timeout(20000) }); break; }
+    try { res = await publicFetch(url, { headers: { "user-agent": "TheYappiePro/1.0 (open-source news index)", ...(accept ? { accept } : {}) }, signal: AbortSignal.timeout(20000) }); break; }
     catch (e) { if (k >= 1 || e?.name === "AbortError" || e?.name === "TimeoutError") throw new Error("fetch failed" + (e?.cause?.code ? " (" + e.cause.code + ")" : e?.name === "TimeoutError" ? " (timeout)" : "")); await new Promise(r => setTimeout(r, 1000 + Math.random() * 1000)); }
   }
   if (res.status === 429 || res.status === 503) cooling.set(host, res.status);

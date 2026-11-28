@@ -1,4 +1,4 @@
-// A caucus's press release on a .gov address is stored twice (a statement and a government statement). The feeds that mix kinds and the daily brief list it once; the feeds of one kind keep their copy.
+// A caucus's press release on a .gov address is stored twice (a statement and a government statement). The feeds that mix kinds list it once; the feeds of one kind keep their copy.
 // usage: node twins_test.mjs <repo> <tmp dir>
 import { execFileSync } from "node:child_process"; import { mkdirSync, rmSync, cpSync, readFileSync, writeFileSync, symlinkSync } from "node:fs";
 const REPO = process.argv[2], TMP = process.argv[3]; rmSync(TMP, { recursive: true, force: true }); mkdirSync(TMP + "/data", { recursive: true });
@@ -19,7 +19,4 @@ chk("and what it lists is the statement: the government statement's own release 
 chk("the feeds of one kind keep their copy", n("kind-statement.xml", L) === 1 && n("kind-govstmt.xml", L) === 1 && n("policy.xml", L) === 1 && n("kind-govstmt.xml", L2) === 1, [n("kind-statement.xml", L), n("kind-govstmt.xml", L), n("policy.xml", L)]);
 const latest = JSON.parse(readFileSync(TMP + "/data/latest.json", "utf8"));
 chk("the page's data still holds both copies (each tab lists its own)", latest.items.filter(i => i.u === L).length === 2, latest.items.map(i => i.id));
-execFileSync("node", [TMP + "/scripts/digest.mjs"], { cwd: TMP, stdio: "pipe", env: { ...process.env, DIGEST_NOW: "2026-11-02T14:00:00.000Z", SMTP_URL: "", DIGEST_FROM: "", DIGEST_TO: "", OUT: TMP + "/data/feed.json" } });
-const txt = readFileSync(TMP + "/data/digest/latest.txt", "utf8"), html = readFileSync(TMP + "/data/digest/latest.html", "utf8");
-chk("the daily brief lists the release once and counts it once", txt.split(L).length - 1 === 1 && html.split(`href="${L}"`).length - 1 === 1 && /^3 new stories/m.test(txt) && txt.includes(L2), txt.slice(0, 700));
 console.log(ok.every(Boolean) ? "ALL PASS" : "SOME FAILED", ok.length);

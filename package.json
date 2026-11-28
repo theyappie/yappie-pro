@@ -7,14 +7,12 @@
   "scripts": {
     "fetch": "node scripts/fetch.mjs",
     "outputs": "node scripts/build-outputs.mjs",
-    "digest": "node scripts/digest.mjs",
     "test": "bash tests/run.sh"
   },
   "engines": {
     "node": ">=20"
   },
   "dependencies": {
-    "fast-xml-parser": "^5.12.1",
-    "nodemailer": "^10.6.1"
+    "fast-xml-parser": "^5.12.1"
   }
 }

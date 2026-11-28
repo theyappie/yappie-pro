@@ -220,7 +220,7 @@ chk("unknown action is refused with 404", (() => { try { A.applyOp({}, "nope", {
   chk("feed: nothing to say gives null; a removed topic that was also renamed lists only as removed", A.feedTaxo(E.settings, TAX) === null && !("rn" in (A.feedTaxo(op(E, "topics", { list: [], builtin: { COURTS: { label: "Law", off: true } } }).state.settings, TAX) ?? {})));
   chk("feed: categories (removed and renamed)", JSON.stringify(A.feedTaxo(op(E, "newsKinds", { list: [], builtin: { community: { off: true, to: "news" }, news: { label: "General" } } }).state.settings, TAX)) === JSON.stringify({ rn: { k: { news: "General" } }, off: { k: ["community"] } }));
   const wf = A.withFeedTaxo(TAX, ft);
-  chk("feed: the RSS builder and the daily brief see the same names and omissions", !wf.topics.some(t => t.k === "COURTS") && wf.topics.find(t => t.k === "HOUSING").label === "Rent" && wf.topics.some(t => t.k === "FUN") && wf.topics.length === TAX.topics.length);
+  chk("feed: the RSS builder sees the same names and omissions", !wf.topics.some(t => t.k === "COURTS") && wf.topics.find(t => t.k === "HOUSING").label === "Rent" && wf.topics.some(t => t.k === "FUN") && wf.topics.length === TAX.topics.length);
   // the owner's hand-edits to a story: several topics
   const m1 = op(E, "edit", { id: "abc12345", patch: { t: "IMMIGRATION", tx: ["EDUCATION", "HEALTH"] }, orig: { t: "CULTURE" } });
   chk("tx: a story can have extra topics besides its main one", JSON.stringify(m1.state.edits.abc12345.tx) === '["EDUCATION","HEALTH"]' && m1.state.orig.abc12345.tx === null, JSON.stringify(m1.state));

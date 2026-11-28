@@ -1,4 +1,4 @@
-// Tagging shared by the collector, the RSS/digest builders and tests. Rules live in taxonomy.json (also read by the page and the PHP collector).
+// Tagging shared by the collector, the RSS builders and tests. Rules live in taxonomy.json (also read by the page and the PHP collector).
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 

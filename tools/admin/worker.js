@@ -1052,6 +1052,17 @@ async function revoke(env, sess, all, now) {
   await kvPut(env, "auth", { epoch: auth.epoch ?? 0, rev }, SESSION_HOURS * 3600 + 60);
 }
 
+// Sign-in events, one JSON line each, in the Worker's logs (Cloudflare: the Worker, Observability; kept 3 days on the free plan). They show guessing as it happens:
+// {"admin_event":"login_failed","attempt":3,"net":"203.0.113.0/24",...}. The password is never logged, and the address is cut to its network
+// (the first three parts of an IPv4 address, the first three groups of an IPv6 one), enough to see a pattern without keeping exactly who it was.
+function audit(req, event, extra = {}) {
+  try {
+    const ip = req.headers.get("cf-connecting-ip") ?? "", cf = req.cf ?? {};
+    const net = ip.includes(":") ? ip.split(":").slice(0, 3).join(":") + "::/48" : ip ? ip.split(".").slice(0, 3).join(".") + ".0/24" : "unknown";
+    console.log(JSON.stringify({ admin_event: event, net, country: cf.country ?? null, asn: cf.asn ?? null, colo: cf.colo ?? null, ...extra }));
+  } catch { /* a log line never stops a request */ }
+}
+
 // Five wrong passwords from one address lock that address out for 15 minutes.
 async function loginAttempt(env, ip, now) {
   const key = "rl:" + ip, rec = (await kvGet(env, key)) ?? { n: 0, first: now, until: 0 };
@@ -1062,7 +1073,7 @@ async function loginFailed(env, a, now) {
   const rec = a.rec, fresh = now - rec.first > LOCK_MINUTES * 60e3, n = fresh ? 1 : rec.n + 1, first = fresh ? now : rec.first;
   await kvPut(env, a.key, { n, first, until: n >= LOCK_AFTER ? now + LOCK_MINUTES * 60e3 : 0 }, LOCK_MINUTES * 60 * 2);
   await sleep(600);
-  return n >= LOCK_AFTER;
+  return n;
 }
 
 // ------------------------------------------------------------------ GitHub
@@ -1216,16 +1227,19 @@ async function route(req, env, ctx) {
   // log in: the only call that works without a session
   if (path === "/api/login") {
     if (method !== "POST") return fail("Method not allowed.", 405);
-    if (!sameOrigin(req)) return fail("This request did not come from the admin page.", 403);
+    if (!sameOrigin(req)) { audit(req, "login_other_site"); return fail("This request did not come from the admin page.", 403); }
     if (!passwordOk(env)) return fail("The admin password has not been set up yet.", 503);
     const ip = req.headers.get("cf-connecting-ip") ?? "unknown", a = await loginAttempt(env, ip, now);
+    if (a.locked) audit(req, "login_while_locked", { seconds_left: a.locked });
     if (a.locked) return fail(`Too many wrong passwords. Try again in ${Math.ceil(a.locked / 60)} minute${a.locked > 60 ? "s" : ""}.`, 429, { "retry-after": String(a.locked) });
     const body = await bodyJson(req);
     if (typeof body.password !== "string" || body.password.length > 500 || !(await checkPassword(env, body.password))) {
-      const locked = await loginFailed(env, a, now);
+      const n = await loginFailed(env, a, now), locked = n >= LOCK_AFTER;
+      audit(req, locked ? "lockout" : "login_failed", { attempt: n, kv: !!env.KV }); // kv:false means the count is kept by one Cloudflare server only (see the admin guide)
       return fail(locked ? `Too many wrong passwords. This address is locked out for ${LOCK_MINUTES} minutes.` : "That password is not right.", locked ? 429 : 401);
     }
     await kvDel(env, a.key);
+    audit(req, "login_ok");
     return json({ ok: true }, 200, { "set-cookie": cookieHeader(await startSession(env, now), SESSION_HOURS * 3600) });
   }
 
@@ -1235,8 +1249,8 @@ async function route(req, env, ctx) {
     if (!sameOrigin(req) || req.headers.get("x-csrf") !== sess.csrf) return fail("This request did not come from the admin page. Reload the page and try again.", 403);
   }
 
-  if (path === "/api/logout" && method === "POST") { await revoke(env, sess, false, now); return json({ ok: true }, 200, { "set-cookie": cookieHeader("", 0) }); }
-  if (path === "/api/logout-all" && method === "POST") { await revoke(env, sess, true, now); return json({ ok: true }, 200, { "set-cookie": cookieHeader("", 0) }); }
+  if (path === "/api/logout" && method === "POST") { audit(req, "logout"); await revoke(env, sess, false, now); return json({ ok: true }, 200, { "set-cookie": cookieHeader("", 0) }); }
+  if (path === "/api/logout-all" && method === "POST") { audit(req, "logout_everywhere"); await revoke(env, sess, true, now); return json({ ok: true }, 200, { "set-cookie": cookieHeader("", 0) }); }
 
   let m;
   if (method === "GET" && (m = path.match(/^\/api\/raw\/([a-z]+)$/))) {

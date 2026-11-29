@@ -50,32 +50,6 @@ URL:https://potluckasianamerica.org/event/the-fin/
 CATEGORIES:Event or webinar
 END:VEVENT
 BEGIN:VEVENT
-UID:g1ab0a1c77aa@pro.theyappie.com
-DTSTAMP:20261128T000000Z
-DTSTART;VALUE=DATE:20261128
-DTEND;VALUE=DATE:20261129
-SUMMARY:DOJ FY 2026 Invited to Apply – Model Cities Initiative (MCI)
-DESCRIPTION:Funding or fellowship deadline (Federal grant). From USDOJ-OJP
- -BJA. Closing date for applications. Opportunity O-BJA-2026-172814\, open
-  since 2026-11-17\, posted.
-URL:https://www.grants.gov/search-results-detail/364275
-CATEGORIES:Funding or fellowship deadline
-END:VEVENT
-BEGIN:VEVENT
-UID:cmt-5ca04f41efe6@pro.theyappie.com
-DTSTAMP:20261128T000000Z
-DTSTART;VALUE=DATE:20261128
-DTEND;VALUE=DATE:20261129
-SUMMARY:Notice of Proposed Information Collection Requests: IMLS Native Ha
- waiian Library Services Grant Program Notice of Funding Opportunity
-DESCRIPTION:Comment deadline (Notice). From National Foundation on the Art
- s and the Humanities / Institute of Museum and…
-URL:https://www.federalregister.gov/documents/2026/09/28/2026-19768/notice
- -of-proposed-information-collection-requests-imls-native-hawaiian-library
- -services-grant
-CATEGORIES:Comment deadline
-END:VEVENT
-BEGIN:VEVENT
 UID:g7ef36364947@pro.theyappie.com
 DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20261130
@@ -1700,6 +1674,19 @@ DESCRIPTION:Funding or fellowship deadline (Federal grant). From DOI-NPS.
  2-22\, posted.
 URL:https://www.grants.gov/search-results-detail/345083
 CATEGORIES:Funding or fellowship deadline
+END:VEVENT
+BEGIN:VEVENT
+UID:ann-saund-takes-seat-2028@pro.theyappie.com
+DTSTAMP:20280103T000000Z
+DTSTART;VALUE=DATE:20280103
+DTEND;VALUE=DATE:20280104
+SUMMARY:71st anniversary: Dalip Singh Saund takes House seat
+DESCRIPTION:Anniversary. From HISTORY (A&E Networks). Saund of California\
+ , elected in November 1956\, was sworn in as the first Asian American and
+  first Sikh elected to Congress.
+URL:https://www.history.com/this-day-in-history/dalip-singh-saund-elected-
+ to-congress
+CATEGORIES:Anniversary
 END:VEVENT
 BEGIN:VEVENT
 UID:el-dnc-sc-2028@pro.theyappie.com

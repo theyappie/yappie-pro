@@ -4,22 +4,6 @@ PRODID:-//The Yappie Pro//Comment deadlines//EN
 CALSCALE:GREGORIAN
 X-WR-CALNAME:AAPI comment deadlines
 BEGIN:VEVENT
-UID:5ca04f41efe6@yappie-pro
-DTSTAMP:20260928T120000Z
-DTSTART;VALUE=DATE:20261128
-DTEND;VALUE=DATE:20261129
-SUMMARY:Comments due: Notice of Proposed Information Collection Requests: 
- IMLS Native Hawaiian Library Services Grant Program Notice of Funding Opp
- ortunity
-URL:https://www.federalregister.gov/documents/2026/09/28/2026-19768/notice
- -of-proposed-information-collection-requests-imls-native-hawaiian-library
- -services-grant
-DESCRIPTION:Notice | National Foundation on the Arts and the Humanities / 
- Institute of Museum and Library Services\nhttps://www.federalregister.gov
- /documents/2026/09/28/2026-19768/notice-of-proposed-information-collectio
- n-requests-imls-native-hawaiian-library-services-grant
-END:VEVENT
-BEGIN:VEVENT
 UID:8f11a77aea9f@yappie-pro
 DTSTAMP:20261117T050000Z
 DTSTART;VALUE=DATE:20270119

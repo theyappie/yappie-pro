@@ -126,6 +126,23 @@ URL:https://www.grants.gov/search-results-detail/363992
 CATEGORIES:Funding or fellowship deadline
 END:VEVENT
 BEGIN:VEVENT
+UID:fce8aeda7614@pro.theyappie.com
+DTSTAMP:20261201T000000Z
+DTSTART:20261201T000000Z
+DTEND:20261201T030000Z
+SUMMARY:Catbus Collective Anime Big Band
+DESCRIPTION:Event or webinar. From Potluck Asian America. NYC’s premiere
+  anime jazz band Catbus Collective is making history by presenting NYC’
+ s first ever anime big band project! Featuring many in-demand NYC musicia
+ ns who share a collective interest in Japanese pop\, folk\, anime\, and v
+ ideo game music\, the Catbus Collective has performed at numerous anime
+ …
+LOCATION:The Cutting Room\, 44 E 32nd St.\, New York\, NY\, 10016
+URL:https://potluckasianamerica.org/event/catbus-collective-anime-big-band
+ /
+CATEGORIES:Event or webinar
+END:VEVENT
+BEGIN:VEVENT
 UID:el-ga-runoff-2026@pro.theyappie.com
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261201
@@ -174,6 +191,22 @@ DESCRIPTION:Funding or fellowship deadline (Federal grant). From HHS-CDC-H
   since 2023-09-13\, posted.
 URL:https://www.grants.gov/search-results-detail/345738
 CATEGORIES:Funding or fellowship deadline
+END:VEVENT
+BEGIN:VEVENT
+UID:fd32f994c6b9@pro.theyappie.com
+DTSTAMP:20261201T003000Z
+DTSTART:20261201T003000Z
+DTEND:20261201T020000Z
+SUMMARY:Figure Drawing Group by Gaysian Art Gang
+DESCRIPTION:Event or webinar. From Potluck Asian America. The first GAG wa
+ s a huge success and we’re officially back! November 30 doors open at 7
+ :30 PM (First pose at 8pm) Cmon Everybody – 325 Franklin Ave. (accessib
+ le to Classon Ave G station) Models: TBA GAG is creating a space that cen
+ ters POC models and artists\, but all are welcome 🖤 $15 at the door…
+LOCATION:C’mon Everybody\, 325 Franklin Ave\, Brooklyn\, NY\, 11238
+URL:https://potluckasianamerica.org/event/figure-drawing-group-by-gaysian-
+ art-gang/
+CATEGORIES:Event or webinar
 END:VEVENT
 BEGIN:VEVENT
 UID:g1902e48cd15@pro.theyappie.com

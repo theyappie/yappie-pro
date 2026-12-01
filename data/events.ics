@@ -85,6 +85,42 @@ URL:https://www.grants.gov/search-results-detail/345738
 CATEGORIES:Funding or fellowship deadline
 END:VEVENT
 BEGIN:VEVENT
+UID:f95ac6a00e9e@pro.theyappie.com
+DTSTAMP:20261201T153000Z
+DTSTART:20261201T153000Z
+DTEND:20261201T163000Z
+SUMMARY:"Healthy Mind\, Happy Aging" Mental Health Workshop
+DESCRIPTION:Event or webinar. From Potluck Asian America. We are proud to 
+ partner with Council Member @cmsusanzhuang‘s Office and the @caipa_foun
+ dation to present “Healthy Mind\, Happy Aging\,” a mental health work
+ shop led by Yuanfen Chi\, LCSW. As we grow older\, we often focus entirel
+ y on our physical health\, but what about our emotional well-being? Many
+ …
+LOCATION:Homecrest Community Services – Bensonhurst Center\, 6915 15th A
+ ve.\, Brooklyn\, NY\, 11228
+URL:https://potluckasianamerica.org/event/healthy-mind-happy-aging-mental-
+ health-workshop/
+CATEGORIES:Event or webinar
+END:VEVENT
+BEGIN:VEVENT
+UID:f5460ddeb7c3@pro.theyappie.com
+DTSTAMP:20261201T233000Z
+DTSTART:20261201T233000Z
+DTEND:20261202T023000Z
+SUMMARY:Asian American LitFest Kickoff Celebration & Fundraiser with Kundi
+ man
+DESCRIPTION:Event or webinar. From Potluck Asian America. Join Kundiman on
+  December 1st at our 2026 Asian American Literature Festival Kickoff Cele
+ bration! Kundiman will host a party to kick off the 2026 Asian American L
+ iterature Festival on December 1st from 6:30 PM–9:30 PM ET at Spring Ba
+ r in Chinatown\, Manhattan (116 Madison St). The event will…
+LOCATION:Spring (bar)\, 116 Madison Street\, New York\, NY\, 10002\, Unite
+ d States
+URL:https://potluckasianamerica.org/event/asian-american-litfest-kickoff-c
+ elebration-fundraiser-with-kundiman/
+CATEGORIES:Event or webinar
+END:VEVENT
+BEGIN:VEVENT
 UID:g1902e48cd15@pro.theyappie.com
 DTSTAMP:20261202T000000Z
 DTSTART;VALUE=DATE:20261202

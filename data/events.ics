@@ -224,6 +224,18 @@ URL:https://www.fec.gov/documents/5910/2026pdates.pdf
 CATEGORIES:Election date
 END:VEVENT
 BEGIN:VEVENT
+UID:gc0b78c956c7@pro.theyappie.com
+DTSTAMP:20261215T000000Z
+DTSTART;VALUE=DATE:20261215
+DTEND;VALUE=DATE:20261216
+SUMMARY:BJA FY26 State Criminal Alien Assistance Program (SCAAP)
+DESCRIPTION:Funding or fellowship deadline (Federal grant). From USDOJ-OJP
+ -BJA. Closing date for applications. Opportunity O-BJA-2026-172810\, open
+  since 2026-11-05\, posted.
+URL:https://www.grants.gov/search-results-detail/364224
+CATEGORIES:Funding or fellowship deadline
+END:VEVENT
+BEGIN:VEVENT
 UID:ann-magnuson-act-2026@pro.theyappie.com
 DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20261217
@@ -365,6 +377,19 @@ URL:https://www.grants.gov/search-results-detail/358373
 CATEGORIES:Funding or fellowship deadline
 END:VEVENT
 BEGIN:VEVENT
+UID:gac422fce354@pro.theyappie.com
+DTSTAMP:20270108T000000Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:Cooperative Agreement for affiliated Partner with Rocky Mountain C
+ ooperative Ecosystem Studies Unit
+DESCRIPTION:Funding or fellowship deadline (Federal grant). From DOI-USGS1
+ . Closing date for applications. Opportunity G27AS00041\, open since 2026
+ -11-24\, posted.
+URL:https://www.grants.gov/search-results-detail/364305
+CATEGORIES:Funding or fellowship deadline
+END:VEVENT
+BEGIN:VEVENT
 UID:g36b59b7b1f9@pro.theyappie.com
 DTSTAMP:20270111T000000Z
 DTSTART;VALUE=DATE:20270111
@@ -399,6 +424,18 @@ DESCRIPTION:Funding or fellowship deadline (Federal grant). From NSF. Clos
  ing date for applications. Opportunity 21-595\, open since 2021-06-24\, p
  osted.
 URL:https://www.grants.gov/search-results-detail/334326
+CATEGORIES:Funding or fellowship deadline
+END:VEVENT
+BEGIN:VEVENT
+UID:g4d45e49d5c1@pro.theyappie.com
+DTSTAMP:20270112T000000Z
+DTSTART;VALUE=DATE:20270112
+DTEND;VALUE=DATE:20270113
+SUMMARY:Genesis Mission Graduate Fellowship Pilot
+DESCRIPTION:Funding or fellowship deadline (Federal grant). From PAMS-SC. 
+ Closing date for applications. Opportunity DE-FOA-0003673\, open since 20
+ 26-10-08\, posted.
+URL:https://www.grants.gov/search-results-detail/364033
 CATEGORIES:Funding or fellowship deadline
 END:VEVENT
 BEGIN:VEVENT
@@ -1022,6 +1059,18 @@ URL:https://elect.ky.gov/Resources/Documents/2027%20Election%20Calendar.pd
 CATEGORIES:Election date
 END:VEVENT
 BEGIN:VEVENT
+UID:g884a3a974dc@pro.theyappie.com
+DTSTAMP:20270518T000000Z
+DTSTART;VALUE=DATE:20270518
+DTEND;VALUE=DATE:20270519
+SUMMARY:National Science Foundation Translation to Practice (NSF TTP)
+DESCRIPTION:Funding or fellowship deadline (Federal grant). From NSF. Clos
+ ing date for applications. Opportunity 25-540\, open since 2025-07-09\, p
+ osted.
+URL:https://www.grants.gov/search-results-detail/359966
+CATEGORIES:Funding or fellowship deadline
+END:VEVENT
+BEGIN:VEVENT
 UID:ann-covid-19-hate-crimes-act-2027@pro.theyappie.com
 DTSTAMP:20270520T000000Z
 DTSTART;VALUE=DATE:20270520
@@ -1393,6 +1442,19 @@ DESCRIPTION:Anniversary. From immigrationhistory.org. Married Women's Inde
  s.
 URL:https://immigrationhistory.org/item/cable-act/
 CATEGORIES:Anniversary
+END:VEVENT
+BEGIN:VEVENT
+UID:gf33ccf1bdf6@pro.theyappie.com
+DTSTAMP:20270930T000000Z
+DTSTART;VALUE=DATE:20270930
+DTEND;VALUE=DATE:20271001
+SUMMARY:FY 2027 Continuation of Solicitation for the Office of Science Fin
+ ancial Assistance Program
+DESCRIPTION:Funding or fellowship deadline (Federal grant). From PAMS-SC. 
+ Closing date for applications. Opportunity DE-FOA-0003665\, open since 20
+ 26-09-30\, posted.
+URL:https://www.grants.gov/search-results-detail/363993
+CATEGORIES:Funding or fellowship deadline
 END:VEVENT
 BEGIN:VEVENT
 UID:obs-filipino-american-history-month-2027@pro.theyappie.com

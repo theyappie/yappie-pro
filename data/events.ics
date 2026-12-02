@@ -80,23 +80,6 @@ URL:https://aapip.org/calendar-event/nyc-chapter-holiday-gathering/
 CATEGORIES:Event or webinar
 END:VEVENT
 BEGIN:VEVENT
-UID:f66055df8536@pro.theyappie.com
-DTSTAMP:20261203T010000Z
-DTSTART:20261203T010000Z
-DTEND:20261203T040000Z
-SUMMARY:REAL-ASIAN-SHIPS: The Dating Show For Asian Americans
-DESCRIPTION:Event or webinar. From Potluck Asian America. Real contestants
-  vie for a chance at love (and the audience makes the match) in the world
- ’s only Asian American dating show! Join comedians Mic Nguyen and Jenny
-  Arimoto as they host REAL-ASIAN-SHIPS\, the world’s only Asian America
- n dating show. Here\, contestants will compete for a shot at love…
-LOCATION:littlefield\, 635 Sackett St\, Brooklyn\, NY\, 11217\, United Sta
- tes
-URL:https://potluckasianamerica.org/event/real-asian-ships-the-dating-show
- -for-asian-americans-3/
-CATEGORIES:Event or webinar
-END:VEVENT
-BEGIN:VEVENT
 UID:g80a5b5d24db@pro.theyappie.com
 DTSTAMP:20261207T000000Z
 DTSTART;VALUE=DATE:20261207

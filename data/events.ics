@@ -48,6 +48,23 @@ URL:https://www.grants.gov/search-results-detail/364193
 CATEGORIES:Funding or fellowship deadline
 END:VEVENT
 BEGIN:VEVENT
+UID:f1c595b24d1f@pro.theyappie.com
+DTSTAMP:20261202T230000Z
+DTSTART:20261202T230000Z
+DTEND:20261203T020000Z
+SUMMARY:Holiday Mahjong Night
+DESCRIPTION:Event or webinar. From Potluck Asian America. Celebrate the se
+ ason with tiles\, laughter\, and good company! Join instructor Theresa Ho
+ ng of Dragons Den Mahjong Social Club for a festive evening of Taiwanese 
+ and Hong Kong mahjong. Whether you’re a seasoned player\, a casual enth
+ usiast\, or a complete beginner\, there’s a seat for you at the table
+ …
+LOCATION:Museum of Chinese in America (MOCA)\, 215 Centre Street\, New Yor
+ k\, NY\, 10013
+URL:https://potluckasianamerica.org/event/holiday-mahjong-night/
+CATEGORIES:Event or webinar
+END:VEVENT
+BEGIN:VEVENT
 UID:f97a71c3d6d0@pro.theyappie.com
 DTSTAMP:20261202T230000Z
 DTSTART:20261202T230000Z
@@ -60,6 +77,23 @@ DESCRIPTION:Event or webinar. From AAPIP (Asian Americans / Pacific Island
  avy times for many of us\, we are reminded of the importance of gathering
   in community\, finding moments…
 URL:https://aapip.org/calendar-event/nyc-chapter-holiday-gathering/
+CATEGORIES:Event or webinar
+END:VEVENT
+BEGIN:VEVENT
+UID:f66055df8536@pro.theyappie.com
+DTSTAMP:20261203T010000Z
+DTSTART:20261203T010000Z
+DTEND:20261203T040000Z
+SUMMARY:REAL-ASIAN-SHIPS: The Dating Show For Asian Americans
+DESCRIPTION:Event or webinar. From Potluck Asian America. Real contestants
+  vie for a chance at love (and the audience makes the match) in the world
+ ’s only Asian American dating show! Join comedians Mic Nguyen and Jenny
+  Arimoto as they host REAL-ASIAN-SHIPS\, the world’s only Asian America
+ n dating show. Here\, contestants will compete for a shot at love…
+LOCATION:littlefield\, 635 Sackett St\, Brooklyn\, NY\, 11217\, United Sta
+ tes
+URL:https://potluckasianamerica.org/event/real-asian-ships-the-dating-show
+ -for-asian-americans-3/
 CATEGORIES:Event or webinar
 END:VEVENT
 BEGIN:VEVENT

@@ -162,6 +162,18 @@ URL:https://www.congress.gov/118/bills/sres506/BILLS-118sres506is.htm
 CATEGORIES:Anniversary
 END:VEVENT
 BEGIN:VEVENT
+UID:gfa670ce91df@pro.theyappie.com
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20261218
+SUMMARY:The Genesis Mission: Transforming Science and Energy with AI
+DESCRIPTION:Funding or fellowship deadline (Federal grant). From PAMS-SC. 
+ Closing date for applications. Opportunity DE-FOA-0003612\, open since 20
+ 26-03-17\, posted.
+URL:https://www.grants.gov/search-results-detail/361526
+CATEGORIES:Funding or fellowship deadline
+END:VEVENT
+BEGIN:VEVENT
 UID:g34f19c6ad95@pro.theyappie.com
 DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20261217

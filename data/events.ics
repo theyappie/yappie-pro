@@ -35,56 +35,6 @@ URL:https://potluckasianamerica.org/event/lea-salonga/
 CATEGORIES:Event or webinar
 END:VEVENT
 BEGIN:VEVENT
-UID:el-ga-runoff-2026@pro.theyappie.com
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261201
-DTEND;VALUE=DATE:20261202
-SUMMARY:Georgia general election runoff
-DESCRIPTION:Election date. From Georgia.gov (State of Georgia). Georgia.go
- v lists Dec. 1\, 2026 as the General Election Runoff\, with polls open 7 
- a.m. to 7 p.m.
-URL:https://georgia.gov/node/34081
-CATEGORIES:Election date
-END:VEVENT
-BEGIN:VEVENT
-UID:g72c1d1aab58@pro.theyappie.com
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261201
-DTEND;VALUE=DATE:20261202
-SUMMARY:John H. Prescott Marine Mammal Rescue Assistance Grant
-DESCRIPTION:Funding or fellowship deadline (Federal grant). From DOC-DOCNO
- AAERA. Closing date for applications. Opportunity NOAA-NMFS-PRPO-2026-318
- 63\, open since 2026-09-23\, posted.
-URL:https://www.grants.gov/search-results-detail/363929
-CATEGORIES:Funding or fellowship deadline
-END:VEVENT
-BEGIN:VEVENT
-UID:el-ms-runoff-2026@pro.theyappie.com
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261201
-DTEND;VALUE=DATE:20261202
-SUMMARY:Mississippi general election runoff
-DESCRIPTION:Election date. From Mississippi Secretary of State. The Missis
- sippi Secretary of State's 2026 calendar lists Dec. 1\, 2026 as the Gener
- al Runoff Election.
-URL:https://www.sos.ms.gov/sites/default/files/publications/Election%20Cal
- endar_2026.pdf
-CATEGORIES:Election date
-END:VEVENT
-BEGIN:VEVENT
-UID:g6b8bb53243b@pro.theyappie.com
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261201
-DTEND;VALUE=DATE:20261202
-SUMMARY:National Center for Construction Safety and Health Research and Tr
- anslation (U54)
-DESCRIPTION:Funding or fellowship deadline (Federal grant). From HHS-CDC-H
- HSCDCERA. Closing date for applications. Opportunity RFA-OH-24-001\, open
-  since 2023-09-13\, posted.
-URL:https://www.grants.gov/search-results-detail/345738
-CATEGORIES:Funding or fellowship deadline
-END:VEVENT
-BEGIN:VEVENT
 UID:f5460ddeb7c3@pro.theyappie.com
 DTSTAMP:20261201T233000Z
 DTSTART:20261201T233000Z

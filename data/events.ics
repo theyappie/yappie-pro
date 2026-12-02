@@ -839,18 +839,6 @@ URL:https://www.law.cornell.edu/supremecourt/text/169/649
 CATEGORIES:Anniversary
 END:VEVENT
 BEGIN:VEVENT
-UID:gc09b5e42318@pro.theyappie.com
-DTSTAMP:20270331T000000Z
-DTSTART;VALUE=DATE:20270331
-DTEND;VALUE=DATE:20270401
-SUMMARY:UNITED STATES MILITARY ACADEMY Broad Agency Announcement
-DESCRIPTION:Funding or fellowship deadline (Federal grant). From DOD-AMC. 
- Closing date for applications. Opportunity W911NF-20-S-0008\, open since 
- 2020-04-01\, posted.
-URL:https://www.grants.gov/search-results-detail/325932
-CATEGORIES:Funding or fellowship deadline
-END:VEVENT
-BEGIN:VEVENT
 UID:obs-songkran-sea-new-year-2027@pro.theyappie.com
 DTSTAMP:20270413T000000Z
 DTSTART;VALUE=DATE:20270413

@@ -118,6 +118,20 @@ URL:https://www.grants.gov/search-results-detail/361418
 CATEGORIES:Funding or fellowship deadline
 END:VEVENT
 BEGIN:VEVENT
+UID:g402cb7a0076@pro.theyappie.com
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20261209
+DTEND;VALUE=DATE:20261210
+SUMMARY:BJA FY 2026 Bridging Immigration-Related Deficits Experienced Nati
+ onwide Program: Memphis Safe Initiative Invitation to Apply (Tennessee Bu
+ reau of…
+DESCRIPTION:Funding or fellowship deadline (Federal grant). From USDOJ-OJP
+ -BJA. Closing date for applications. Opportunity O-BJA-2026-172834\, open
+  since 2026-12-03\, posted.
+URL:https://www.grants.gov/search-results-detail/364342
+CATEGORIES:Funding or fellowship deadline
+END:VEVENT
+BEGIN:VEVENT
 UID:g9b1bed32ca4@pro.theyappie.com
 DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20261211
@@ -740,6 +754,19 @@ DESCRIPTION:Funding or fellowship deadline (Federal grant). From NSF. Clos
  ing date for applications. Opportunity 26-510\, open since 2026-11-12\, p
  osted.
 URL:https://www.grants.gov/search-results-detail/364255
+CATEGORIES:Funding or fellowship deadline
+END:VEVENT
+BEGIN:VEVENT
+UID:g2d467945462@pro.theyappie.com
+DTSTAMP:20270305T000000Z
+DTSTART;VALUE=DATE:20270305
+DTEND;VALUE=DATE:20270306
+SUMMARY:Tribal Maternal\, Infant\, and Early Childhood Home Visiting Progr
+ am: Development and Implementation Grants
+DESCRIPTION:Funding or fellowship deadline (Federal grant). From HHS-ACF. 
+ Closing date for applications. Opportunity HHS-2027-ACF-ECD-TH-0003\, ope
+ n since 2026-12-03\, posted.
+URL:https://www.grants.gov/search-results-detail/363222
 CATEGORIES:Funding or fellowship deadline
 END:VEVENT
 BEGIN:VEVENT

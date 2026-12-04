@@ -320,6 +320,18 @@ URL:https://www.grants.gov/search-results-detail/358373
 CATEGORIES:Funding or fellowship deadline
 END:VEVENT
 BEGIN:VEVENT
+UID:g51c0be8f72c@pro.theyappie.com
+DTSTAMP:20270108T000000Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:Annual Program Statement (APS) for Fiscal Year 2027
+DESCRIPTION:Funding or fellowship deadline (Federal grant). From DOS-TUN. 
+ Closing date for applications. Opportunity PDS-TUNIS-FY2027-01\, open sin
+ ce 2026-12-04\, posted.
+URL:https://www.grants.gov/search-results-detail/364343
+CATEGORIES:Funding or fellowship deadline
+END:VEVENT
+BEGIN:VEVENT
 UID:gac422fce354@pro.theyappie.com
 DTSTAMP:20270108T000000Z
 DTSTART;VALUE=DATE:20270108
@@ -1001,18 +1013,6 @@ DESCRIPTION:Election date. From Kentucky State Board of Elections. Kentuck
 URL:https://elect.ky.gov/Resources/Documents/2027%20Election%20Calendar.pd
  f
 CATEGORIES:Election date
-END:VEVENT
-BEGIN:VEVENT
-UID:g884a3a974dc@pro.theyappie.com
-DTSTAMP:20270518T000000Z
-DTSTART;VALUE=DATE:20270518
-DTEND;VALUE=DATE:20270519
-SUMMARY:National Science Foundation Translation to Practice (NSF TTP)
-DESCRIPTION:Funding or fellowship deadline (Federal grant). From NSF. Clos
- ing date for applications. Opportunity 25-540\, open since 2025-07-09\, p
- osted.
-URL:https://www.grants.gov/search-results-detail/359966
-CATEGORIES:Funding or fellowship deadline
 END:VEVENT
 BEGIN:VEVENT
 UID:ann-covid-19-hate-crimes-act-2027@pro.theyappie.com

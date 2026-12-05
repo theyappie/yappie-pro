@@ -50,6 +50,23 @@ URL:https://potluckasianamerica.org/event/saigon/
 CATEGORIES:Event or webinar
 END:VEVENT
 BEGIN:VEVENT
+UID:fd739a04fafd@pro.theyappie.com
+DTSTAMP:20261205T000000Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261206
+SUMMARY:Noche Bakla
+DESCRIPTION:Event or webinar. From Potluck Asian America. Get ready for Ba
+ rkada NYC’s biggest event yet: Noche Bakla! ✨ To celebrate 7 years of
+  community\, culture\, empowerment\, and queer Filipino joy\, we invite y
+ ou to our landmark anniversary celebration. 🗓️ When: Saturday\, Dece
+ mber 5th | Doors at 5:00 PM 📍 Where: Boxer’s Hell’s Kitchen\, NYC 
+ We…
+LOCATION:Boxer’s Hell’s Kitchen\, 735 9th Ave\, New York\, New York\, 
+ 10019
+URL:https://potluckasianamerica.org/event/noche-bakla/
+CATEGORIES:Event or webinar
+END:VEVENT
+BEGIN:VEVENT
 UID:g80a5b5d24db@pro.theyappie.com
 DTSTAMP:20261207T000000Z
 DTSTART;VALUE=DATE:20261207

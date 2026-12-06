@@ -50,6 +50,22 @@ URL:https://potluckasianamerica.org/event/saigon/
 CATEGORIES:Event or webinar
 END:VEVENT
 BEGIN:VEVENT
+UID:fec960b4264e@pro.theyappie.com
+DTSTAMP:20261205T000000Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261207
+SUMMARY:5th Annual Apex Holiday Market
+DESCRIPTION:Event or webinar. From Potluck Asian America. Cross off your e
+ ntire holiday gift list in one weekend and make every purchase count 🎁
+ ✨ The 5th Annual Apex Holiday Market is back at @pigbeachqueens! ❄️
+  Shop 40+ AAPI-owned brands in one weekend 🤝 Why you can’t miss it: 
+ 🛍️ 40+ Curated AAPI Brands: Art\, fashion\, home decor\, lifestyle\,
+  and…
+LOCATION:Pig Beach BBQ Queens\, 35-37 36th St\, Queens\, NY\, 11106
+URL:https://potluckasianamerica.org/event/5th-annual-apex-holiday-market/
+CATEGORIES:Event or webinar
+END:VEVENT
+BEGIN:VEVENT
 UID:g80a5b5d24db@pro.theyappie.com
 DTSTAMP:20261207T000000Z
 DTSTART;VALUE=DATE:20261207

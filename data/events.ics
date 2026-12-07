@@ -35,6 +35,21 @@ URL:https://potluckasianamerica.org/event/saigon/
 CATEGORIES:Event or webinar
 END:VEVENT
 BEGIN:VEVENT
+UID:fce853b92bfa@pro.theyappie.com
+DTSTAMP:20261205T000000Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261217
+SUMMARY:Terrarium
+DESCRIPTION:Event or webinar. From Potluck Asian America. Terrarium\, a on
+ e-act play by playwright Yide Cai\, will have its New York production as 
+ part of the Winter 2026 Gene Frankel Theatre Festival (November 30–Dece
+ mber 20). The production is directed by Sissi Xiqian Chen and produced by
+  Maryclare Ramirez and Abriela Rodriguez. It plays in Block 4 at…
+LOCATION:Gene Frankel Theatre\, 24 Bond St\, New York\, NY\, 10012
+URL:https://potluckasianamerica.org/event/terrarium/
+CATEGORIES:Event or webinar
+END:VEVENT
+BEGIN:VEVENT
 UID:g80a5b5d24db@pro.theyappie.com
 DTSTAMP:20261207T000000Z
 DTSTART;VALUE=DATE:20261207
@@ -71,6 +86,24 @@ DESCRIPTION:Funding or fellowship deadline (Federal grant). From USDA-RBCS
  nce 2026-09-08\, posted.
 URL:https://www.grants.gov/search-results-detail/363804
 CATEGORIES:Funding or fellowship deadline
+END:VEVENT
+BEGIN:VEVENT
+UID:f2245c3657c9@pro.theyappie.com
+DTSTAMP:20261207T233000Z
+DTSTART:20261207T233000Z
+DTEND:20261208T003000Z
+SUMMARY:One More Once: Staged Readings of Short Play Improvements
+DESCRIPTION:Event or webinar. From Potluck Asian America. “April in Pari
+ s” was one of the biggest hits by Basie’s New Testament band- The tri
+ ck ending and Basie drily ordering “One more time!” and “One more o
+ nce!” were what made it popular. Free Admission. But seating is limited
+ . You must RSVP (stating also if you are bringing anyone with you) to One
+ …
+LOCATION:Open Jar Studios\, 1601 Broadway (11th flr)\, New York\, NY\, 100
+ 19\, United States
+URL:https://potluckasianamerica.org/event/one-more-once-staged-readings-of
+ -short-play-improvements/
+CATEGORIES:Event or webinar
 END:VEVENT
 BEGIN:VEVENT
 UID:g7522a62956d@pro.theyappie.com

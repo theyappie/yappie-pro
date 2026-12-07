@@ -157,18 +157,6 @@ URL:https://www.fec.gov/documents/5910/2026pdates.pdf
 CATEGORIES:Election date
 END:VEVENT
 BEGIN:VEVENT
-UID:gc0b78c956c7@pro.theyappie.com
-DTSTAMP:20261215T000000Z
-DTSTART;VALUE=DATE:20261215
-DTEND;VALUE=DATE:20261216
-SUMMARY:BJA FY26 State Criminal Alien Assistance Program (SCAAP)
-DESCRIPTION:Funding or fellowship deadline (Federal grant). From USDOJ-OJP
- -BJA. Closing date for applications. Opportunity O-BJA-2026-172810\, open
-  since 2026-11-05\, posted.
-URL:https://www.grants.gov/search-results-detail/364224
-CATEGORIES:Funding or fellowship deadline
-END:VEVENT
-BEGIN:VEVENT
 UID:ann-magnuson-act-2026@pro.theyappie.com
 DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20261217
@@ -331,19 +319,6 @@ DESCRIPTION:Funding or fellowship deadline (Federal grant). From DOS-TUN.
  Closing date for applications. Opportunity PDS-TUNIS-FY2027-01\, open sin
  ce 2026-12-04\, posted.
 URL:https://www.grants.gov/search-results-detail/364343
-CATEGORIES:Funding or fellowship deadline
-END:VEVENT
-BEGIN:VEVENT
-UID:gac422fce354@pro.theyappie.com
-DTSTAMP:20270108T000000Z
-DTSTART;VALUE=DATE:20270108
-DTEND;VALUE=DATE:20270109
-SUMMARY:Cooperative Agreement for affiliated Partner with Rocky Mountain C
- ooperative Ecosystem Studies Unit
-DESCRIPTION:Funding or fellowship deadline (Federal grant). From DOI-USGS1
- . Closing date for applications. Opportunity G27AS00041\, open since 2026
- -11-24\, posted.
-URL:https://www.grants.gov/search-results-detail/364305
 CATEGORIES:Funding or fellowship deadline
 END:VEVENT
 BEGIN:VEVENT
@@ -780,6 +755,18 @@ DESCRIPTION:Funding or fellowship deadline (Federal grant). From HHS-ACF.
  Closing date for applications. Opportunity HHS-2027-ACF-ECD-TH-0003\, ope
  n since 2026-12-03\, posted.
 URL:https://www.grants.gov/search-results-detail/363222
+CATEGORIES:Funding or fellowship deadline
+END:VEVENT
+BEGIN:VEVENT
+UID:g5e81bbd3de9@pro.theyappie.com
+DTSTAMP:20270313T000000Z
+DTSTART;VALUE=DATE:20270313
+DTEND;VALUE=DATE:20270314
+SUMMARY:F27AS00018 Sea Duck Joint Venture FY27 Competitive Grants
+DESCRIPTION:Funding or fellowship deadline (Federal grant). From DOI-FWS. 
+ Closing date for applications. Opportunity F27AS00018\, open since 2026-1
+ 2-07\, posted.
+URL:https://www.grants.gov/search-results-detail/364351
 CATEGORIES:Funding or fellowship deadline
 END:VEVENT
 BEGIN:VEVENT

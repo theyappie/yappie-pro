@@ -259,6 +259,19 @@ URL:https://www.grants.gov/search-results-detail/364231
 CATEGORIES:Funding or fellowship deadline
 END:VEVENT
 BEGIN:VEVENT
+UID:g8adb732bd11@pro.theyappie.com
+DTSTAMP:20270107T000000Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:Intervention Research to Improve Native American Health (R01 Clini
+ cal Trial Optional)
+DESCRIPTION:Funding or fellowship deadline (Federal grant). From HHS-NIH11
+ . Closing date for applications. Opportunity PAR-25-379\, open since 2025
+ -01-22\, posted.
+URL:https://www.grants.gov/search-results-detail/358375
+CATEGORIES:Funding or fellowship deadline
+END:VEVENT
+BEGIN:VEVENT
 UID:gef7ed035584@pro.theyappie.com
 DTSTAMP:20270107T000000Z
 DTSTART;VALUE=DATE:20270107
@@ -281,6 +294,19 @@ DESCRIPTION:Funding or fellowship deadline (Federal grant). From DOS-TUN.
  Closing date for applications. Opportunity PDS-TUNIS-FY2027-01\, open sin
  ce 2026-12-04\, posted.
 URL:https://www.grants.gov/search-results-detail/364343
+CATEGORIES:Funding or fellowship deadline
+END:VEVENT
+BEGIN:VEVENT
+UID:gac422fce354@pro.theyappie.com
+DTSTAMP:20270108T000000Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:Cooperative Agreement for affiliated Partner with Rocky Mountain C
+ ooperative Ecosystem Studies Unit
+DESCRIPTION:Funding or fellowship deadline (Federal grant). From DOI-USGS1
+ . Closing date for applications. Opportunity G27AS00041\, open since 2026
+ -11-24\, posted.
+URL:https://www.grants.gov/search-results-detail/364305
 CATEGORIES:Funding or fellowship deadline
 END:VEVENT
 BEGIN:VEVENT
@@ -796,6 +822,19 @@ DESCRIPTION:Anniversary. From Legal Information Institute\, Cornell Law Sc
  itizenship coverage.
 URL:https://www.law.cornell.edu/supremecourt/text/169/649
 CATEGORIES:Anniversary
+END:VEVENT
+BEGIN:VEVENT
+UID:g92f7cd507b7@pro.theyappie.com
+DTSTAMP:20270409T000000Z
+DTSTART;VALUE=DATE:20270409
+DTEND;VALUE=DATE:20270410
+SUMMARY:Fiscal Year (FY) 2027 AmeriCorps State and National Native Nations
+  Grants
+DESCRIPTION:Funding or fellowship deadline (Federal grant). From AC. Closi
+ ng date for applications. Opportunity AC-12-04-2026\, open since 2026-12-
+ 04\, posted.
+URL:https://www.grants.gov/search-results-detail/364241
+CATEGORIES:Funding or fellowship deadline
 END:VEVENT
 BEGIN:VEVENT
 UID:obs-songkran-sea-new-year-2027@pro.theyappie.com

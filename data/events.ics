@@ -63,6 +63,24 @@ URL:https://www.grants.gov/search-results-detail/361418
 CATEGORIES:Funding or fellowship deadline
 END:VEVENT
 BEGIN:VEVENT
+UID:f00903307261@pro.theyappie.com
+DTSTAMP:20261208T150000Z
+DTSTART:20261208T150000Z
+DTEND:20261208T163000Z
+SUMMARY:Know Your Rights Workshop: Applying for Fee Waiver (Mandarin & Can
+ tonese)
+DESCRIPTION:Event or webinar. From Potluck Asian America. Join us for a fr
+ ee workshop in Mandarin Chinese and Cantonese to learn how to apply to wa
+ ive immigration filing fees! AAFE and Renaissance @redcnyc are hosting th
+ e workshop at Homecrest Community Services Center in Bensonhurst\, Brookl
+ yn. This is the third and final part of our Know Your Rights…
+LOCATION:Homecrest Community Services\, 1409 West 7th St\, Brooklyn\, NY\,
+  11204
+URL:https://potluckasianamerica.org/event/know-your-rights-workshop-applyi
+ ng-for-fee-waiver/
+CATEGORIES:Event or webinar
+END:VEVENT
+BEGIN:VEVENT
 UID:g402cb7a0076@pro.theyappie.com
 DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261209

@@ -64,6 +64,23 @@ URL:https://www.grants.gov/search-results-detail/364342
 CATEGORIES:Funding or fellowship deadline
 END:VEVENT
 BEGIN:VEVENT
+UID:fc870322f377@pro.theyappie.com
+DTSTAMP:20261209T013000Z
+DTSTART:20261209T013000Z
+DTEND:20261209T030000Z
+SUMMARY:Rice & Spice All Asian Women Comedy Show
+DESCRIPTION:Event or webinar. From Potluck Asian America. Ending the year 
+ with a lineup of loud\, funny and spicy Asian women! Featuring Jocelyn Ch
+ ia (Comedy Central)\, Esther Chen (HBO)\, Elisha Tan (Edinburgh Fringe) a
+ nd more\, hosted by founder Katy Lau. Come for the laughs and stay for th
+ e post-show hang!
+LOCATION:Broadway Comedy Club\, 318 West 53rd Street\, New York\, NY\, 100
+ 19\, United States
+URL:https://potluckasianamerica.org/event/rice-spice-all-asian-women-comed
+ y-show/
+CATEGORIES:Event or webinar
+END:VEVENT
+BEGIN:VEVENT
 UID:g9b1bed32ca4@pro.theyappie.com
 DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20261211

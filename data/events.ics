@@ -50,19 +50,6 @@ URL:https://potluckasianamerica.org/event/terrarium/
 CATEGORIES:Event or webinar
 END:VEVENT
 BEGIN:VEVENT
-UID:g7522a62956d@pro.theyappie.com
-DTSTAMP:20261208T000000Z
-DTSTART;VALUE=DATE:20261208
-DTEND;VALUE=DATE:20261209
-SUMMARY:Great Lakes Restoration Initiative: Community Forest and Open Spac
- e Conservation Program
-DESCRIPTION:Funding or fellowship deadline (Federal grant). From USDA-FS. 
- Closing date for applications. Opportunity USDA-FS-2026-GLRI-CFP\, open s
- ince 2026-07-22\, posted.
-URL:https://www.grants.gov/search-results-detail/361418
-CATEGORIES:Funding or fellowship deadline
-END:VEVENT
-BEGIN:VEVENT
 UID:g402cb7a0076@pro.theyappie.com
 DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261209
@@ -1634,6 +1621,20 @@ DESCRIPTION:Anniversary. From HISTORY (A&E Networks). Patsy Mink of Hawaii
 URL:https://history.com/this-day-in-history/january-4/patsy-mink-sworn-in-
  first-asian-american-woman-of-color-in-congress
 CATEGORIES:Anniversary
+END:VEVENT
+BEGIN:VEVENT
+UID:obs-korean-american-day-2028@pro.theyappie.com
+DTSTAMP:20280113T000000Z
+DTSTART;VALUE=DATE:20280113
+DTEND;VALUE=DATE:20280114
+SUMMARY:Korean American Day
+DESCRIPTION:Observance. From Congressional Asian Pacific American Caucus. 
+ Marks the January 13\, 1903 arrival of the first Korean immigrants in Haw
+ aii\; recognized by House resolutions and state proclamations and a hook 
+ for Korean American history content.
+URL:https://capac.house.gov/press-release/chair-meng-co-leads-bipartisan-h
+ ouse-resolution-honoring-korean-american-day
+CATEGORIES:Observance
 END:VEVENT
 BEGIN:VEVENT
 UID:el-dnc-sc-2028@pro.theyappie.com

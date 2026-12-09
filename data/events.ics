@@ -50,6 +50,21 @@ URL:https://potluckasianamerica.org/event/terrarium/
 CATEGORIES:Event or webinar
 END:VEVENT
 BEGIN:VEVENT
+UID:f469c7f3af41@pro.theyappie.com
+DTSTAMP:20261208T223000Z
+DTSTART:20261208T223000Z
+DTEND:20261209T013000Z
+SUMMARY:Korean Holiday Market
+DESCRIPTION:Event or webinar. From Potluck Asian America. A Korean Holiday
+  Market! Spend an evening with the Korean founders building the next gene
+ ration of Korean food and drink. Taste tea\, matcha\, bone broth\, sesame
+  oil\, sauces\, snacks\, and fresh-baked treats from a dozen independent 
+ brands\, meet the makers\, and shop for the holidays across two floors…
+LOCATION:Shopify\, 131 Greene St\, New York\, NY\, 10012
+URL:https://potluckasianamerica.org/event/korean-holiday-market-2/
+CATEGORIES:Event or webinar
+END:VEVENT
+BEGIN:VEVENT
 UID:g402cb7a0076@pro.theyappie.com
 DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261209

@@ -728,6 +728,18 @@ URL:https://www.grants.gov/search-results-detail/363222
 CATEGORIES:Funding or fellowship deadline
 END:VEVENT
 BEGIN:VEVENT
+UID:gf4ed84e2b78@pro.theyappie.com
+DTSTAMP:20270309T000000Z
+DTSTART;VALUE=DATE:20270309
+DTEND;VALUE=DATE:20270310
+SUMMARY:FY 2027 Sports Visitor Program
+DESCRIPTION:Funding or fellowship deadline (Federal grant). From DOS-ECA. 
+ Closing date for applications. Opportunity DFOP0020063\, open since 2026-
+ 12-09\, posted.
+URL:https://www.grants.gov/search-results-detail/364360
+CATEGORIES:Funding or fellowship deadline
+END:VEVENT
+BEGIN:VEVENT
 UID:g5e81bbd3de9@pro.theyappie.com
 DTSTAMP:20270313T000000Z
 DTSTART;VALUE=DATE:20270313

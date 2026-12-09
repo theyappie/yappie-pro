@@ -64,6 +64,22 @@ URL:https://www.grants.gov/search-results-detail/364342
 CATEGORIES:Funding or fellowship deadline
 END:VEVENT
 BEGIN:VEVENT
+UID:ff8bafbb9f09@pro.theyappie.com
+DTSTAMP:20261209T220000Z
+DTSTART:20261209T220000Z
+DTEND:20261210T000000Z
+SUMMARY:What Is Still Worth Striving For? An Evening with Jimmy Chin
+DESCRIPTION:Event or webinar. From Potluck Asian America. Join Asia Societ
+ y for a special evening with Academy Award-winning filmmaker\, photograph
+ er\, and mountaineer Jimmy Chin\, in conversation with Jing Qian\, Vice P
+ resident of Asia Society and Co-Founder and Managing Director of its Cent
+ er for China Analysis. Over the years\, one question has kept coming…
+LOCATION:Asia Society\, 725 Park Avenue\, New York\, NY\, 10021
+URL:https://potluckasianamerica.org/event/what-is-still-worth-striving-for
+ -an-evening-with-jimmy-chin/
+CATEGORIES:Event or webinar
+END:VEVENT
+BEGIN:VEVENT
 UID:g9b1bed32ca4@pro.theyappie.com
 DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20261211

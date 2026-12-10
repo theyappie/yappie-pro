@@ -50,6 +50,21 @@ URL:https://potluckasianamerica.org/event/terrarium/
 CATEGORIES:Event or webinar
 END:VEVENT
 BEGIN:VEVENT
+UID:fd61107df5b2@pro.theyappie.com
+DTSTAMP:20261209T230000Z
+DTSTART:20261209T230000Z
+DTEND:20261210T003000Z
+SUMMARY:Exploring Race and Identity in Early Childhood
+DESCRIPTION:Event or webinar. From Potluck Asian America. When should we s
+ tart talking to our children about race and identity? In classrooms\, on 
+ playgrounds\, and throughout their communities\, young Asian American chi
+ ldren are already encountering racial stereotypes and navigating question
+ s about who they are and where they belong. So how can parents and…
+URL:https://potluckasianamerica.org/event/exploring-race-and-identity-in-e
+ arly-childhood/
+CATEGORIES:Event or webinar
+END:VEVENT
+BEGIN:VEVENT
 UID:g9b1bed32ca4@pro.theyappie.com
 DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20261211

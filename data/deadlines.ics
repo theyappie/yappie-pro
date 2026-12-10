@@ -4,6 +4,26 @@ PRODID:-//The Yappie Pro//Comment deadlines//EN
 CALSCALE:GREGORIAN
 X-WR-CALNAME:AAPI comment deadlines
 BEGIN:VEVENT
+UID:2a4554f68131@yappie-pro
+DTSTAMP:20261210T120000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:Comments due: Submission for OMB Review\, Comment Request\, Propos
+ ed Collection: IMLS Native Hawaiian Library Services Grants Notice of Fun
+ ding Opportunity
+URL:https://www.federalregister.gov/documents/2026/12/10/2026-25089/submis
+ sion-for-omb-review-comment-request-proposed-collection-imls-native-hawai
+ ian-library-services
+DESCRIPTION:Notice | National Foundation on the Arts and the Humanities / 
+ Institute of Museum and Library Services | The Institute of Museum and Li
+ brary Services (IMLS) announces that the following information collection
+  request\, which has been submitted to the Office of Management and Budge
+ t (OMB) for review and approval in accordance with the Paperwork Reductio
+ n Act (PRA).\nhttps://www.federalregister.gov/documents/2026/12/10/2026-2
+ 5089/submission-for-omb-review-comment-request-proposed-collection-imls-n
+ ative-hawaiian-library-services
+END:VEVENT
+BEGIN:VEVENT
 UID:8f11a77aea9f@yappie-pro
 DTSTAMP:20261117T050000Z
 DTSTART;VALUE=DATE:20270119

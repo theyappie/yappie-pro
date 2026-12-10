@@ -293,6 +293,25 @@ URL:https://www.grants.gov/search-results-detail/364305
 CATEGORIES:Funding or fellowship deadline
 END:VEVENT
 BEGIN:VEVENT
+UID:cmt-2a4554f68131@pro.theyappie.com
+DTSTAMP:20270109T000000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:Submission for OMB Review\, Comment Request\, Proposed Collection:
+  IMLS Native Hawaiian Library Services Grants Notice of Funding Opportuni
+ ty
+DESCRIPTION:Comment deadline (Notice). From National Foundation on the Art
+ s and the Humanities / Institute of Museum and…. The Institute of Museu
+ m and Library Services (IMLS) announces that the following information co
+ llection request\, which has been submitted to the Office of Management a
+ nd Budget (OMB) for review and approval in accordance with the Paperwork 
+ Reduction Act (PRA).
+URL:https://www.federalregister.gov/documents/2026/12/10/2026-25089/submis
+ sion-for-omb-review-comment-request-proposed-collection-imls-native-hawai
+ ian-library-services
+CATEGORIES:Comment deadline
+END:VEVENT
+BEGIN:VEVENT
 UID:g36b59b7b1f9@pro.theyappie.com
 DTSTAMP:20270111T000000Z
 DTSTART;VALUE=DATE:20270111

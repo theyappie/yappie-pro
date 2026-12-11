@@ -24,6 +24,21 @@ DESCRIPTION:Notice | National Foundation on the Arts and the Humanities /
  ative-hawaiian-library-services
 END:VEVENT
 BEGIN:VEVENT
+UID:9b585772cf75@yappie-pro
+DTSTAMP:20261211T120000Z
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+SUMMARY:Comments due: Ensuring Program Integrity for Head Start Programs
+URL:https://www.federalregister.gov/documents/2026/12/11/2026-25211/ensuri
+ ng-program-integrity-for-head-start-programs
+DESCRIPTION:Proposed Rule | Health and Human Services Department / Childre
+ n and Families Administration | This NPRM proposes to add citizenship and
+  immigration status verification requirements for program recipients to t
+ he Head Start Program Performance Standards (Performance Standards)\, las
+ t revised in 2026. S. S.\nhttps://www.federalregister.gov/documents/2026/
+ 12/11/2026-25211/ensuring-program-integrity-for-head-start-programs
+END:VEVENT
+BEGIN:VEVENT
 UID:8f11a77aea9f@yappie-pro
 DTSTAMP:20261117T050000Z
 DTSTART;VALUE=DATE:20270119

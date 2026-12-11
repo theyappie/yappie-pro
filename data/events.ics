@@ -526,6 +526,19 @@ URL:https://www.grants.gov/search-results-detail/355987
 CATEGORIES:Funding or fellowship deadline
 END:VEVENT
 BEGIN:VEVENT
+UID:gf8e3ea5a227@pro.theyappie.com
+DTSTAMP:20270129T000000Z
+DTSTART;VALUE=DATE:20270129
+DTEND;VALUE=DATE:20270130
+SUMMARY:Limited Competition: NIMHD Initiative for Improving American India
+ n and Alaska Native Cancer Outcomes (U19 - Clinical Trial Optional)
+DESCRIPTION:Funding or fellowship deadline (Federal grant). From HHS-NIH11
+ . Closing date for applications. Opportunity RFA-MD-27-001\, open since 2
+ 026-12-11\, posted.
+URL:https://www.grants.gov/search-results-detail/363217
+CATEGORIES:Funding or fellowship deadline
+END:VEVENT
+BEGIN:VEVENT
 UID:obs-fred-korematsu-day-2027@pro.theyappie.com
 DTSTAMP:20270130T000000Z
 DTSTART;VALUE=DATE:20270130

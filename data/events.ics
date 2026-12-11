@@ -50,6 +50,21 @@ URL:https://potluckasianamerica.org/event/terrarium/
 CATEGORIES:Event or webinar
 END:VEVENT
 BEGIN:VEVENT
+UID:f4413a0851ba@pro.theyappie.com
+DTSTAMP:20261210T233000Z
+DTSTART:20261210T233000Z
+DTEND:20261211T013000Z
+SUMMARY:The Amp Holiday Party
+DESCRIPTION:Event or webinar. From Potluck Asian America. Join A4 in celeb
+ rating the fourth issue of The Amp! This year’s print edition focuses o
+ n the theme of “beyond visibility\,” or how AAPI artists are establis
+ hing a sense of identity that is not framed solely around representation.
+  At a time when AAPI cultural voices are more visible than ever\, what…
+LOCATION:NowHere\, 40 Lispenard St\, New York\, NY\, 10013
+URL:https://potluckasianamerica.org/event/the-amp-holiday-party/
+CATEGORIES:Event or webinar
+END:VEVENT
+BEGIN:VEVENT
 UID:g9b1bed32ca4@pro.theyappie.com
 DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20261211

@@ -102,18 +102,6 @@ URL:https://www.congress.gov/118/bills/sres506/BILLS-118sres506is.htm
 CATEGORIES:Anniversary
 END:VEVENT
 BEGIN:VEVENT
-UID:gfa670ce91df@pro.theyappie.com
-DTSTAMP:20261217T000000Z
-DTSTART;VALUE=DATE:20261217
-DTEND;VALUE=DATE:20261218
-SUMMARY:The Genesis Mission: Transforming Science and Energy with AI
-DESCRIPTION:Funding or fellowship deadline (Federal grant). From PAMS-SC. 
- Closing date for applications. Opportunity DE-FOA-0003612\, open since 20
- 26-03-17\, posted.
-URL:https://www.grants.gov/search-results-detail/361526
-CATEGORIES:Funding or fellowship deadline
-END:VEVENT
-BEGIN:VEVENT
 UID:g34f19c6ad95@pro.theyappie.com
 DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20261217
@@ -642,6 +630,19 @@ URL:https://www.grants.gov/search-results-detail/363912
 CATEGORIES:Funding or fellowship deadline
 END:VEVENT
 BEGIN:VEVENT
+UID:g19b704f7081@pro.theyappie.com
+DTSTAMP:20270216T000000Z
+DTSTART;VALUE=DATE:20270216
+DTEND;VALUE=DATE:20270217
+SUMMARY:Integrated Viral Hepatitis Surveillance\, Testing\, Treatment\, an
+ d Prevention Programs for Health Departments (IVH-STTP)
+DESCRIPTION:Funding or fellowship deadline (Federal grant). From HHS-CDC-N
+ CHHSTP. Closing date for applications. Opportunity CDC-RFA-PS-27-0009\, o
+ pen since 2026-12-11\, posted.
+URL:https://www.grants.gov/search-results-detail/362731
+CATEGORIES:Funding or fellowship deadline
+END:VEVENT
+BEGIN:VEVENT
 UID:gf75505cd7c4@pro.theyappie.com
 DTSTAMP:20270217T000000Z
 DTSTART;VALUE=DATE:20270217
@@ -707,6 +708,19 @@ DESCRIPTION:Anniversary. From U.S. Government Publishing Office (Congressi
 URL:https://www.govinfo.gov/content/pkg/CRECB-2007-pt3/html/CRECB-2007-pt3
  -Pg3719.htm
 CATEGORIES:Anniversary
+END:VEVENT
+BEGIN:VEVENT
+UID:g6a98c247a56@pro.theyappie.com
+DTSTAMP:20270219T000000Z
+DTSTART;VALUE=DATE:20270219
+DTEND;VALUE=DATE:20270220
+SUMMARY:Network of the National Library of Medicine Regional Medical Libra
+ ries (UG4 Clinical Trial Not Allowed)
+DESCRIPTION:Funding or fellowship deadline (Federal grant). From HHS-NIH11
+ . Closing date for applications. Opportunity RFA-LM-28-002\, open since 2
+ 026-12-11\, posted.
+URL:https://www.grants.gov/search-results-detail/361284
+CATEGORIES:Funding or fellowship deadline
 END:VEVENT
 BEGIN:VEVENT
 UID:obs-rmi-nuclear-victims-remembrance-day-2027@pro.theyappie.com

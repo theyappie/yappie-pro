@@ -558,6 +558,20 @@ URL:https://timeanddate.com/holidays/vietnam/tet-new-year
 CATEGORIES:Observance
 END:VEVENT
 BEGIN:VEVENT
+UID:gce0a83c4d89@pro.theyappie.com
+DTSTAMP:20270208T000000Z
+DTSTART;VALUE=DATE:20270208
+DTEND;VALUE=DATE:20270209
+SUMMARY:HIV Care Grant Program - Part B States/Territories Formula and AID
+ S Drug Assistance Program Formula and AIDS Drug Assistance Program Supple
+ mental Awards…
+DESCRIPTION:Funding or fellowship deadline (Federal grant). From HHS-HRSA.
+  Closing date for applications. Opportunity HRSA-27-064\, open since 2026
+ -12-10\, posted.
+URL:https://www.grants.gov/search-results-detail/363275
+CATEGORIES:Funding or fellowship deadline
+END:VEVENT
+BEGIN:VEVENT
 UID:gec7c43878aa@pro.theyappie.com
 DTSTAMP:20270209T000000Z
 DTSTART;VALUE=DATE:20270209

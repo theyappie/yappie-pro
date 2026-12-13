@@ -68,34 +68,6 @@ URL:https://potluckasianamerica.org/event/as-above-so-below-magic-in-the-d
 CATEGORIES:Event or webinar
 END:VEVENT
 BEGIN:VEVENT
-UID:f5a96c02d5d3@pro.theyappie.com
-DTSTAMP:20261211T000000Z
-DTSTART;VALUE=DATE:20261211
-DTEND;VALUE=DATE:20261213
-SUMMARY:Toad Mountain
-DESCRIPTION:Event or webinar. From Potluck Asian America. Dancers: Miki Or
- ihara\, Ching-I Chang\, Hui-Wang Zhang\, Jie-Hung Connie Shiau Rehearsal 
- Director/Dramaturg: Nico Li Composer: Jerome Begin Costume Designer: Vict
- oria Bek Lighting Designer: Asami Morita Toad Mountain is an imagined bac
- kstory exploring the Taiwanese folktale of the same name. Legend…
-LOCATION:Baryshnikov Arts Center\, 450 West 37th St\, New York\, NY\, 1001
- 8
-URL:https://potluckasianamerica.org/event/toad-mountain/
-CATEGORIES:Event or webinar
-END:VEVENT
-BEGIN:VEVENT
-UID:el-la-house-runoff-2026@pro.theyappie.com
-DTSTAMP:20261212T000000Z
-DTSTART;VALUE=DATE:20261212
-DTEND;VALUE=DATE:20261213
-SUMMARY:Louisiana U.S. House second round (runoff)
-DESCRIPTION:Election date. From Federal Election Commission. The FEC and N
- CSL list Dec. 12\, 2026 as the runoff date for Louisiana's U.S. House rac
- es\, held only where no candidate won a majority on Nov. 3.
-URL:https://www.fec.gov/documents/5910/2026pdates.pdf
-CATEGORIES:Election date
-END:VEVENT
-BEGIN:VEVENT
 UID:ann-magnuson-act-2026@pro.theyappie.com
 DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20261217
@@ -1730,6 +1702,19 @@ DESCRIPTION:Observance. From Congressional Asian Pacific American Caucus.
 URL:https://capac.house.gov/press-release/chair-meng-co-leads-bipartisan-h
  ouse-resolution-honoring-korean-american-day
 CATEGORIES:Observance
+END:VEVENT
+BEGIN:VEVENT
+UID:ann-overthrow-hawaiian-kingdom-2028@pro.theyappie.com
+DTSTAMP:20280117T000000Z
+DTSTART;VALUE=DATE:20280117
+DTEND;VALUE=DATE:20280118
+SUMMARY:135th anniversary: Overthrow of the Hawaiian Kingdom
+DESCRIPTION:Anniversary. From Kamehameha Schools. Queen Liliuokalani was d
+ eposed on this date\; Native Hawaiian organizations mark the anniversary\
+ , and Congress cited it in the 1993 Apology Resolution.
+URL:https://www.ksbe.edu/print/article/textonly/kukahekahe-the-overthrow-o
+ f-queen-liliuokalani
+CATEGORIES:Anniversary
 END:VEVENT
 BEGIN:VEVENT
 UID:el-dnc-sc-2028@pro.theyappie.com

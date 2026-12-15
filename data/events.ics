@@ -68,6 +68,36 @@ URL:https://potluckasianamerica.org/event/as-above-so-below-magic-in-the-d
 CATEGORIES:Event or webinar
 END:VEVENT
 BEGIN:VEVENT
+UID:fb7781b9b6a1@pro.theyappie.com
+DTSTAMP:20261216T000000Z
+DTSTART:20261216T000000Z
+DTEND:20261216T010000Z
+SUMMARY:Memoir Year w/ Nicole Chung
+DESCRIPTION:Event or webinar. From Potluck Asian America. Work on your mem
+ oir or collection of essays with bestselling author Nicole Chung! This in
+ tensive workshop is open to writers working on a memoir\, memoir-in-essay
+ s\, or essay collection. You’ll have the opportunity to participate in 
+ lively craft discussions\, reflection/writing exercises\, and…
+URL:https://potluckasianamerica.org/event/memoir-year-w-nicole-chung/
+CATEGORIES:Event or webinar
+END:VEVENT
+BEGIN:VEVENT
+UID:f6e2b1ffa1c8@pro.theyappie.com
+DTSTAMP:20261216T190000Z
+DTSTART:20261216T190000Z
+DTEND:20261216T210000Z
+SUMMARY:Self-Defense Workshop
+DESCRIPTION:Event or webinar. From Potluck Asian America. Following the br
+ utal murder of #jacky\, City Council Member Susan Zhuang’s office is pa
+ rtnering with @dragoncombatclub to organize a self-defense workshop to em
+ power the community with practical skills and confidence to protect thems
+ elves.
+LOCATION:Chinese American Social Services Center\, 124 Avenue O\, Brooklyn
+ \, NY\, 11204
+URL:https://potluckasianamerica.org/event/self-defense-workshop/
+CATEGORIES:Event or webinar
+END:VEVENT
+BEGIN:VEVENT
 UID:ann-magnuson-act-2026@pro.theyappie.com
 DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20261217

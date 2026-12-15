@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <!-- The content of the next tag is written by scripts/pages.sh (run it after every change to this file): the page's own scripts, by fingerprint, are the only scripts the browser will run. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7lQepSoHZ58YFcb7ybZj5DAt1gM57mUJXEg9S8JS/cY=' 'sha256-hwXa75AAEue53JwNOnDHuxIDKF4yDFC1BEnJMuOH09U=' 'sha256-LSPAp6EvBLf7+gSYQxpdDD50wHgRbiTlS9B1KcfzuuA=' 'sha256-888SYFEKeagJYmDMzeI3r49P0QB8dsllHgG0Z2ofZL8='; style-src 'unsafe-inline' https://use.typekit.net https://p.typekit.net; font-src https://use.typekit.net; img-src 'self' data: https:; connect-src 'self' https://theyappie.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7lQepSoHZ58YFcb7ybZj5DAt1gM57mUJXEg9S8JS/cY=' 'sha256-hwXa75AAEue53JwNOnDHuxIDKF4yDFC1BEnJMuOH09U=' 'sha256-LSPAp6EvBLf7+gSYQxpdDD50wHgRbiTlS9B1KcfzuuA=' 'sha256-yaTEISqZoUy3Brk4/QD+/OZu68i8PX8ODRWoSEGtnKs='; style-src 'unsafe-inline' https://use.typekit.net https://p.typekit.net; font-src https://use.typekit.net; img-src 'self' data: https:; connect-src 'self' https://theyappie.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#111525"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Calendar | The Yappie Pro</title>
 <meta name="description" content="Hearings, comment deadlines, funding deadlines, voting dates and community events.">
@@ -369,7 +369,7 @@ ol.tl{list-style:none;margin:8px 0 6px 6px;padding:0;border-left:2px solid var(-
 .hmc h2{margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--dm)}
 .hmc p{margin:6px 0;max-width:72ch;font-size:14.5px;line-height:1.5}.hmc .hmm{margin:2px 0;font-size:13px;color:var(--dm)}.hmc .hmnone{color:var(--dm)}
 .hmc .hmfoot{margin:12px 0 0;font-size:13.5px;font-weight:600}.hmfoot a{color:var(--ac)}.hmfoot a:hover,.hml a:hover,.hmf0 a:hover,.hmf1 a:hover,.hmon a:hover{text-decoration:underline}
-.hmf{border-inline-start:4px solid var(--ac)}.hmh2{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin-bottom:12px}.hmh2 h2{margin:0}.hmsub{font-size:13px;color:var(--dm)}
+.hmh2{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin-bottom:12px}.hmh2 h2{margin:0}.hmsub{font-size:13px;color:var(--dm)}
 .hmfg{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px}
 .hmk{font-size:12.5px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:var(--dm)}
 .hmf0 h3{margin:4px 0 8px;font-family:var(--head);font-size:26px;line-height:1.2;font-weight:700}.hmf0 p{font-size:15.5px}.hmf0 .hmrd a{font-size:14px;font-weight:600;color:var(--ac)}
@@ -830,15 +830,11 @@ function hmStmt(){const a=D.filter(isAdv).sort((p,q)=>pd(q.d)-pd(p.d)).slice(0,4
 return hmCard("hmah","hmstm o5","Latest statements",`<ul class="hml">${a.map(x=>`<li class="hmhl">${hmLink(x,esc(x.h))}<span class="hmm">${esc(x.s)} · ${esc(ago(x.d))} ago</span></li>`).join("")}</ul>`,hmA(hmU("advocacy"),"All statements →"))}
 function hmHubs(){const hs=hubsOn().map(h=>({h,n:hubItems(h.k).length,last:hubItems(h.k)[0]})).sort((a,b)=>pd(b.last.d)-pd(a.last.d)).slice(0,8);if(!hs.length)return"";
 return hmCard("hmhh","hmhub o7","Issues",`<div class="hmchs">${hs.map(o=>hmA(hubHref(o.h.k),esc(o.h.label),"hmchip")).join("")}</div>`,hmA(hubHref(""),"All issues →"))}
-function hmOrg(){if(!OR.length)return"";const st=OR.map(o=>[o,orStats(o)]),act=st.filter(p=>p[1].n>0).sort((a,b)=>b[1].last-a[1].last).slice(0,10),pool=act.length?act:st,day=Math.floor(Date.parse(TODAY+"T12:00:00Z")/864e5),[o,s]=pool[day%pool.length],
-sub=[orcap(o.ty||""),ORSC[o.sc]||""].filter(Boolean).join(" · ");
-return hmCard("hmoh","hmorg o8","Organization spotlight",`<h3 class="hmon">${hmA(hrefOf("orgs")+"?og="+encodeURIComponent(o.id),esc(o.n))}</h3>${sub?`<p class="hmm">${esc(sub)}</p>`:""}${s.tot?`<p class="hmm">${s.tot.toLocaleString()} ${s.tot==1?"item":"items"} from this group on this site, latest ${esc(fdl(new Date(s.last).toISOString()))}.</p>`:""}`,hmA(hrefOf("orgs"),"All "+OR.length+" organizations →"))}
 function renderHome(){_orS=null;for(const id of["#vtool","#ptabs","#chips","#nbar","#hubhead"])$(id).hidden=true;$("#vtool").innerHTML="";$("#chips").innerHTML="";$("#nbar").innerHTML="";$("#hubhead").innerHTML="";$("#more").innerHTML="";$("#dtl").innerHTML="";L=[];sel=0;clearTimeout(brkT);
 if(!viewing)document.title=NOTFOUND?"Page not found | "+baseTitle:baseTitle;
 if(!D.length){if(!$("#rows .hmboot"))$("#rows").innerHTML=skel(8,"the dashboard");return}
 const yap=hmYap(),top=hmTop(new Set(yap));
-const cols=`<div class="hmcols"><div class="hmL">${top.html}${hmPol()}${hmStmt()}</div><div class="hmR">${hmSince()}${hmSoon()}${hmHubs()}${hmOrg()}</div></div>`,stale=yap.length&&Date.now()-pd(yap[0].d)>3*864e5;
-$("#rows").innerHTML=`<div class="hm">${hmNF()}${hmToday()}${stale?cols+hmFeat(yap):hmFeat(yap)+cols}</div>`;
+$("#rows").innerHTML=`<div class="hm">${hmNF()}${hmToday()}${hmFeat(yap)}<div class="hmcols"><div class="hmL">${top.html}${hmPol()}${hmStmt()}</div><div class="hmR">${hmSince()}${hmSoon()}${hmHubs()}</div></div></div>`;
 hmKick(yap[0]);
 {let nx=1/0;for(const x of top.items){if(!x.bu)continue;const t=Date.parse(x.bu);if(t>RN&&t<nx)nx=t}if(nx<1/0)brkT=setTimeout(()=>render(),Math.min(nx-Date.now()+500,2e9))}}
 document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[data-hm]");if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();const h=a.getAttribute("href");closeSheet(()=>{F=F0();$("#q").value="";gsel="";sel=0;feedY=0;try{history.pushState(null,"",h)}catch(x){location.href=h;return}readQS();route();window.scrollTo(0,0)})});

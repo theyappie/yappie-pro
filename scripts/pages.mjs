@@ -96,7 +96,7 @@ function pageCopy(p, html) {
 function sitemap() {
   latest ??= readJ("data/latest.json"); orgs ??= readJ("data/orgs.json");
   if (!latest) return "";
-  const urls = ["", "news", "policy", "advocacy", "research", "hubs", "calendar", "orgs"].map(p => `${SITE}/${p}`)
+  const urls = ["", "news", "policy", "advocacy", "research", "hubs", "calendar", "orgs", "about"].map(p => `${SITE}/${p}`)
     .concat((latest.hubs ?? []).filter(h => typeof h?.k === "string").map(h => `${SITE}/hubs?h=${encodeURIComponent(h.k)}`))
     .concat((orgs?.orgs ?? []).filter(o => typeof o?.id === "string").map(o => `${SITE}/orgs?og=${encodeURIComponent(o.id)}`));
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${esc(u)}</loc></url>`).join("\n")}\n</urlset>\n`;

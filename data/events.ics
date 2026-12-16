@@ -161,18 +161,6 @@ URL:https://www.grants.gov/search-results-detail/364171
 CATEGORIES:Funding or fellowship deadline
 END:VEVENT
 BEGIN:VEVENT
-UID:ge10f5ff3821@pro.theyappie.com
-DTSTAMP:20261231T000000Z
-DTSTART;VALUE=DATE:20261231
-DTEND;VALUE=DATE:20270101
-SUMMARY:SEFSC Bluefin Tuna Research Program
-DESCRIPTION:Funding or fellowship deadline (Federal grant). From DOC-DOCNO
- AAERA. Closing date for applications. Opportunity NOAA-NMFS-SE-2027-33642
- \, open since 2026-08-27\, posted.
-URL:https://www.grants.gov/search-results-detail/363729
-CATEGORIES:Funding or fellowship deadline
-END:VEVENT
-BEGIN:VEVENT
 UID:ann-saund-takes-seat-2027@pro.theyappie.com
 DTSTAMP:20270103T000000Z
 DTSTART;VALUE=DATE:20270103
@@ -347,18 +335,6 @@ URL:https://www.grants.gov/search-results-detail/334326
 CATEGORIES:Funding or fellowship deadline
 END:VEVENT
 BEGIN:VEVENT
-UID:g4d45e49d5c1@pro.theyappie.com
-DTSTAMP:20270112T000000Z
-DTSTART;VALUE=DATE:20270112
-DTEND;VALUE=DATE:20270113
-SUMMARY:Genesis Mission Graduate Fellowship Pilot
-DESCRIPTION:Funding or fellowship deadline (Federal grant). From PAMS-SC. 
- Closing date for applications. Opportunity DE-FOA-0003673\, open since 20
- 26-10-08\, posted.
-URL:https://www.grants.gov/search-results-detail/364033
-CATEGORIES:Funding or fellowship deadline
-END:VEVENT
-BEGIN:VEVENT
 UID:obs-korean-american-day-2027@pro.theyappie.com
 DTSTAMP:20270113T000000Z
 DTSTART;VALUE=DATE:20270113
@@ -373,6 +349,18 @@ URL:https://capac.house.gov/press-release/chair-meng-co-leads-bipartisan-h
 CATEGORIES:Observance
 END:VEVENT
 BEGIN:VEVENT
+UID:ge10f5ff3821@pro.theyappie.com
+DTSTAMP:20270113T000000Z
+DTSTART;VALUE=DATE:20270113
+DTEND;VALUE=DATE:20270114
+SUMMARY:SEFSC Bluefin Tuna Research Program
+DESCRIPTION:Funding or fellowship deadline (Federal grant). From DOC-DOCNO
+ AAERA. Closing date for applications. Opportunity NOAA-NMFS-SE-2027-33642
+ \, open since 2026-08-27\, posted.
+URL:https://www.grants.gov/search-results-detail/363729
+CATEGORIES:Funding or fellowship deadline
+END:VEVENT
+BEGIN:VEVENT
 UID:ann-overthrow-hawaiian-kingdom-2027@pro.theyappie.com
 DTSTAMP:20270117T000000Z
 DTSTART;VALUE=DATE:20270117
@@ -384,6 +372,19 @@ DESCRIPTION:Anniversary. From Kamehameha Schools. Queen Liliuokalani was d
 URL:https://www.ksbe.edu/print/article/textonly/kukahekahe-the-overthrow-o
  f-queen-liliuokalani
 CATEGORIES:Anniversary
+END:VEVENT
+BEGIN:VEVENT
+UID:g171c1691389@pro.theyappie.com
+DTSTAMP:20270118T000000Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+SUMMARY:Cooperative Agreement for Affiliated Partner with the South Florid
+ a and Caribbean Cooperative Ecosystem Studies Unit (CESU)
+DESCRIPTION:Funding or fellowship deadline (Federal grant). From DOI-USGS1
+ . Closing date for applications. Opportunity G27AS00091\, open since 2026
+ -12-16\, posted.
+URL:https://www.grants.gov/search-results-detail/364425
+CATEGORIES:Funding or fellowship deadline
 END:VEVENT
 BEGIN:VEVENT
 UID:cmt-ce8ebacc71ff@pro.theyappie.com
@@ -727,6 +728,19 @@ DESCRIPTION:Funding or fellowship deadline (Federal grant). From HHS-NIH11
  . Closing date for applications. Opportunity RFA-LM-28-002\, open since 2
  026-12-11\, posted.
 URL:https://www.grants.gov/search-results-detail/361284
+CATEGORIES:Funding or fellowship deadline
+END:VEVENT
+BEGIN:VEVENT
+UID:g0f71bd0d44f@pro.theyappie.com
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:Fiscal Year 2027 NOAA B-WET Program Competition for Multiple Regio
+ ns
+DESCRIPTION:Funding or fellowship deadline (Federal grant). From DOC-DOCNO
+ AAERA. Closing date for applications. Opportunity NOAA-SEC-OED-2027-35058
+ \, open since 2026-12-16\, posted.
+URL:https://www.grants.gov/search-results-detail/364424
 CATEGORIES:Funding or fellowship deadline
 END:VEVENT
 BEGIN:VEVENT

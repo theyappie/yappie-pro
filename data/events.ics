@@ -414,6 +414,22 @@ URL:https://www.grants.gov/search-results-detail/363729
 CATEGORIES:Funding or fellowship deadline
 END:VEVENT
 BEGIN:VEVENT
+UID:f35d8d3aa35a@pro.theyappie.com
+DTSTAMP:20270114T200000Z
+DTSTART:20270114T200000Z
+DTEND:20270114T210000Z
+SUMMARY:AAPIP Sips: ICE Tracker Tool ft. Stop AAPI Hate & GCIR
+DESCRIPTION:Event or webinar. From AAPIP (Asian Americans / Pacific Island
+ ers in Philanthropy). The growing toll of xenophobic rhetoric and policy 
+ specifically targeting immigrant communities remains costly\, and AANHPIs
+  cannot continue affording the drawbacks of institutions failing their ne
+ eds. To help paint a clearer picture of the severity of an anti-immigrant
+  agenda\, Stop AAPI Hate…
+URL:https://aapip.org/calendar-event/aapip-sips-ice-tracker-tool-ft-stop-a
+ api-hate-gcir/
+CATEGORIES:Event or webinar
+END:VEVENT
+BEGIN:VEVENT
 UID:ann-overthrow-hawaiian-kingdom-2027@pro.theyappie.com
 DTSTAMP:20270117T000000Z
 DTSTART;VALUE=DATE:20270117

@@ -35,21 +35,6 @@ URL:https://potluckasianamerica.org/event/saigon/
 CATEGORIES:Event or webinar
 END:VEVENT
 BEGIN:VEVENT
-UID:fce853b92bfa@pro.theyappie.com
-DTSTAMP:20261205T000000Z
-DTSTART;VALUE=DATE:20261205
-DTEND;VALUE=DATE:20261217
-SUMMARY:Terrarium
-DESCRIPTION:Event or webinar. From Potluck Asian America. Terrarium\, a on
- e-act play by playwright Yide Cai\, will have its New York production as 
- part of the Winter 2026 Gene Frankel Theatre Festival (November 30–Dece
- mber 20). The production is directed by Sissi Xiqian Chen and produced by
-  Maryclare Ramirez and Abriela Rodriguez. It plays in Block 4 at…
-LOCATION:Gene Frankel Theatre\, 24 Bond St\, New York\, NY\, 10012
-URL:https://potluckasianamerica.org/event/terrarium/
-CATEGORIES:Event or webinar
-END:VEVENT
-BEGIN:VEVENT
 UID:f42bdf41994c@pro.theyappie.com
 DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20261211
@@ -1744,6 +1729,18 @@ DESCRIPTION:Anniversary. From Kamehameha Schools. Queen Liliuokalani was d
  , and Congress cited it in the 1993 Apology Resolution.
 URL:https://www.ksbe.edu/print/article/textonly/kukahekahe-the-overthrow-o
  f-queen-liliuokalani
+CATEGORIES:Anniversary
+END:VEVENT
+BEGIN:VEVENT
+UID:ann-angel-island-opens-2028@pro.theyappie.com
+DTSTAMP:20280121T000000Z
+DTSTART;VALUE=DATE:20280121
+DTEND;VALUE=DATE:20280122
+SUMMARY:118th anniversary: Angel Island Immigration Station opens
+DESCRIPTION:Anniversary. From National Park Service. The San Francisco Bay
+  immigration station opened\; it processed Asian and other immigrants and
+  is central to the exclusion-era history of Chinese Americans.
+URL:https://nps.gov/places/u-s-immigration-station-angel-island.htm
 CATEGORIES:Anniversary
 END:VEVENT
 BEGIN:VEVENT

@@ -91,6 +91,23 @@ URL:https://www.grants.gov/search-results-detail/364288
 CATEGORIES:Funding or fellowship deadline
 END:VEVENT
 BEGIN:VEVENT
+UID:fa9ae36d9651@pro.theyappie.com
+DTSTAMP:20261218T000000Z
+DTSTART:20261218T000000Z
+DTEND:20261218T013000Z
+SUMMARY:Ghibli Dreams & Nutcracker Holiday Jazz
+DESCRIPTION:Event or webinar. From Potluck Asian America. Embark on a jour
+ ney where two enchanted worlds converge in an unforgettable holiday jazz 
+ celebration featuring the Victor Lin Trio. Studio Ghibli’s ethereal sou
+ ndscapes and Tchaikovsky’s timeless Nutcracker suite find harmony with 
+ a fresh\, jazzy twist. Through reimagined jazz arrangements\, explore…
+LOCATION:The Red Pavilion\, 1241 Flushing Ave\, Brooklyn\, NY\, 11237\, Un
+ ited States
+URL:https://potluckasianamerica.org/event/ghibli-dreams-nutcracker-holiday
+ -jazz/
+CATEGORIES:Event or webinar
+END:VEVENT
+BEGIN:VEVENT
 UID:ann-korematsu-decision-2026@pro.theyappie.com
 DTSTAMP:20261218T000000Z
 DTSTART;VALUE=DATE:20261218
@@ -103,6 +120,40 @@ DESCRIPTION:Anniversary. From Administrative Office of the U.S. Courts. Su
 URL:https://www.uscourts.gov/educational-resources/educational-activities/
  facts-and-case-summary-korematsu-v-us
 CATEGORIES:Anniversary
+END:VEVENT
+BEGIN:VEVENT
+UID:f626c2705344@pro.theyappie.com
+DTSTAMP:20261218T000000Z
+DTSTART:20261218T000000Z
+DTEND:20261218T010000Z
+SUMMARY:Reading | Paper Dolls by Kaitlin Hsu with Isabella Cacdac Ampil an
+ d Chris Karnadi
+DESCRIPTION:Event or webinar. From Potluck Asian America. PAPER DOLLS is a
+  dazzling debut that reimagines the lyric poem through personality quizze
+ s\, crossword puzzles\, fashion magazines\, language lessons\, and slumbe
+ r parties. Blending English\, Chinese\, pop culture\, and queer longing\,
+  Kaitlin Hsu explores what it means to inherit a language\, build an…
+LOCATION:Yu and Me Books\, 44 Mulberry St.\, New York\, NY\, 10013
+URL:https://potluckasianamerica.org/event/reading-paper-dolls-by-kaitlin-h
+ su-with-isabella-cacdac-ampil-and-chris-karnadi/
+CATEGORIES:Event or webinar
+END:VEVENT
+BEGIN:VEVENT
+UID:f25e933838c0@pro.theyappie.com
+DTSTAMP:20261218T223000Z
+DTSTART:20261218T223000Z
+DTEND:20261219T000000Z
+SUMMARY:Wellness Kintsugi Workshop: Creatively Mending Life’s Brokenness
+DESCRIPTION:Event or webinar. From Potluck Asian America. The Asian Americ
+ an Mentorship Providing Opportunities to Women for Empowerment and Resili
+ ence (AAMPOWER) at CUNY invites you to an in-person\, experiential art th
+ erapy workshop led by Makiko Young. We all carry scars\, trauma\, and cha
+ llenges that society often views as negative. Kintsugi\, the…
+LOCATION:AAARI Office\, 25 W. 43rd St.\, Suite 1000\, New York\, NY\, 1003
+ 6\, United States
+URL:https://potluckasianamerica.org/event/wellness-kintsugi-workshop-creat
+ ively-mending-lifes-brokenness/
+CATEGORIES:Event or webinar
 END:VEVENT
 BEGIN:VEVENT
 UID:g9d316fb8e2f@pro.theyappie.com

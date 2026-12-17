@@ -139,6 +139,23 @@ URL:https://potluckasianamerica.org/event/reading-paper-dolls-by-kaitlin-h
 CATEGORIES:Event or webinar
 END:VEVENT
 BEGIN:VEVENT
+UID:f25e933838c0@pro.theyappie.com
+DTSTAMP:20261218T223000Z
+DTSTART:20261218T223000Z
+DTEND:20261219T000000Z
+SUMMARY:Wellness Kintsugi Workshop: Creatively Mending Life’s Brokenness
+DESCRIPTION:Event or webinar. From Potluck Asian America. The Asian Americ
+ an Mentorship Providing Opportunities to Women for Empowerment and Resili
+ ence (AAMPOWER) at CUNY invites you to an in-person\, experiential art th
+ erapy workshop led by Makiko Young. We all carry scars\, trauma\, and cha
+ llenges that society often views as negative. Kintsugi\, the…
+LOCATION:AAARI Office\, 25 W. 43rd St.\, Suite 1000\, New York\, NY\, 1003
+ 6\, United States
+URL:https://potluckasianamerica.org/event/wellness-kintsugi-workshop-creat
+ ively-mending-lifes-brokenness/
+CATEGORIES:Event or webinar
+END:VEVENT
+BEGIN:VEVENT
 UID:g9d316fb8e2f@pro.theyappie.com
 DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20261223

@@ -365,18 +365,6 @@ URL:https://www.grants.gov/search-results-detail/334326
 CATEGORIES:Funding or fellowship deadline
 END:VEVENT
 BEGIN:VEVENT
-UID:g4d45e49d5c1@pro.theyappie.com
-DTSTAMP:20270112T000000Z
-DTSTART;VALUE=DATE:20270112
-DTEND;VALUE=DATE:20270113
-SUMMARY:Genesis Mission Graduate Fellowship Pilot
-DESCRIPTION:Funding or fellowship deadline (Federal grant). From PAMS-SC. 
- Closing date for applications. Opportunity DE-FOA-0003673\, open since 20
- 26-10-08\, posted.
-URL:https://www.grants.gov/search-results-detail/364033
-CATEGORIES:Funding or fellowship deadline
-END:VEVENT
-BEGIN:VEVENT
 UID:obs-korean-american-day-2027@pro.theyappie.com
 DTSTAMP:20270113T000000Z
 DTSTART;VALUE=DATE:20270113
@@ -696,6 +684,19 @@ URL:https://www.grants.gov/search-results-detail/363912
 CATEGORIES:Funding or fellowship deadline
 END:VEVENT
 BEGIN:VEVENT
+UID:g1e1ae5cd06e@pro.theyappie.com
+DTSTAMP:20270216T000000Z
+DTSTART;VALUE=DATE:20270216
+DTEND;VALUE=DATE:20270217
+SUMMARY:F27AS00034 Yukon River Salmon Research and Management (R&M) Assist
+ ance
+DESCRIPTION:Funding or fellowship deadline (Federal grant). From DOI-FWS. 
+ Closing date for applications. Opportunity F27AS00034\, open since 2026-1
+ 2-18\, posted.
+URL:https://www.grants.gov/search-results-detail/364459
+CATEGORIES:Funding or fellowship deadline
+END:VEVENT
+BEGIN:VEVENT
 UID:g19b704f7081@pro.theyappie.com
 DTSTAMP:20270216T000000Z
 DTSTART;VALUE=DATE:20270216
@@ -786,6 +787,18 @@ DESCRIPTION:Funding or fellowship deadline (Federal grant). From HHS-NIH11
  . Closing date for applications. Opportunity RFA-LM-28-002\, open since 2
  026-12-11\, posted.
 URL:https://www.grants.gov/search-results-detail/361284
+CATEGORIES:Funding or fellowship deadline
+END:VEVENT
+BEGIN:VEVENT
+UID:g2b023927a03@pro.theyappie.com
+DTSTAMP:20270228T000000Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+SUMMARY:FY 2027 National Infrastructure Investments
+DESCRIPTION:Funding or fellowship deadline (Federal grant). From DOT-OSTP.
+  Closing date for applications. Opportunity DOT-OST-27-A933-001\, open si
+ nce 2026-11-30\, posted.
+URL:https://www.grants.gov/search-results-detail/364322
 CATEGORIES:Funding or fellowship deadline
 END:VEVENT
 BEGIN:VEVENT

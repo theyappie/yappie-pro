@@ -824,6 +824,24 @@ URL:https://www.grants.gov/search-results-detail/361284
 CATEGORIES:Funding or fellowship deadline
 END:VEVENT
 BEGIN:VEVENT
+UID:cmt-920c56b574be@pro.theyappie.com
+DTSTAMP:20270219T000000Z
+DTSTART;VALUE=DATE:20270219
+DTEND;VALUE=DATE:20270220
+SUMMARY:Removal of Needs-Based Refugee Act Assistance From the List of Pub
+ lic Income-Maintenance Payments in the Definition of a Public Assistance 
+ Household
+DESCRIPTION:Comment deadline (Proposed Rule). From Social Security Adminis
+ tration. We propose to revise our Supplemental Security Income (SSI) regu
+ lations to remove needs-based payments under the Refugee Act of 1980 (Ref
+ ugee Act) from the list of public income-maintenance (PIM) payments under
+  our definition of a Public Assistance (PA) household.
+URL:https://www.federalregister.gov/documents/2026/12/21/2026-26064/remova
+ l-of-needs-based-refugee-act-assistance-from-the-list-of-public-income-ma
+ intenance-payments-in
+CATEGORIES:Comment deadline
+END:VEVENT
+BEGIN:VEVENT
 UID:g2b023927a03@pro.theyappie.com
 DTSTAMP:20270228T000000Z
 DTSTART;VALUE=DATE:20270228

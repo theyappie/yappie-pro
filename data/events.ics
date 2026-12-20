@@ -124,6 +124,55 @@ URL:https://www.grants.gov/search-results-detail/364194
 CATEGORIES:Funding or fellowship deadline
 END:VEVENT
 BEGIN:VEVENT
+UID:fac46dbff954@pro.theyappie.com
+DTSTAMP:20261224T000000Z
+DTSTART:20261224T000000Z
+DTEND:20261224T013000Z
+SUMMARY:Ghibli Dreams & Nutcracker Holiday Jazz
+DESCRIPTION:Event or webinar. From Potluck Asian America. Embark on a jour
+ ney where two enchanted worlds converge in an unforgettable holiday jazz 
+ celebration featuring the Victor Lin Trio. Studio Ghibli’s ethereal sou
+ ndscapes and Tchaikovsky’s timeless Nutcracker suite find harmony with 
+ a fresh\, jazzy twist. Through reimagined jazz arrangements\, explore…
+LOCATION:The Red Pavilion\, 1241 Flushing Ave\, Brooklyn\, NY\, 11237\, Un
+ ited States
+URL:https://potluckasianamerica.org/event/ghibli-dreams-nutcracker-holiday
+ -jazz-2/
+CATEGORIES:Event or webinar
+END:VEVENT
+BEGIN:VEVENT
+UID:f0761206426e@pro.theyappie.com
+DTSTAMP:20261225T230000Z
+DTSTART:20261225T230000Z
+DTEND:20261226T010000Z
+SUMMARY:Kosher Chinese Christmas Comedy Show
+DESCRIPTION:Event or webinar. From Potluck Asian America. Skip stockings a
+ nd carols for stand-up comedy and Chinese food at St. Marks Comedy Club
+ ’s Christmas Day tradition for those not celebrating Kosher Chinese is 
+ back for their 3rd year running at St. Marks Comedy Club! Who needs stock
+ ings and carols when you’ve got stand-up comedy and Chinese food?…
+LOCATION:St. Marks Comedy Club\, 12 Saint Marks Place\, New York\, NY\, 10
+ 003\, United States
+URL:https://potluckasianamerica.org/event/kosher-chinese-christmas-comedy-
+ show/
+CATEGORIES:Event or webinar
+END:VEVENT
+BEGIN:VEVENT
+UID:f4ab5b0454ab@pro.theyappie.com
+DTSTAMP:20261227T190000Z
+DTSTART:20261227T190000Z
+DTEND:20261227T210000Z
+SUMMARY:Tuna Cut Show
+DESCRIPTION:Event or webinar. From Potluck Asian America. Our free annual 
+ Tuna Cutting Show is back at Japan Village! Watch our chef break down a w
+ hole tuna LIVE . Get an up-close look at the different cuts of tuna and l
+ earn more about this Japanese culinary tradition. Don’t miss this excit
+ ing live demonstration! After the show\, stick around to enjoy…
+LOCATION:Japan Village\, 934 3rd Avenue\, Brooklyn\, NY\, 11232
+URL:https://potluckasianamerica.org/event/tuna-cut-show/
+CATEGORIES:Event or webinar
+END:VEVENT
+BEGIN:VEVENT
 UID:g0e7ea991d81@pro.theyappie.com
 DTSTAMP:20261228T000000Z
 DTSTART;VALUE=DATE:20261228

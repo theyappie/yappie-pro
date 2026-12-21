@@ -16,6 +16,18 @@ URL:https://potluckasianamerica.org/event/free-meal-and-water-at-pho-hoang
 CATEGORIES:Event or webinar
 END:VEVENT
 BEGIN:VEVENT
+UID:gf792dbbd527@pro.theyappie.com
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+SUMMARY:OJJDP FY 2026 Second Chance Act Youth Reentry Program
+DESCRIPTION:Funding or fellowship deadline (Federal grant). From USDOJ-OJP
+ -OJJDP. Closing date for applications. Opportunity O-OJJDP-2026-172751\, 
+ open since 2026-09-25\, posted.
+URL:https://www.grants.gov/search-results-detail/363961
+CATEGORIES:Funding or fellowship deadline
+END:VEVENT
+BEGIN:VEVENT
 UID:f0c7b1d292e0@pro.theyappie.com
 DTSTAMP:20261222T000000Z
 DTSTART:20261222T000000Z
@@ -710,19 +722,6 @@ URL:https://www.grants.gov/search-results-detail/363912
 CATEGORIES:Funding or fellowship deadline
 END:VEVENT
 BEGIN:VEVENT
-UID:g1e1ae5cd06e@pro.theyappie.com
-DTSTAMP:20270216T000000Z
-DTSTART;VALUE=DATE:20270216
-DTEND;VALUE=DATE:20270217
-SUMMARY:F27AS00034 Yukon River Salmon Research and Management (R&M) Assist
- ance
-DESCRIPTION:Funding or fellowship deadline (Federal grant). From DOI-FWS. 
- Closing date for applications. Opportunity F27AS00034\, open since 2026-1
- 2-18\, posted.
-URL:https://www.grants.gov/search-results-detail/364459
-CATEGORIES:Funding or fellowship deadline
-END:VEVENT
-BEGIN:VEVENT
 UID:g19b704f7081@pro.theyappie.com
 DTSTAMP:20270216T000000Z
 DTSTART;VALUE=DATE:20270216
@@ -976,6 +975,19 @@ DESCRIPTION:Anniversary. From National Archives (DocsTeach). President Car
  g refugees\; central to the history of Southeast Asian resettlement.
 URL:https://docsteach.org/document/refugee-act/
 CATEGORIES:Anniversary
+END:VEVENT
+BEGIN:VEVENT
+UID:g1e1ae5cd06e@pro.theyappie.com
+DTSTAMP:20270318T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:F27AS00034 Yukon River Salmon Research and Management (R&M) Assist
+ ance
+DESCRIPTION:Funding or fellowship deadline (Federal grant). From DOI-FWS. 
+ Closing date for applications. Opportunity F27AS00034\, open since 2026-1
+ 2-18\, posted.
+URL:https://www.grants.gov/search-results-detail/364459
+CATEGORIES:Funding or fellowship deadline
 END:VEVENT
 BEGIN:VEVENT
 UID:ann-tydings-mcduffie-act-2027@pro.theyappie.com

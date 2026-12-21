@@ -109,7 +109,7 @@ UID:f4ab5b0454ab@pro.theyappie.com
 DTSTAMP:20261227T190000Z
 DTSTART:20261227T190000Z
 DTEND:20261227T210000Z
-SUMMARY:Tuna Cut Show
+SUMMARY:Tuna Cutting Show
 DESCRIPTION:Event or webinar. From Potluck Asian America. Our free annual 
  Tuna Cutting Show is back at Japan Village! Watch our chef break down a w
  hole tuna LIVE . Get an up-close look at the different cuts of tuna and l
@@ -132,6 +132,23 @@ URL:https://www.grants.gov/search-results-detail/364171
 CATEGORIES:Funding or fellowship deadline
 END:VEVENT
 BEGIN:VEVENT
+UID:f84f7af6cf13@pro.theyappie.com
+DTSTAMP:20261228T230000Z
+DTSTART:20261228T230000Z
+DTEND:20261229T000000Z
+SUMMARY:Chinese Folk Dance Master Class with Red Silk Dancers
+DESCRIPTION:Event or webinar. From Potluck Asian America. We are delighted
+  to partner with Red Silk Dancers to present another Chinese Folk Dance M
+ aster Class led by Associate Professor Pik-yim Yu\, an award-winning chor
+ eographer\, educator\, and researcher from Hong Kong. Join us for a speci
+ al opportunity to explore the beauty\, artistry\, and rich cultural…
+LOCATION:Abrons Arts Center\, 466 Grand Street\, New York\, NY\, 10002\, U
+ nited States
+URL:https://potluckasianamerica.org/event/chinese-folk-dance-master-class-
+ with-red-silk-dancers/
+CATEGORIES:Event or webinar
+END:VEVENT
+BEGIN:VEVENT
 UID:fc630ef09671@pro.theyappie.com
 DTSTAMP:20270101T030000Z
 DTSTART:20270101T030000Z
@@ -146,6 +163,22 @@ DESCRIPTION:Event or webinar. From Potluck Asian America. MANDO-POP VS. CA
 LOCATION:Hue House\, 56 E 41st St\, New York\, NY
 URL:https://potluckasianamerica.org/event/mando-pop-vs-canto-pop-nye-count
  down-party/
+CATEGORIES:Event or webinar
+END:VEVENT
+BEGIN:VEVENT
+UID:f77ee5fb934b@pro.theyappie.com
+DTSTAMP:20270101T180000Z
+DTSTART:20270101T180000Z
+DTEND:20270101T220000Z
+SUMMARY:Japan Village New Year Celebration
+DESCRIPTION:Event or webinar. From Potluck Asian America. Our annual Japan
+ ese New Year Celebration is BACK! 🇯🇵🎍 Ring in 2027 with a taste 
+ of Japanese tradition right here in Brooklyn! 🎉 Join us for a day fill
+ ed with Japanese cultural experiences\, including mochi pounding\, sake b
+ arrel breaking (Kagami Biraki)\, and kimono rentals for women and men…
+LOCATION:Japan Village\, 934 3rd Avenue\, Brooklyn\, NY\, 11232
+URL:https://potluckasianamerica.org/event/japan-village-new-year-celebrati
+ on/
 CATEGORIES:Event or webinar
 END:VEVENT
 BEGIN:VEVENT
@@ -300,43 +333,6 @@ URL:https://www.federalregister.gov/documents/2026/12/10/2026-25089/submis
  sion-for-omb-review-comment-request-proposed-collection-imls-native-hawai
  ian-library-services
 CATEGORIES:Comment deadline
-END:VEVENT
-BEGIN:VEVENT
-UID:f4195f09c6dd@pro.theyappie.com
-DTSTAMP:20270109T163000Z
-DTSTART:20270109T163000Z
-DTEND:20270109T173000Z
-SUMMARY:Public Tour of With a Single Step: Stories in the Making of Americ
- a
-DESCRIPTION:Event or webinar. From Potluck Asian America. Join a MOCA educ
- ator for a public gallery tour of MOCA’s core exhibition\, With a Singl
- e Step: Stories in the Making of America\, which provides an overview of 
- the Chinese in America from the 19th century through the present day. Ite
- ms in the Museum’s collection are used to highlight the major…
-LOCATION:Museum of Chinese in America (MOCA)\, 215 Centre Street\, New Yor
- k\, NY\, 10013
-URL:https://potluckasianamerica.org/event/public-tour-of-with-a-single-ste
- p-stories-in-the-making-of-america-21/
-CATEGORIES:Event or webinar
-END:VEVENT
-BEGIN:VEVENT
-UID:f48cae80b937@pro.theyappie.com
-DTSTAMP:20270109T190000Z
-DTSTART:20270109T190000Z
-DTEND:20270109T210000Z
-SUMMARY:MOCACREATE: Texture\, Texture\, Everywhere! with Teaching Artist Y
- u Rong
-DESCRIPTION:Event or webinar. From Potluck Asian America. Bumpy\, smooth\,
-  ridged\, squishy— so many textures to discover! Before our special exh
- ibitions\, Ed Young’s Bright Worlds and Hilda Shen: Their Landscapes\, 
- close on January 24\, join us for one last jaunt through these wonderfull
- y textured worlds. Explore the exhibits\, hunt for fascinating textures
- …
-LOCATION:Museum of Chinese in America (MOCA)\, 215 Centre Street\, New Yor
- k\, NY\, 10013
-URL:https://potluckasianamerica.org/event/mocacreate-texture-texture-every
- where-with-teaching-artist-yu-rong/
-CATEGORIES:Event or webinar
 END:VEVENT
 BEGIN:VEVENT
 UID:cmt-9b585772cf75@pro.theyappie.com

@@ -397,18 +397,6 @@ URL:https://www.grants.gov/search-results-detail/334326
 CATEGORIES:Funding or fellowship deadline
 END:VEVENT
 BEGIN:VEVENT
-UID:g4d45e49d5c1@pro.theyappie.com
-DTSTAMP:20270112T000000Z
-DTSTART;VALUE=DATE:20270112
-DTEND;VALUE=DATE:20270113
-SUMMARY:Genesis Mission Graduate Fellowship Pilot
-DESCRIPTION:Funding or fellowship deadline (Federal grant). From PAMS-SC. 
- Closing date for applications. Opportunity DE-FOA-0003673\, open since 20
- 26-10-08\, posted.
-URL:https://www.grants.gov/search-results-detail/364033
-CATEGORIES:Funding or fellowship deadline
-END:VEVENT
-BEGIN:VEVENT
 UID:obs-korean-american-day-2027@pro.theyappie.com
 DTSTAMP:20270113T000000Z
 DTSTART;VALUE=DATE:20270113
@@ -1034,6 +1022,18 @@ DESCRIPTION:Anniversary. From Legal Information Institute\, Cornell Law Sc
  itizenship coverage.
 URL:https://www.law.cornell.edu/supremecourt/text/169/649
 CATEGORIES:Anniversary
+END:VEVENT
+BEGIN:VEVENT
+UID:g4f7b5c4a9d4@pro.theyappie.com
+DTSTAMP:20270401T000000Z
+DTSTART;VALUE=DATE:20270401
+DTEND;VALUE=DATE:20270402
+SUMMARY:Early Career Research Program (ECRP)
+DESCRIPTION:Funding or fellowship deadline (Federal grant). From PAMS-SC. 
+ Closing date for applications. Opportunity DE-FOA-0003666\, open since 20
+ 26-12-22\, posted.
+URL:https://www.grants.gov/search-results-detail/364471
+CATEGORIES:Funding or fellowship deadline
 END:VEVENT
 BEGIN:VEVENT
 UID:g92f7cd507b7@pro.theyappie.com

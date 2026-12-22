@@ -4,18 +4,6 @@ PRODID:-//The Yappie Pro//Events and funding//EN
 CALSCALE:GREGORIAN
 X-WR-CALNAME:The Yappie Pro: events and funding deadlines
 BEGIN:VEVENT
-UID:f11d2acd0483@pro.theyappie.com
-DTSTAMP:20261221T200000Z
-DTSTART:20261221T200000Z
-DTEND:20261222T000000Z
-SUMMARY:FREE Meal and Water at Phở Hoàng
-DESCRIPTION:Event or webinar. From Potluck Asian America
-LOCATION:Phở Hoàng\, 4101 Kissena Blvd\, Flushing\, NY\, 11355
-URL:https://potluckasianamerica.org/event/free-meal-and-water-at-pho-hoang
- /
-CATEGORIES:Event or webinar
-END:VEVENT
-BEGIN:VEVENT
 UID:gf792dbbd527@pro.theyappie.com
 DTSTAMP:20261222T000000Z
 DTSTART;VALUE=DATE:20261222
@@ -1893,6 +1881,31 @@ DESCRIPTION:Election date. From Al Jazeera. The full DNC approved its 2028
 URL:https://www.aljazeera.com/news/2026/8/15/us-democrats-finalise-major-s
  hakeup-to-2028-presidential-primary-calendar
 CATEGORIES:Election date
+END:VEVENT
+BEGIN:VEVENT
+UID:obs-lunar-new-year-2028@pro.theyappie.com
+DTSTAMP:20280126T000000Z
+DTSTART;VALUE=DATE:20280126
+DTEND;VALUE=DATE:20280127
+SUMMARY:Lunar New Year
+DESCRIPTION:Observance. From PublicHolidays.com. Start of the lunar year\,
+  celebrated by Chinese\, Korean\, Vietnamese and other Asian American com
+ munities\; a major annual hook for community\, business and policy conten
+ t.
+URL:https://publicholidays.com/lunar-new-year/
+CATEGORIES:Observance
+END:VEVENT
+BEGIN:VEVENT
+UID:obs-tet-2028@pro.theyappie.com
+DTSTAMP:20280126T000000Z
+DTSTART;VALUE=DATE:20280126
+DTEND;VALUE=DATE:20280127
+SUMMARY:Tet (Vietnamese New Year)
+DESCRIPTION:Observance. From timeanddate.com. Vietnamese lunar new year\, 
+ the biggest family and community holiday for Vietnamese Americans\, with 
+ festivals and temple and market events in the days around it.
+URL:https://timeanddate.com/holidays/vietnam/tet-new-year
+CATEGORIES:Observance
 END:VEVENT
 BEGIN:VEVENT
 UID:el-dnc-nv-2028@pro.theyappie.com

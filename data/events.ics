@@ -323,6 +323,21 @@ URL:https://www.federalregister.gov/documents/2026/12/10/2026-25089/submis
 CATEGORIES:Comment deadline
 END:VEVENT
 BEGIN:VEVENT
+UID:f90775df55d7@pro.theyappie.com
+DTSTAMP:20270109T160000Z
+DTSTART:20270109T160000Z
+DTEND:20270109T230000Z
+SUMMARY:Indonesian Food Bazaar
+DESCRIPTION:Event or webinar. From Potluck Asian America. Let’s welcome 
+ 2027 with a renewed spirit\, hearts filled with happiness\, positive ener
+ gy\, and togetherness! Join us for our first NY Indonesian Food Bazaar of
+  2027! Bring your family and friends\, enjoy authentic Indonesian cuisine
+ \, traditional snacks\, refreshing drinks\, and create wonderful…
+LOCATION:NY
+URL:https://potluckasianamerica.org/event/indonesian-food-bazaar/
+CATEGORIES:Event or webinar
+END:VEVENT
+BEGIN:VEVENT
 UID:cmt-9b585772cf75@pro.theyappie.com
 DTSTAMP:20270111T000000Z
 DTSTART;VALUE=DATE:20270111

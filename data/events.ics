@@ -4,18 +4,6 @@ PRODID:-//The Yappie Pro//Events and funding//EN
 CALSCALE:GREGORIAN
 X-WR-CALNAME:The Yappie Pro: events and funding deadlines
 BEGIN:VEVENT
-UID:gf792dbbd527@pro.theyappie.com
-DTSTAMP:20261222T000000Z
-DTSTART;VALUE=DATE:20261222
-DTEND;VALUE=DATE:20261223
-SUMMARY:OJJDP FY 2026 Second Chance Act Youth Reentry Program
-DESCRIPTION:Funding or fellowship deadline (Federal grant). From USDOJ-OJP
- -OJJDP. Closing date for applications. Opportunity O-OJJDP-2026-172751\, 
- open since 2026-09-25\, posted.
-URL:https://www.grants.gov/search-results-detail/363961
-CATEGORIES:Funding or fellowship deadline
-END:VEVENT
-BEGIN:VEVENT
 UID:g9d316fb8e2f@pro.theyappie.com
 DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20261223

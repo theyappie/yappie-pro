@@ -511,19 +511,6 @@ URL:https://nps.gov/places/u-s-immigration-station-angel-island.htm
 CATEGORIES:Anniversary
 END:VEVENT
 BEGIN:VEVENT
-UID:g185aca9cead@pro.theyappie.com
-DTSTAMP:20270121T000000Z
-DTSTART;VALUE=DATE:20270121
-DTEND;VALUE=DATE:20270122
-SUMMARY:FY27 Guidelines for Brownfield Assessment Grants (Community-wide A
- ssessment Grants for States and Tribes)
-DESCRIPTION:Funding or fellowship deadline (Federal grant). From EPA. Clos
- ing date for applications. Opportunity EPA-OLEM-OBLR-26-04\, open since 2
- 026-11-02\, posted.
-URL:https://www.grants.gov/search-results-detail/364200
-CATEGORIES:Funding or fellowship deadline
-END:VEVENT
-BEGIN:VEVENT
 UID:g06863bf4025@pro.theyappie.com
 DTSTAMP:20270122T000000Z
 DTSTART;VALUE=DATE:20270122
@@ -584,6 +571,19 @@ DESCRIPTION:Funding or fellowship deadline (Federal grant). From HHS-NIH11
  . Closing date for applications. Opportunity PAR-24-260\, open since 2024
  -08-12\, posted.
 URL:https://www.grants.gov/search-results-detail/355987
+CATEGORIES:Funding or fellowship deadline
+END:VEVENT
+BEGIN:VEVENT
+UID:g185aca9cead@pro.theyappie.com
+DTSTAMP:20270128T000000Z
+DTSTART;VALUE=DATE:20270128
+DTEND;VALUE=DATE:20270129
+SUMMARY:FY27 Guidelines for Brownfield Assessment Grants (Community-wide A
+ ssessment Grants for States and Tribes)
+DESCRIPTION:Funding or fellowship deadline (Federal grant). From EPA. Clos
+ ing date for applications. Opportunity EPA-OLEM-OBLR-26-04\, open since 2
+ 026-11-02\, posted.
+URL:https://www.grants.gov/search-results-detail/364200
 CATEGORIES:Funding or fellowship deadline
 END:VEVENT
 BEGIN:VEVENT

@@ -95,6 +95,22 @@ URL:https://potluckasianamerica.org/event/chinese-folk-dance-master-class-
 CATEGORIES:Event or webinar
 END:VEVENT
 BEGIN:VEVENT
+UID:fc3a69490028@pro.theyappie.com
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270108
+SUMMARY:Goodbye South\, Goodbye
+DESCRIPTION:Event or webinar. From Potluck Asian America. Arriving midway 
+ through Hou Hsiao-hsien’s 1990s run of unassailable masterpieces\, Good
+ bye South\, Goodbye is one of his great contemporary films\, and a defini
+ tive generational portrait\, following the schemes and plots of a group o
+ f small-time gangsters in the age of get-rich-quick late-capitalism…
+LOCATION:Film at Lincoln Center’s Walter Reade Theater\, 165 W. 65th Str
+ eet\, New York\, NY\, 10023
+URL:https://potluckasianamerica.org/event/goodbye-south-goodbye/
+CATEGORIES:Event or webinar
+END:VEVENT
+BEGIN:VEVENT
 UID:fc630ef09671@pro.theyappie.com
 DTSTAMP:20270101T030000Z
 DTSTART:20270101T030000Z
@@ -195,6 +211,21 @@ URL:https://www.grants.gov/search-results-detail/364231
 CATEGORIES:Funding or fellowship deadline
 END:VEVENT
 BEGIN:VEVENT
+UID:fe66d41fd5c1@pro.theyappie.com
+DTSTAMP:20270107T000000Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270110
+SUMMARY:Even Cowboys Get the Blues
+DESCRIPTION:Event or webinar. From Potluck Asian America. Even Cowboys Get
+  the Blues By Ankita Sharma Made in collaboration with Danny Archibald an
+ d Isa Hussain Thursday\, January 7 at 7 PM Friday\, January 8 at 7 PM Sat
+ urday\, January 9 at 2 PM and 7 PM Saddle up! The best Telehealth Therapi
+ st in town is taking a Cowboy and his trusty steed on a joyride to…
+LOCATION:The Brick\, 579 Metropolitan Ave\, Brooklyn\, NY\, 11211
+URL:https://potluckasianamerica.org/event/even-cowboys-get-the-blues/
+CATEGORIES:Event or webinar
+END:VEVENT
+BEGIN:VEVENT
 UID:g8adb732bd11@pro.theyappie.com
 DTSTAMP:20270107T000000Z
 DTSTART;VALUE=DATE:20270107
@@ -279,39 +310,6 @@ URL:https://www.federalregister.gov/documents/2026/12/10/2026-25089/submis
  sion-for-omb-review-comment-request-proposed-collection-imls-native-hawai
  ian-library-services
 CATEGORIES:Comment deadline
-END:VEVENT
-BEGIN:VEVENT
-UID:f90775df55d7@pro.theyappie.com
-DTSTAMP:20270109T160000Z
-DTSTART:20270109T160000Z
-DTEND:20270109T230000Z
-SUMMARY:Indonesian Food Bazaar
-DESCRIPTION:Event or webinar. From Potluck Asian America. Let’s welcome 
- 2027 with a renewed spirit\, hearts filled with happiness\, positive ener
- gy\, and togetherness! Join us for our first NY Indonesian Food Bazaar of
-  2027! Bring your family and friends\, enjoy authentic Indonesian cuisine
- \, traditional snacks\, refreshing drinks\, and create wonderful…
-LOCATION:NY
-URL:https://potluckasianamerica.org/event/indonesian-food-bazaar/
-CATEGORIES:Event or webinar
-END:VEVENT
-BEGIN:VEVENT
-UID:f4195f09c6dd@pro.theyappie.com
-DTSTAMP:20270109T163000Z
-DTSTART:20270109T163000Z
-DTEND:20270109T173000Z
-SUMMARY:Public Tour of With a Single Step: Stories in the Making of Americ
- a
-DESCRIPTION:Event or webinar. From Potluck Asian America. Join a MOCA educ
- ator for a public gallery tour of MOCA’s core exhibition\, With a Singl
- e Step: Stories in the Making of America\, which provides an overview of 
- the Chinese in America from the 19th century through the present day. Ite
- ms in the Museum’s collection are used to highlight the major…
-LOCATION:Museum of Chinese in America (MOCA)\, 215 Centre Street\, New Yor
- k\, NY\, 10013
-URL:https://potluckasianamerica.org/event/public-tour-of-with-a-single-ste
- p-stories-in-the-making-of-america-21/
-CATEGORIES:Event or webinar
 END:VEVENT
 BEGIN:VEVENT
 UID:cmt-9b585772cf75@pro.theyappie.com

@@ -350,6 +350,18 @@ URL:https://www.grants.gov/search-results-detail/334326
 CATEGORIES:Funding or fellowship deadline
 END:VEVENT
 BEGIN:VEVENT
+UID:g4d45e49d5c1@pro.theyappie.com
+DTSTAMP:20270112T000000Z
+DTSTART;VALUE=DATE:20270112
+DTEND;VALUE=DATE:20270113
+SUMMARY:Genesis Mission Graduate Fellowship Pilot
+DESCRIPTION:Funding or fellowship deadline (Federal grant). From PAMS-SC. 
+ Closing date for applications. Opportunity DE-FOA-0003673\, open since 20
+ 26-10-08\, posted.
+URL:https://www.grants.gov/search-results-detail/364033
+CATEGORIES:Funding or fellowship deadline
+END:VEVENT
+BEGIN:VEVENT
 UID:obs-korean-american-day-2027@pro.theyappie.com
 DTSTAMP:20270113T000000Z
 DTSTART;VALUE=DATE:20270113

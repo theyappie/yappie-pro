@@ -4,19 +4,6 @@ PRODID:-//The Yappie Pro//Events and funding//EN
 CALSCALE:GREGORIAN
 X-WR-CALNAME:The Yappie Pro: events and funding deadlines
 BEGIN:VEVENT
-UID:g9d316fb8e2f@pro.theyappie.com
-DTSTAMP:20261223T000000Z
-DTSTART;VALUE=DATE:20261223
-DTEND;VALUE=DATE:20261224
-SUMMARY:Cooperative Agreement for affiliated Partner with the Californian 
- Cooperative Ecosystem Studies Unit
-DESCRIPTION:Funding or fellowship deadline (Federal grant). From DOI-USGS1
- . Closing date for applications. Opportunity G27AS00090\, open since 2026
- -11-02\, posted.
-URL:https://www.grants.gov/search-results-detail/364194
-CATEGORIES:Funding or fellowship deadline
-END:VEVENT
-BEGIN:VEVENT
 UID:fac46dbff954@pro.theyappie.com
 DTSTAMP:20261224T000000Z
 DTSTART:20261224T000000Z

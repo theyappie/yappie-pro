@@ -4,23 +4,6 @@ PRODID:-//The Yappie Pro//Events and funding//EN
 CALSCALE:GREGORIAN
 X-WR-CALNAME:The Yappie Pro: events and funding deadlines
 BEGIN:VEVENT
-UID:fac46dbff954@pro.theyappie.com
-DTSTAMP:20261224T000000Z
-DTSTART:20261224T000000Z
-DTEND:20261224T013000Z
-SUMMARY:Ghibli Dreams & Nutcracker Holiday Jazz
-DESCRIPTION:Event or webinar. From Potluck Asian America. Embark on a jour
- ney where two enchanted worlds converge in an unforgettable holiday jazz 
- celebration featuring the Victor Lin Trio. Studio Ghibli’s ethereal sou
- ndscapes and Tchaikovsky’s timeless Nutcracker suite find harmony with 
- a fresh\, jazzy twist. Through reimagined jazz arrangements\, explore…
-LOCATION:The Red Pavilion\, 1241 Flushing Ave\, Brooklyn\, NY\, 11237\, Un
- ited States
-URL:https://potluckasianamerica.org/event/ghibli-dreams-nutcracker-holiday
- -jazz-2/
-CATEGORIES:Event or webinar
-END:VEVENT
-BEGIN:VEVENT
 UID:f0761206426e@pro.theyappie.com
 DTSTAMP:20261225T230000Z
 DTSTART:20261225T230000Z

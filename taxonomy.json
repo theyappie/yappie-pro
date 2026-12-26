@@ -571,7 +571,7 @@
   "issue": "\\b(immigra\\w+|non-?immigra\\w+|birth tourism|visas?|green cards?|naturaliz\\w+|citizenship|birthright|refugees?|asylum|deport\\w+|H-?1B|H-?4|public charge|temporary protected status|DACA|language access|limited english|english proficien\\w+|census|race and ethnic\\w*|racial and ethnic|disaggregat\\w+|hate crimes?|hate incidents?)\\b"
  },
  "research": {
-  "note": "Research page: a news story or organization statement is listed there when its headline or summary matches one of these patterns, tried in this order (a poll or survey wins over a report, a report over plain data). 'ignore' removes look-alike phrases before matching (polls as in voting, data centers, ethnic studies, weather forecasts). A forecast counts only when it is about the economy, a budget, tourism or population. The page's copy of these rules is written from here by scripts/pages.sh. Items from the Policy tracker are never listed, and a source typed 'research' (AP-NORC) always is. Patterns are case-insensitive.",
+  "note": "Research page: a news story or organization statement is listed there when its headline or summary matches one of these patterns, tried in this order (a poll or survey wins over a report, a report over plain data). 'ignore' removes look-alike phrases before matching (polls as in voting, data centers, ethnic studies). A forecast (weather, storms) is not data; it counts only when it is about the economy, a budget, tourism or population. The page's copy of these rules is written from here by scripts/pages.sh. Items from the Policy tracker are never listed, and a source typed 'research' (AP-NORC) always is. Patterns are case-insensitive.",
   "labels": {
    "poll": "Survey",
    "report": "Report",

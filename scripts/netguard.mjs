@@ -58,3 +58,15 @@ export async function publicFetch(url, init = {}) {
     try { u = new URL(to, u); } catch { throw new Error("redirected to an address that cannot be read"); }
   }
 }
+
+/** fetch() for a request that carries an API key: follows up to three redirects, and only within the same site, because fetch on its own would send the key header on to whatever address the answer names. Same arguments and answer as fetch(). */
+export async function sameOriginFetch(url, init) {
+  for (let hop = 0; ; hop++) {
+    const res = await fetch(url, { ...init, redirect: "manual" }), to = res.status >= 300 && res.status < 400 ? res.headers.get("location") : null;
+    if (!to) return res;
+    try { await res.body?.cancel(); } catch { /* nothing to release */ }
+    let next; try { next = new URL(to, url); } catch { next = null; }
+    if (hop >= 3 || !next || next.origin !== new URL(url).origin) throw new Error("the API answered with a redirect to another address");
+    url = next.href;
+  }
+}

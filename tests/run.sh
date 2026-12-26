@@ -12,6 +12,7 @@ for t in collector collector_options collector_builtin collector_custom collecto
   run "$t" node "$R/tests/${t}_test.mjs" "$R" "$T/tmp_$t"
 done
 run fields node "$R/tests/fields_test.mjs" "$R"
+run research node "$R/tests/research_test.mjs" "$R"
 run design node "$R/tests/design_test.mjs" "$R"
 run threads node "$R/tests/threads_test.mjs" "$R" "$R/data/feed.json" "$T/tmp_threads"
 run events_span node "$R/tests/events_span_test.mjs" "$R"

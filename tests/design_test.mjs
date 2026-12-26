@@ -20,5 +20,17 @@ for (const f of FILES) {
   for (const m of css.matchAll(/@media[^{]*?(min|max)-width\s*:\s*(\d+)px/g)) if (!WIDTHS.has(+m[2])) fail(f, `breakpoint ${m[1]}-width:${m[2]}px (use 599/600, 839/840, 1199/1200 or 1599/1600)`);
   if (!/--s4:16px/.test(css) || !/--t-b:/.test(css)) fail(f, "the DESIGN.md tokens are missing from :root");
 }
+// about.html is written by hand, so it must keep the main page's logo, font stylesheet and colours (light and dark)
+{
+  const main = readFileSync(join(R, "index.html"), "utf8"), about = readFileSync(join(R, "about.html"), "utf8");
+  const logo = h => h.match(/src="(data:image\/svg\+xml;base64,[^"]+)"/)?.[1], fonts = h => h.match(/https:\/\/use\.typekit\.net\/[a-z0-9]+\.css/)?.[0];
+  if (!logo(about) || logo(about) !== logo(main)) fail("about.html", "the logo differs from index.html's");
+  if (!fonts(about) || fonts(about) !== fonts(main)) fail("about.html", "the font stylesheet differs from index.html's");
+  const vars = block => Object.fromEntries([...(block ?? "").matchAll(/(--[a-z]+):(#[0-9a-f]{3,8})/gi)].map(m => [m[1], m[2].toLowerCase()]));
+  const mainL = vars(main.match(/:root\{([^}]*)\}/)?.[1]), mainD = vars(main.match(/:root:not\(\[data-theme="light"\]\)\{([^}]*)\}/)?.[1]);
+  const aboutL = vars(about.match(/:root\{([^}]*)\}/)?.[1]), aboutD = vars(about.match(/prefers-color-scheme:dark\)\{:root\{([^}]*)\}/)?.[1]);
+  if (Object.keys(aboutL).length < 4 || Object.keys(aboutD).length < 4) fail("about.html", "its light or dark colours could not be read");
+  for (const [mode, a, m] of [["light", aboutL, mainL], ["dark", aboutD, { ...mainL, ...mainD }]]) for (const [k, v] of Object.entries(a)) if (m[k] !== v) fail("about.html", `${mode} ${k} is ${v}, index.html has ${m[k] ?? "none"}`);
+}
 if (bad) process.exit(1);
 console.log(`ALL PASS ${FILES.length} pages follow DESIGN.md`);

@@ -1,7 +1,7 @@
 // The collector's address guard (scripts/netguard.mjs) refuses private and internal addresses, also when a public-looking request is redirected to one.
 // usage: node netguard_test.mjs <repo>     (needs no internet: the redirecting server runs on this computer)
 import { createServer } from "node:http"; import { resolve } from "node:path"; import { pathToFileURL } from "node:url";
-const R = resolve(process.argv[2] ?? "."), { publicFetch, privateAddress } = await import(pathToFileURL(R + "/scripts/netguard.mjs").href);
+const R = resolve(process.argv[2] ?? "."), { publicFetch, privateAddress, sameOriginFetch } = await import(pathToFileURL(R + "/scripts/netguard.mjs").href);
 const ok = []; const chk = (name, c) => { ok.push(!!c); console.log((c ? "ok   " : "FAIL ") + name); };
 delete process.env.ALLOW_PRIVATE_FETCH;
 for (const ip of ["10.0.0.1", "127.0.0.1", "169.254.169.254", "172.16.5.4", "192.168.0.10", "100.64.0.1", "0.0.0.0", "::1", "fd12::1", "fe80::1", "::ffff:10.0.0.1"]) chk(`${ip} is private`, privateAddress(ip));
@@ -19,5 +19,15 @@ const why = await publicFetch(`http://127.0.0.1:${s.address().port}/feed`).then(
 delete process.env.ALLOW_PRIVATE_FETCH;
 chk("a redirect to 169.254.169.254 is not followed (" + why + ")", /redirected to a private address/.test(why));
 s.close();
+// a request that carries an API key follows a redirect on the same site, and never one to another site (which would get the key)
+const seenKey = [];
+const k = createServer((q, r) => { seenKey.push(q.url + " " + (q.headers["x-api-key"] ?? "")); if (q.url == "/same") { r.writeHead(302, { location: "/ok" }); r.end(); } else if (q.url == "/away") { r.writeHead(302, { location: "http://localhost:" + k.address().port + "/stolen" }); r.end(); } else { r.end("fine"); } }).listen(0, "127.0.0.1");
+await new Promise(r => k.once("listening", r));
+const kb = `http://127.0.0.1:${k.address().port}`;
+const same = await sameOriginFetch(kb + "/same", { headers: { "x-api-key": "test-key" } }).then(r => r.text(), e => "error: " + e.message);
+chk("a keyed request follows a redirect on the same site", same === "fine" && seenKey.includes("/ok test-key"));
+const away = await sameOriginFetch(kb + "/away", { headers: { "x-api-key": "test-key" } }).then(() => "", e => e.message);
+chk("a keyed request does not follow a redirect to another site (" + away + ")", /redirect to another address/.test(away) && !seenKey.some(x => x.startsWith("/stolen")));
+k.close();
 console.log(ok.every(Boolean) ? "ALL PASS " + ok.length : "SOME FAILED");
 process.exit(ok.every(Boolean) ? 0 : 1);

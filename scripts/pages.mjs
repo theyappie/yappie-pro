@@ -12,7 +12,15 @@ import { SITE_URL } from "./site.mjs";
 const PAGES = ["news", "policy", "advocacy", "research", "hubs", "calendar", "events", "thread", "elections", "orgs", "saved", "404"];
 const dir = process.argv[2] ?? ".", file = join(dir, "index.html");
 if (!existsSync(file)) { console.error(`no index.html in ${dir}`); process.exit(1); }
-const html = readFileSync(file, "utf8");
+const raw = readFileSync(file, "utf8");
+// ---- 0. The research rules: the page's copy (TAXO.rs in index.html) is written from "research" in taxonomy.json, which is where the owner edits them. Done first, because it changes a script. ----
+const html = (() => {
+  const tf = join(dir, "taxonomy.json"); if (!existsSync(tf)) return raw;
+  const m = raw.match(/\nconst TAXO=(\{.*?\});\n/); if (!m) return raw; // the check below stops with a message
+  const page = JSON.parse(m[1]), { note, ...rs } = JSON.parse(readFileSync(tf, "utf8")).research ?? {};
+  if (!rs.labels || !rs.data) return raw;
+  return raw.replace(m[0], () => `\nconst TAXO=${JSON.stringify({ ...page, rs })};\n`);
+})();
 // every script the browser runs (a <script type="application/json"> block is data, not a script)
 const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].filter(m => !/\btype\s*=\s*["']?application\/(?:ld\+)?json/i.test(m[1]));
 if (scripts.some(m => /\bsrc\s*=/i.test(m[1]))) { console.error("index.html loads a script from a file; add its address to the policy in scripts/pages.mjs first."); process.exit(1); }

@@ -9,10 +9,11 @@ import { readFile, writeFile, mkdir, stat } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { publicFetch, USER_AGENT } from "./netguard.mjs";
+import { publicFetch, USER_AGENT, sameOriginFetch } from "./netguard.mjs";
 import { SITE_HOST } from "./site.mjs";
 import { ordinal } from "./util.mjs";
 import { normalizeState, hubList, hubTagger, cleanEvent, cleanFeed, EVENT_KINDS, httpsUrl, renameMap, renamedTo, feedKey } from "./admin.mjs";
+import { icsEsc, fold } from "./ics.mjs";
 
 const UA = { "user-agent": USER_AGENT.events, accept: "*/*" };
 const DAY = 864e5, MIN = 6e4;
@@ -93,9 +94,6 @@ export function parseIcs(text, o = {}) {
     return c;
   });
 }
-const icsEsc = t => String(t ?? "").replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
-const halfPair = (s, n) => n > 0 && n < s.length && /[\ud800-\udbff]/.test(s[n - 1]) && /[\udc00-\udfff]/.test(s[n]); // cutting here would split one character (an emoji) into two broken halves
-const fold = l => { if (Buffer.byteLength(l) <= 74) return l; const parts = []; let s = l, first = true; while (Buffer.byteLength(s) > (first ? 74 : 73)) { let n = first ? 74 : 73; while (Buffer.byteLength(s.slice(0, n)) > (first ? 74 : 73)) n--; if (halfPair(s, n)) n--; parts.push(s.slice(0, n)); s = s.slice(n); first = false; } parts.push(s); return parts.join("\r\n "); };
 const zstamp = ms => new Date(ms).toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
 /** The calendar file people subscribe to: every upcoming event. DTSTAMP is the event's own start, not the time of this run, so the file only changes when an event does (each commit adds to the repository's size for good). */
 export function eventsIcs(events, now = Date.now(), host = SITE_HOST) {
@@ -120,17 +118,6 @@ export function eventsIcs(events, now = Date.now(), host = SITE_HOST) {
 /** The number of the Congress that sits on a day (the 119th began on 3 January 2025; each lasts two years). */
 export const congressOn = ms => { const d = new Date(ms); let y = d.getUTCFullYear(); if (d.getUTCMonth() === 0 && d.getUTCDate() < 3) y--; return Math.floor((y - 1789) / 2) + 1; };
 
-// A request that carries the API key follows a redirect only to the same site; fetch on its own would send the key header on to whatever address the answer names.
-async function sameOriginFetch(url, init) {
-  for (let hop = 0; ; hop++) {
-    const res = await fetch(url, { ...init, redirect: "manual" }), to = res.status >= 300 && res.status < 400 ? res.headers.get("location") : null;
-    if (!to) return res;
-    try { await res.body?.cancel(); } catch { /* nothing to release */ }
-    let next; try { next = new URL(to, url); } catch { next = null; }
-    if (hop >= 3 || !next || next.origin !== new URL(url).origin) throw new Error("the API answered with a redirect to another address");
-    url = next.href;
-  }
-}
 /** The text of an answer, read up to "max" bytes: a calendar file is a few hundred kilobytes, and one that never ends must not fill the runner's memory. */
 async function boundedText(res, max = 5e6) {
   if (Number(res.headers.get("content-length")) > max) { try { await res.body?.cancel(); } catch { /* nothing to release */ } throw new Error("the file is too large"); }

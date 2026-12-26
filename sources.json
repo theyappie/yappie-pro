@@ -7,12 +7,14 @@
   "sources": [
     {
       "name": "AsAmNews",
+      "pin": { "news": 2 },
       "home": "https://asamnews.com",
       "feed": "https://asamnews.com/feed/",
       "backfill": {"modes": ["feed", "google-site"], "site": "asamnews.com"}
     },
     {
       "name": "The Yappie",
+      "pin": { "news": 1 },
       "home": "https://theyappie.com",
       "feed": "https://theyappie.com/feed/",
       "fullText": true,
@@ -63,6 +65,7 @@
     },
     {
       "name": "Pew Research Center",
+      "pin": { "research": 2 },
       "home": "https://www.pewresearch.org/topic/race-ethnicity/",
       "wp": "https://www.pewresearch.org/wp-json/wp/v2/posts?categories=150&per_page=30&orderby=date&order=desc&_fields=link,title,date_gmt,excerpt",
       "kind": "research",
@@ -125,6 +128,7 @@
     },
     {
       "name": "AP-NORC",
+      "pin": { "research": 3 },
       "home": "https://apnorc.org/topics/aapi-data/",
       "feed": "https://apnorc.org/topics/aapi-data/feed/",
       "backfill": {"modes": ["feed"]}
@@ -160,6 +164,7 @@
     },
     {
       "name": "Associated Press",
+      "pin": { "research": 4 },
       "home": "https://apnews.com/hub/asian-americans",
       "google": true,
       "asName": "Associated Press",
@@ -315,12 +320,14 @@
     },
     {
       "name": "The Rebel Yellow",
+      "pin": { "news": 3 },
       "home": "https://www.therebelyellow.com",
       "feed": "https://www.therebelyellow.com/feed",
       "backfill": {"modes": ["substack"]}
     },
     {
       "name": "Joysauce",
+      "pin": { "news": 4 },
       "home": "https://joysauce.com",
       "feed": "https://joysauce.com/feed/"
     },
@@ -480,6 +487,7 @@
     },
     {
       "name": "AAPI Data",
+      "pin": { "research": 1 },
       "home": "https://aapidata.com",
       "wp": "https://aapidata.com/wp-json/wp/v2/posts?categories=13&per_page=20&_fields=link,title,date_gmt,excerpt",
       "kind": "statement",

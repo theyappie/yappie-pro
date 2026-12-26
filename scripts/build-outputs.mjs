@@ -6,6 +6,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { withFeedTaxo } from "./admin.mjs";
 import { isDay } from "./util.mjs";
+import { icsEsc as ics, fold } from "./ics.mjs";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const FEED = process.env.OUT ?? join(ROOT, "data/feed.json");
@@ -76,9 +77,6 @@ for (const f of await readdir(dir)) if (f.endsWith(".xml") && !out.has(f)) await
 { const text = JSON.stringify(index); if (!(await sameAs(join(dir, "index.json"), text))) await writeFile(join(dir, "index.json"), text); }
 
 // Calendar of comment deadlines (all-day events). Subscribe to the raw file URL in Outlook / Google Calendar / Apple Calendar.
-const halfPair = (s, n) => n > 0 && n < s.length && /[\ud800-\udbff]/.test(s[n - 1]) && /[\udc00-\udfff]/.test(s[n]); // cutting here would split one character (an emoji) into two broken halves
-const fold = l => { const b = Buffer.from(l); if (b.length <= 74) return l; const parts = []; let s = l; while (Buffer.byteLength(s) > 74) { let n = 74; while (Buffer.byteLength(s.slice(0, n)) > 74) n--; if (halfPair(s, n)) n--; parts.push(s.slice(0, n)); s = " " + s.slice(n); } parts.push(s); return parts.join("\r\n"); };
-const ics = t => String(t ?? "").replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
 const ymd = d => d.replace(/-/g, ""), next = d => new Date(new Date(d + "T12:00:00Z").getTime() + 864e5).toISOString().slice(0, 10).replace(/-/g, "");
 const zOf = d => new Date(Date.parse(d) || stamp).toISOString().replace(/[-:]/g, "").replace(/\.\d+/, ""); // DTSTAMP is the story's own date, for the same reason
 const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//The Yappie Pro//Comment deadlines//EN", "CALSCALE:GREGORIAN", "X-WR-CALNAME:AAPI comment deadlines"];

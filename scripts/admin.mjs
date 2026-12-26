@@ -171,7 +171,7 @@ export const wordsPattern = words => {
 // ---------------------------------------------------------------- topic hubs: one page per issue that gathers the news, policy items, statements and research about it
 export const HUB_KEY = /^[a-z0-9]+(?:-[a-z0-9]+)*$/, HUB_KEY_MAX = 40;
 const hubKeyOf = label => line(label, 60).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, HUB_KEY_MAX).replace(/-+$/, "");
-/** The hubs in use: the starter hubs (hubs.json) the owner has not hidden, then the owner's own. Each: { k, label, blurb, words, own? }. */
+/** The hubs in use (on the site they are the Issues tab): the starter hubs (hubs.json) the owner has not hidden, then the owner's own. Each: { k, label, blurb, words, own? }. */
 export function hubList(starter, settings) {
   const off = new Set(arr(settings?.hubsOff)), seen = new Set(), out = [];
   for (const h of arr(starter)) {

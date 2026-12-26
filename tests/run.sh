@@ -1,7 +1,7 @@
 #!/bin/bash
 # usage: bash tests/run.sh      (or: npm test)
 # Runs every test suite against this copy of the site, with made-up sources served from this computer (no request leaves it), and prints one line per suite.
-# Exits with an error when any suite fails. The pull-request workflow (.github/workflows/test.yml) runs this, so a dependency update or a change is checked before it is merged.
+# Exits with an error when any suite fails. The tests workflow (.github/workflows/test.yml) runs this on pull requests and on pushes that change code, so a change is checked.
 set -u
 R=$(cd "$(dirname "$0")/.." && pwd); T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
 export ALLOW_PRIVATE_FETCH=1 # the made-up sources are served from 127.0.0.1, which the collector otherwise refuses (scripts/netguard.mjs)
@@ -11,6 +11,7 @@ run() { n=$1; shift; if timeout 900 "$@" > "$T/$n.log" 2>&1; then echo "pass  $n
 for t in collector collector_options collector_builtin collector_custom collector_hubs collector_names collector_backfill collector_admin outputs_stable twins plainterms openstates events calendar_dates audit; do
   run "$t" node "$R/tests/${t}_test.mjs" "$R" "$T/tmp_$t"
 done
+run fields node "$R/tests/fields_test.mjs" "$R"
 run threads node "$R/tests/threads_test.mjs" "$R" "$R/data/feed.json" "$T/tmp_threads"
 run events_span node "$R/tests/events_span_test.mjs" "$R"
 run netguard env -u ALLOW_PRIVATE_FETCH node "$R/tests/netguard_test.mjs" "$R"

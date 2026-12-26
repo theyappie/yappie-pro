@@ -2,7 +2,7 @@
 // usage: node plainterms_test.mjs <repo> <tmp dir>   (a local mock server; no real network)
 import http from "node:http"; import { writeFileSync, readFileSync, mkdirSync, rmSync, cpSync, symlinkSync } from "node:fs"; import { execFile } from "node:child_process";
 import { resolve } from "node:path"; const REPO = resolve(process.argv[2]), TMP = resolve(process.argv[3]); rmSync(TMP, { recursive: true, force: true }); mkdirSync(TMP + "/data", { recursive: true });
-for (const f of ["scripts", "taxonomy.json", "hubs.json", "package.json", "elections.json", "numbers.json", "observances.json", "orgs.json"]) { try { cpSync(REPO + "/" + f, TMP + "/" + f, { recursive: true }); } catch {} }
+for (const f of ["scripts", "taxonomy.json", "hubs.json", "package.json", "elections.json", "observances.json", "orgs.json"]) { try { cpSync(REPO + "/" + f, TMP + "/" + f, { recursive: true }); } catch {} }
 symlinkSync(REPO + "/node_modules", TMP + "/node_modules");
 const res = []; const chk = (n, ok, x = "") => { console.log((ok ? "PASS " : "FAIL ") + n + (ok ? "" : " " + String(x).slice(0, 500))); res.push(!!ok); };
 const rfc = d => new Date(Date.now() - d * 864e5).toUTCString();

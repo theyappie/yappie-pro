@@ -133,6 +133,38 @@ An address that is not one of these (an old or mistyped link) opens the Dashboar
   - Your profile → Settings → Pages → Add a domain: verify `theyappie.com`. It stops any other GitHub user from publishing a site on an address of yours ([GitHub's page](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages)).
   - The admin dashboard has its second lock (`tools/admin/README.md`, step 8).
 
+## Story fields
+
+Every story in `data/feed.json`, `data/latest.json` and `data/archive/*.json` is a small object with short field names (short to keep the files small). The collector writes them, and the page, the RSS and calendar builders, the admin dashboard and the admin Worker read them, so renaming one breaks the others. `tests/fields_test.mjs` fails when a data file has a field that is not in this table: add the field here when you add it to the collector.
+
+| Field | Meaning |
+|---|---|
+| `id` | the story's id |
+| `d` | when it was published (ISO time) |
+| `s` | the source's name |
+| `h` | headline |
+| `u` | link to the story |
+| `k` | section: `news`, `community`, `statement`, `research` or a policy kind (`bill`, `statebill`, `official`, `order`, `govstmt`, `hearing`) |
+| `t` | main topic |
+| `tx` | extra topics |
+| `m` | summary |
+| `cm` | communities |
+| `st` | states |
+| `ph` | the publisher's web address, for stories found through Google News |
+| `hb` | Issues (hubs) the story is in |
+| `th` | story timeline id, shared by stories about the same news |
+| `ty` | policy document type, such as "Rule" or "H.R. 1234" |
+| `ag` | agency or chamber that issued a policy item |
+| `rl` | how a policy item was found to be relevant |
+| `la` | a bill's latest action |
+| `dl` | comment deadline (YYYY-MM-DD) |
+| `bl` | bills the story mentions |
+| `of` | 1 when the source is an official government site |
+| `v` | 1 when the story can be read on this site |
+| `fe` | when the owner featured it |
+| `bt`, `bu`, `bk` | the owner's Breaking mark: when it was set, when it ends, its label |
+| `rt` | research type the owner chose (`poll`, `report`, `data` or `none`) |
+
 ## Tests
 `npm test` (or `bash tests/run.sh`) runs the 21 test suites in `tests/`: the collector, the calendar, the outputs, the admin rules and Worker, the safety checks and the address guard, each against made-up sources served on the same computer, so nothing goes out to the internet. `.github/workflows/test.yml` runs them on every pull request (Dependabot's included) with read-only access and no secrets; a red check means do not merge yet. The workflows' actions are pinned to exact commits (the version is in the comment beside each), and Dependabot proposes updates to those pins monthly, once a new release is 7 days old (a poisoned release is usually found and pulled within days; security fixes are not delayed).
 

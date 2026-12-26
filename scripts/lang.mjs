@@ -1,4 +1,4 @@
-// English-only filter. Rules live in taxonomy.json ("lang") so the page and the PHP collector use the same lists.
+// English-only filter. Rules live in taxonomy.json ("lang").
 export function makeEnglishCheck(tax) {
   const L = tax.lang, en = new Set(L.en), xx = new Set(L.xx), vi = new Set([...L.vi]);
   const inRanges = cp => L.ranges.some(([a, b]) => cp >= a && cp <= b);

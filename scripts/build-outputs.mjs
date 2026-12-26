@@ -5,6 +5,7 @@ import { createHash } from "node:crypto";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { withFeedTaxo } from "./admin.mjs";
+import { isDay } from "./util.mjs";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const FEED = process.env.OUT ?? join(ROOT, "data/feed.json");
@@ -65,7 +66,6 @@ for (const f of await readdir(adir)) if (f.endsWith(".json") && !months.has(f.sl
 
 add("policy.xml", "The Yappie Pro: policy tracker", "Bills, rules, executive actions, hearings and government statements from .gov sources.", by(x => POLK.has(x.k)), "kind");
 // A deadline is an Eastern-time day (comment periods close at 11:59 p.m. Eastern), and it must be a real day: one item with a date like 2026-13-45 used to stop this whole step.
-const isDay = s => typeof s === "string" && /^\d{4}-\d\d-\d\d$/.test(s) && !Number.isNaN(Date.parse(s + "T00:00:00Z"));
 const todayET = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" }).format(stamp);
 const dl = by(x => isDay(x.dl) && x.dl >= todayET).sort((a, b) => a.dl.localeCompare(b.dl) || String(a.id).localeCompare(String(b.id))); // only what is still open: the year's closed comment periods stay on the Policy page but are not a to-do list
 add("deadlines.xml", "The Yappie Pro: comment deadlines", "Federal Register items open for public comment, soonest deadline first.", dl, "deadlines");

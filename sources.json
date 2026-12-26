@@ -2393,8 +2393,7 @@
   "congress": {
     "enabled": true,
     "days": 10,
-    "maxPages": 6,
-    "keyEnv": "CONGRESS_API_KEY"
+    "maxPages": 6
   },
   "backfill": {
     "delayMs": 350,

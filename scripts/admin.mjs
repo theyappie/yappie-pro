@@ -1,3 +1,5 @@
+// The shared rules file. Despite its name it is not only for the admin dashboard: the collector (fetch.mjs, events.mjs, build-outputs.mjs) imports it,
+// and tools/admin/build.mjs pastes it into the admin Worker and the dashboard page, so it must not import anything.
 // Admin decisions for The Yappie Pro: what the owner changed by hand in the admin dashboard (tools/admin) and how the collector (scripts/fetch.mjs) applies it.
 // Pure functions, no file or network access. The collector and the admin Worker both use this file (the Worker build inlines it), so the rules are written once.
 //
@@ -593,7 +595,7 @@ const escText = t => t.replace(/&(?!#?[a-zA-Z0-9]+;)/g, "&amp;").replace(/</g, "
 // which broke every link and picture address with more than one parameter. References that an earlier save doubled ("&amp;amp;") are put right here as well.
 const escAttr = t => t.replace(/&(?:amp;)+/gi, "&").replace(/&(?!#?[a-zA-Z0-9]+;)/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const NAMED = { colon: ":", tab: "\t", newline: "\n", sol: "/", lpar: "(", rpar: ")" };
-const codePoint = n => Number.isInteger(n) && n > 0 && n <= 0x10ffff && !(n >= 0xd800 && n <= 0xdfff) ? String.fromCodePoint(n) : " "; // &#x110000; and the like are not characters; String.fromCodePoint would throw
+export const codePoint = n => Number.isInteger(n) && n > 0 && n <= 0x10ffff && !(n >= 0xd800 && n <= 0xdfff) ? String.fromCodePoint(n) : " "; // &#x110000; and the like are not characters; String.fromCodePoint would throw
 const safeHref = (v, imgOnly) => {
   const d = String(v).replace(/&#x([0-9a-f]+);?/gi, (_, h) => codePoint(parseInt(h, 16))).replace(/&#(\d+);?/g, (_, n) => codePoint(+n)).replace(/&([a-z]+);/gi, (m, n) => NAMED[n.toLowerCase()] ?? m);
   const c = d.replace(/[\u0000- \u007F-\u009F]+/g, "");

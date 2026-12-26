@@ -9,10 +9,12 @@ import { readFile, writeFile, mkdir, stat } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { publicFetch } from "./netguard.mjs";
+import { publicFetch, USER_AGENT } from "./netguard.mjs";
+import { SITE_HOST } from "./site.mjs";
+import { ordinal } from "./util.mjs";
 import { normalizeState, hubList, hubTagger, cleanEvent, cleanFeed, EVENT_KINDS, httpsUrl, renameMap, renamedTo, feedKey } from "./admin.mjs";
 
-const UA = { "user-agent": "TheYappiePro/1.0 (open-source policy index; events)", accept: "*/*" };
+const UA = { "user-agent": USER_AGENT.events, accept: "*/*" };
 const DAY = 864e5, MIN = 6e4;
 const sha = s => createHash("sha1").update(String(s)).digest("hex");
 const clip = (s, n) => { s = String(s ?? "").replace(/\s+/g, " ").trim(); if (s.length <= n) return s; const c = s.slice(0, n - 1), i = c.lastIndexOf(" "); return (i > n * 0.6 ? c.slice(0, i) : c).replace(/[ ,;:.\-–]+$/, "") + "…"; };
@@ -96,7 +98,7 @@ const halfPair = (s, n) => n > 0 && n < s.length && /[\ud800-\udbff]/.test(s[n -
 const fold = l => { if (Buffer.byteLength(l) <= 74) return l; const parts = []; let s = l, first = true; while (Buffer.byteLength(s) > (first ? 74 : 73)) { let n = first ? 74 : 73; while (Buffer.byteLength(s.slice(0, n)) > (first ? 74 : 73)) n--; if (halfPair(s, n)) n--; parts.push(s.slice(0, n)); s = s.slice(n); first = false; } parts.push(s); return parts.join("\r\n "); };
 const zstamp = ms => new Date(ms).toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
 /** The calendar file people subscribe to: every upcoming event. DTSTAMP is the event's own start, not the time of this run, so the file only changes when an event does (each commit adds to the repository's size for good). */
-export function eventsIcs(events, now = Date.now(), host = "pro.theyappie.com") {
+export function eventsIcs(events, now = Date.now(), host = SITE_HOST) {
   const L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//The Yappie Pro//Events and funding//EN", "CALSCALE:GREGORIAN", "X-WR-CALNAME:The Yappie Pro: events and funding deadlines"];
   for (const ev of events) {
     if (endMs(ev) < now) continue;
@@ -115,12 +117,11 @@ export function eventsIcs(events, now = Date.now(), host = "pro.theyappie.com") 
 }
 
 // ---------------------------------------------------------------- the sources
-const ordinal = n => n + (n % 100 >= 11 && n % 100 <= 13 ? "th" : ({ 1: "st", 2: "nd", 3: "rd" })[n % 10] ?? "th");
 /** The number of the Congress that sits on a day (the 119th began on 3 January 2025; each lasts two years). */
 export const congressOn = ms => { const d = new Date(ms); let y = d.getUTCFullYear(); if (d.getUTCMonth() === 0 && d.getUTCDate() < 3) y--; return Math.floor((y - 1789) / 2) + 1; };
 
 // A request that carries the API key follows a redirect only to the same site; fetch on its own would send the key header on to whatever address the answer names.
-async function sameSiteFetch(url, init) {
+async function sameOriginFetch(url, init) {
   for (let hop = 0; ; hop++) {
     const res = await fetch(url, { ...init, redirect: "manual" }), to = res.status >= 300 && res.status < 400 ? res.headers.get("location") : null;
     if (!to) return res;
@@ -141,7 +142,7 @@ async function boundedText(res, max = 5e6) {
 const ET_DAY = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" }); // deadlines are Eastern-time days
 async function getJson(url, init = {}, ms = 30000) {
   const keyed = !!init.headers?.["x-api-key"];
-  const res = await (keyed ? sameSiteFetch : fetch)(url, { ...init, headers: { ...UA, accept: "application/json", ...(init.headers ?? {}) }, signal: AbortSignal.timeout(ms) });
+  const res = await (keyed ? sameOriginFetch : fetch)(url, { ...init, headers: { ...UA, accept: "application/json", ...(init.headers ?? {}) }, signal: AbortSignal.timeout(ms) });
   if (res.status === 429) { const e = new Error("rate limited (HTTP 429)"); e.rate = true; throw e; }
   if (!res.ok) throw new Error("HTTP " + res.status);
   return res.json();

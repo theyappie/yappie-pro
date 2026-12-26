@@ -1,9 +1,21 @@
 name: tests
-# Runs every test suite (tests/run.sh) on each pull request, such as a Dependabot update, so a change is checked before it is merged.
+# Runs every test suite (tests/run.sh) on each pull request, such as a Dependabot update, so a change is checked before it is merged,
+# and on each push to main that changes code or settings (the bot's data commits every 10 minutes are left out by the path list).
 # It reads the code and nothing else: no secrets, read-only access, and the suites' made-up sources are served on the runner itself.
 on:
   pull_request:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - "tests/**"
+      - "tools/**"
+      - "index.html"
+      - "about.html"
+      - "*.json"
+      - "package*.json"
+      - ".github/**"
 permissions:
   contents: read
 concurrency:
@@ -22,3 +34,8 @@ jobs:
         with: { node-version: 24, cache: npm }
       - run: npm ci --ignore-scripts
       - run: npm test
+      # tools/admin/worker.js is built from scripts/admin.mjs and tools/admin/src; fail when someone changed those and forgot to rebuild
+      - name: The admin Worker file is up to date
+        run: |
+          node tools/admin/build.mjs
+          git diff --exit-code tools/admin/worker.js || { echo "::error::tools/admin/worker.js is out of date. Run: node tools/admin/build.mjs"; exit 1; }

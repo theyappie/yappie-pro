@@ -1,14 +1,17 @@
-// The Yappie Pro — feed collector (Node 20+). Usage: node scripts/fetch.mjs
+// The Yappie Pro — the collector (Node 20+). Usage: node scripts/fetch.mjs
+// Despite its name, this is the whole update run: it reads every source in sources.json and the government APIs, cleans, tags and merges the stories,
+// and writes data/feed.json and the files beside it. Run by .github/workflows/update.yml about every 10 minutes; tests run it through tests/shim_fetch.mjs.
 import { readFile, writeFile, mkdir, readdir, unlink, stat } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { XMLParser } from "fast-xml-parser";
-import { publicFetch } from "./netguard.mjs"; // fetch that refuses private and internal addresses, also after a redirect
+import { publicFetch, USER_AGENT } from "./netguard.mjs"; // fetch that refuses private and internal addresses, also after a redirect
 import { makeTagger, TAXO_PATH } from "./tag.mjs";
 import { makeEnglishCheck } from "./lang.mjs";
 import { expandYears } from "./years.mjs";
-import { normalizeState, applyEdits, breakingOn, placeOf, withCustom, newsKindKeys, kindState, feedTaxo, hubList, hubTagger, feedHubs, renameMap, renamedTo, mergeOrgs, orgsChanged, sanitizeHtml } from "./admin.mjs";
+import { ordinal, isDay } from "./util.mjs";
+import { normalizeState, applyEdits, breakingOn, placeOf, withCustom, newsKindKeys, kindState, feedTaxo, hubList, hubTagger, feedHubs, renameMap, renamedTo, mergeOrgs, orgsChanged, sanitizeHtml, codePoint } from "./admin.mjs";
 
 const CFG = process.env.SOURCES ?? fileURLToPath(new URL("../sources.json", import.meta.url));
 const OUT = process.env.OUT ?? fileURLToPath(new URL("../data/feed.json", import.meta.url));
@@ -63,7 +66,7 @@ const parser = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: "@_
 // "aanhpi" stays in this pattern only so that official documents and outlets that use that spelling are still recognised; nothing shows or searches for it.
 const AAPI = /\b(asian[- ]americans?|asian[- ]pacific(?: american| islander)s?|asian (?:and|&) pacific islanders?|aapi|aanhpi|nhpi|pacific islanders?|native hawaiians?|hawai\S*|guam|chamorro|samoa\w*|micronesia\w*|marshallese|cofa|palau|tongan|fijian|filipino|chinese americans?|korean americans?|japanese americans?|hmong|cambodian|laotian|south asian|indian americans?|sikh|stop aapi hate|anti-asian|chinatown|little tokyo|koreatown|japantown|little saigon|manilatown|nisei|sansei|yonsei|issei|nikkei|jacl|manzanar|tule lake|heart mountain)\b/i;
 
-// Tags (topic, communities, states, bills) come from taxonomy.json, which the page and the PHP collector read too.
+// Tags (topic, communities, states, bills) come from taxonomy.json. The page keeps its own copy of the names in index.html (const TAXO).
 // The owner's decisions from the admin dashboard (admin.json: edits, deleted and approved items, items added by hand, topics, communities and News categories of their own; see scripts/admin.mjs) and the items waiting for approval (pending.json).
 // They are private, so on the real site they live in a separate private repository that the update job checks out; ADMIN_DIR is that folder. Without ADMIN_DIR they sit next to feed.json (for a local run).
 // They are read first because the owner's own topics and communities are part of the tagger.
@@ -101,7 +104,7 @@ const CUSTOM_TOPICS = new Set(A.settings.topics.map(t => t.k)), CUSTOM_CM = new 
 const POLICY = TG.policyKinds, ISSUE = TG.issue, isPolicy = k => POLICY.has(k);
 const isGov = u => /(^|\.)gov$/.test(hostOf(u));
 const relOf = s => AAPI.test(s) ? "n" : ISSUE.test(s) ? "i" : "";
-const GOV_UA = { "user-agent": "TheYappiePro/1.0 (open-source policy index)", accept: "application/json" };
+const GOV_UA = { "user-agent": USER_AGENT.policy, accept: "application/json" };
 
 // One free api.data.gov key serves Congress.gov, GovInfo and Regulations.gov. Each allows about 1,000 or more requests an hour per key, the response headers say how many are left,
 // and this job runs about every 10 minutes (up to 6 runs an hour). A run therefore makes at most apiBudget.perRun key requests and stops early when a host reports that less than apiBudget.keepFraction of its hourly allowance is left.
@@ -120,7 +123,7 @@ const canAsk = url => {
   return !LIM.stopped;
 };
 // A request that carries an API key follows a redirect only to the same site. fetch on its own would send the key header on to whatever address the answer names.
-async function keyFetch(url, init) {
+async function sameOriginFetch(url, init) {
   for (let hop = 0; ; hop++) {
     const res = await fetch(url, { ...init, redirect: "manual" }), to = res.status >= 300 && res.status < 400 ? res.headers.get("location") : null;
     if (!to) return res;
@@ -132,7 +135,7 @@ async function keyFetch(url, init) {
 }
 async function keyed(url, init = {}) { // the key travels in a header, and neither the URL nor the key is ever printed
   LIM.left--;
-  const res = await keyFetch(url, { ...init, headers: { ...GOV_UA, ...(init.headers ?? {}), "x-api-key": API_KEY }, signal: AbortSignal.timeout(30000) });
+  const res = await sameOriginFetch(url, { ...init, headers: { ...GOV_UA, ...(init.headers ?? {}), "x-api-key": API_KEY }, signal: AbortSignal.timeout(30000) });
   const limit = Number(res.headers.get("x-ratelimit-limit")), remaining = Number(res.headers.get("x-ratelimit-remaining"));
   if (limit > 0 && Number.isFinite(remaining)) LIM.hosts.set(hostOf(url), { limit, remaining });
   if (res.status === 429) { LIM.left = 0; LIM.stopped ||= "stopped early: rate limited (HTTP 429)"; throw new Error("rate limited (HTTP 429)"); }
@@ -141,7 +144,6 @@ async function keyed(url, init = {}) { // the key travels in a header, and neith
 }
 const FR_DOCS = new Set(); // Federal Register document numbers already listed, so Regulations.gov does not list them twice
 const skippedLang = [];
-const classify = s => TG.topic(s);
 const VALID = TG.valid;
 const kindOf = name => own(cfg.kinds, name) ?? "news";
 // Stories must affect Asian American, Native Hawaiian and/or Pacific Islander communities in the U.S.
@@ -226,7 +228,6 @@ const offTopic = o => !isPolicy(o.k) && !isOrg(o.k) && hostOf(o.u) === "news.goo
 const ENT = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", rsquo: "’", lsquo: "‘", rdquo: "”", ldquo: "“", ndash: "–", mdash: "—", hellip: "…" };
 const tx = n => (typeof n === "string" || typeof n === "number") ? String(n) : String(n?.["#text"] ?? ""); // an Atom <title type="html">1984</title> arrives as a number inside an object
 // A numbered character reference outside the Unicode range (&#x110000;, &#99999999999;) would make String.fromCodePoint throw and lose the whole source for the run; it becomes a space.
-const codePoint = n => Number.isInteger(n) && n > 0 && n <= 0x10ffff && !(n >= 0xd800 && n <= 0xdfff) ? String.fromCodePoint(n) : " ";
 // Text from a feed is cut to CLEAN_MAX characters before anything else looks at it (a headline or summary is a few hundred), and a tag is "<" up to the next ">" with no "<" in between:
 // the pattern used before ("<" then anything up to ">") went back over the rest of the text from every "<", so 200,000 of them in one description held a run up for 16 seconds, and a megabyte past the job's time limit.
 // Characters that XML does not allow (they made the RSS files unreadable) are dropped.
@@ -329,7 +330,7 @@ const getText = (url, accept) => oneSiteAtATime(url, async () => {
   if (cooling.has(host)) throw new Error(`HTTP ${cooling.get(host)} (the site asked for a pause; not asked again in this run)`);
   let res;
   for (let k = 0; ; k++) { // a connection that fails or times out is tried once more; the error then says why (ETIMEDOUT, ECONNRESET, ...)
-    try { res = await publicFetch(url, { headers: { "user-agent": "TheYappiePro/1.0 (open-source news index)", ...(accept ? { accept } : {}) }, signal: AbortSignal.timeout(20000) }); break; }
+    try { res = await publicFetch(url, { headers: { "user-agent": USER_AGENT.news, ...(accept ? { accept } : {}) }, signal: AbortSignal.timeout(20000) }); break; }
     catch (e) { if (k >= 1 || e?.name === "AbortError" || e?.name === "TimeoutError") throw new Error("fetch failed" + (e?.cause?.code ? " (" + e.cause.code + ")" : e?.name === "TimeoutError" ? " (timeout)" : "")); await new Promise(r => setTimeout(r, 1000 + Math.random() * 1000)); }
   }
   if (res.status === 429 || res.status === 503) cooling.set(host, res.status);
@@ -559,7 +560,6 @@ const sentences = (abs, max = 280) => { const sents = abs.match(/[^.!?]+[.!?]+(\
 const GOVB = BACKFILL ? (cfg.backfill?.gov ?? {}) : {}, FROM_DAY = Number.isNaN(FROM) ? "" : new Date(FROM).toISOString().slice(0, 10);
 if (BACKFILL) LIM.left = GOVB.apiRequests ?? 600;
 const FRFIELDS = ["title", "abstract", "type", "subtype", "html_url", "publication_date", "signing_date", "executive_order_number", "comments_close_on", "agency_names", "document_number"];
-const isDay = s => /^\d{4}-\d\d-\d\d$/.test(s ?? "") && !Number.isNaN(Date.parse(s + "T00:00:00Z")); // "2026-13-45" looks like a day and is not one
 // Comment periods close at 11:59 p.m. Eastern time. Regulations.gov gives that moment in UTC ("2026-12-15T04:59:59Z" is the end of December 14), so the day is read in Eastern time; taking the first ten characters showed every deadline a day late.
 // "Today" is the Eastern day as well: by the UTC calendar a deadline counted as passed from 7 or 8 in the evening of its last day.
 const ET_DAY = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" });
@@ -626,7 +626,6 @@ async function pullExec(ex) {
 
 // Congress.gov API (free api.data.gov key from https://api.congress.gov/sign-up/, read from API_DATA_GOV_KEY or CONGRESS_API_KEY). Bills whose title or CRS summary names AAPI communities, or whose title touches a related issue.
 const BILLS = { HR: ["house-bill", "H.R."], S: ["senate-bill", "S."], HJRES: ["house-joint-resolution", "H.J.Res."], SJRES: ["senate-joint-resolution", "S.J.Res."], HCONRES: ["house-concurrent-resolution", "H.Con.Res."], SCONRES: ["senate-concurrent-resolution", "S.Con.Res."], HRES: ["house-resolution", "H.Res."], SRES: ["senate-resolution", "S.Res."] };
-const ordinal = n => n + (["th", "st", "nd", "rd"][(n % 100 >> 3) ^ 1 && n % 10 < 4 ? n % 10 : 0]);
 async function pullBills(cg) {
   if (!API_KEY) return null;
   const api = (process.env.CONGRESS_API ?? cg.api ?? "https://api.congress.gov/v3").replace(/\/$/, "");
@@ -696,8 +695,8 @@ async function pullStateBills(os) {
       if (tooLong()) { stopped ||= TOO_LONG; break terms; }
       left--; if (asked++) await sleep(delay);
       const q = new URLSearchParams({ q: term, updated_since: since, per_page: String(perPage), page: String(page) }); q.append("include", "abstracts");
-      let res = await keyFetch(`${api}/bills?${q}`, { headers: { ...GOV_UA, "x-api-key": OS_KEY }, signal: AbortSignal.timeout(30000) });
-      if (res.status === 422 && perPage > 10) { perPage = 10; q.set("per_page", "10"); await sleep(delay); res = await keyFetch(`${api}/bills?${q}`, { headers: { ...GOV_UA, "x-api-key": OS_KEY }, signal: AbortSignal.timeout(30000) }); }
+      let res = await sameOriginFetch(`${api}/bills?${q}`, { headers: { ...GOV_UA, "x-api-key": OS_KEY }, signal: AbortSignal.timeout(30000) });
+      if (res.status === 422 && perPage > 10) { perPage = 10; q.set("per_page", "10"); await sleep(delay); res = await sameOriginFetch(`${api}/bills?${q}`, { headers: { ...GOV_UA, "x-api-key": OS_KEY }, signal: AbortSignal.timeout(30000) }); }
       if (res.status === 429) { stopped = "stopped early: rate limited (HTTP 429)"; break terms; }
       if (res.status === 401 || res.status === 403) throw new Error(`the API key was refused (HTTP ${res.status})`);
       if (!res.ok) throw new Error("bills: HTTP " + res.status);

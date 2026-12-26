@@ -7,6 +7,12 @@ import { lookup } from "node:dns/promises";
 import { isIP } from "node:net";
 
 const MAX_HOPS = 5;
+// How the collector names itself to the sites it reads. One plain, honest name, kept here in one place.
+export const USER_AGENT = {
+  news: "TheYappiePro/1.0 (open-source news index)", // feeds and web pages (fetch.mjs)
+  policy: "TheYappiePro/1.0 (open-source policy index)", // government APIs (fetch.mjs)
+  events: "TheYappiePro/1.0 (open-source policy index; events)", // calendars and event APIs (events.mjs)
+};
 const allowPrivate = host => { const v = process.env.ALLOW_PRIVATE_FETCH ?? ""; return v === "1" || (!!v && v.split(",").includes(host)); };
 
 /** True for an address that is not on the public internet (loopback, private, link-local, shared, reserved, multicast; IPv4 inside IPv6 too). */

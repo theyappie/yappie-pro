@@ -7,6 +7,7 @@
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { join } from "node:path";
+import { SITE_URL } from "./site.mjs";
 
 const PAGES = ["news", "policy", "advocacy", "research", "hubs", "calendar", "events", "thread", "elections", "orgs", "saved", "404"];
 const dir = process.argv[2] ?? ".", file = join(dir, "index.html");
@@ -35,7 +36,7 @@ const out = html.replace(slot, `<meta http-equiv="Content-Security-Policy" conte
 // Each copy gets its own title, description and canonical address, and its section's newest headlines inside <noscript> (the page's scripts build the real lists; a reader with JavaScript never sees this block).
 // index.html itself is left as written: it is the file people edit, and the headlines change every update. Its <noscript> links to the sections, whose copies carry the lists.
 // Nothing here touches a <script>, so the security policy above stays valid.
-const SITE = "https://pro.theyappie.com", NAME = "The Yappie Pro";
+const SITE = SITE_URL, NAME = "The Yappie Pro"; // SITE_URL: "siteUrl" in sources.json (scripts/site.mjs)
 const META = {
   news: ["News", "news", "The newest stories from AAPI media and mainstream outlets, sorted by topic, community and state, updated every 10 minutes."],
   policy: ["Policy tracker", "policy", "Federal and state bills, rules, executive actions, comment deadlines and government statements that affect AAPI communities."],
@@ -50,8 +51,12 @@ const META = {
 const readJ = f => { try { return JSON.parse(readFileSync(join(dir, f), "utf8")); } catch { return null; } };
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const okU = u => typeof u === "string" && /^https?:\/\/[^\s"<>\\]+$/i.test(u);
-const PK = new Set(["bill", "statebill", "ballot", "official", "order", "govstmt", "hearing"]);
-const KINDS = { news: x => x.k === "news" || x.k === "community", policy: x => PK.has(x.k), advocacy: x => x.k === "statement", research: x => x.k === "research" };
+// Which stories each section lists: the same rules as the page's tabs, read from the page's own TAXO object, so the two cannot drift apart.
+const TX = (() => { const m = html.match(/\nconst TAXO=(\{.*?\});\n/); if (!m) { console.error("index.html has no `const TAXO={...};` line to read the tab rules from."); process.exit(1); } return JSON.parse(m[1]); })();
+const PK = new Set(TX.pk), RS = TX.rs, RSX = new RegExp(RS.ignore, "gi"), RSR = ["poll", "report", "data"].map(k => new RegExp(RS[k], "i"));
+// the page's resOf(): a policy item is never research; the owner's choice (rt) wins; otherwise the headline and summary are matched, and a story typed "research" always counts
+const isRes = x => { if (PK.has(x.k)) return false; if (x.rt && RS.labels?.[x.rt]) return true; if (x.rt === "none" && x.k !== "research") return false; const s = (String(x.h ?? "") + " " + String(x.m ?? "")).replace(RSX, " "); return RSR.some(r => r.test(s)) || x.k === "research"; };
+const KINDS = { news: x => x.k === "news" || x.k === "community", policy: x => PK.has(x.k), advocacy: x => x.k === "statement", research: isRes };
 let latest, events, orgs;
 function listFor(p) {
   const li = (h, u, extra) => `<li>${u ? `<a href="${esc(u)}">${esc(h)}</a>` : esc(h)}${extra ? ` <small>${esc(extra)}</small>` : ""}</li>`;

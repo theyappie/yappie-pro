@@ -3,9 +3,10 @@
 // four months ahead, so it is always three to four months away and the file changes once a month. Run by the update workflow; it writes the file only when its text changes.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { SITE_URL } from "./site.mjs";
 
 export const CONTACT = "https://github.com/theyappie/yappie-pro/security/advisories/new";
-export const CANONICAL = "https://pro.theyappie.com/.well-known/security.txt";
+export const CANONICAL = SITE_URL + "/.well-known/security.txt";
 
 export function securityTxt(ms = Date.now()) {
   const d = new Date(ms);

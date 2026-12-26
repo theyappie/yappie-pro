@@ -1,4 +1,4 @@
-// Shared mock data for the Node and PHP collector tests.
+// Shared mock data for the collector tests.
 export const today = new Date(), iso = d => d.toISOString().slice(0, 10), plus = n => iso(new Date(today.getTime() + n * 864e5));
 export const rss = items => `<?xml version="1.0"?><rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/"><channel><title>t</title>${items.map(i => `<item><title>${i[0]}</title><link>${i[1]}</link><pubDate>${new Date(today.getTime() - (i[3] ?? 1) * 36e5).toUTCString()}</pubDate><description>${i[2] ?? ""}</description></item>`).join("")}</channel></rss>`;
 export const FEEDS = {
@@ -216,7 +216,7 @@ export const CG_BILLS = { bills: [bill("HR", "4001", "Native Hawaiian Health Car
 export const CG_SUMS = { summaries: [
   { bill: { congress: 119, type: "HR", number: "4001", title: "Native Hawaiian Health Care Improvement Act of 2026", originChamber: "House" }, text: "<p>This bill reauthorizes health programs for Native Hawaiians. It also adds oversight.</p>", actionDate: iso(days(2)), actionDesc: "Introduced in House", updateDate: iso(days(2)) + "T11:00:00Z" },
   { bill: { congress: 119, type: "HR", number: "4003", title: "To improve federal survey data collection", originChamber: "House" }, text: "<p>This bill requires disaggregated data for Asian American and Native Hawaiian and Pacific Islander subgroups. It also funds grants.</p>", actionDate: iso(days(3)), actionDesc: "Introduced in House", updateDate: iso(days(3)) + "T09:00:00Z" }] };
-// stored feed from an older build (also used by the PHP test)
+// stored feed from an older build
 export const OLD = [
   { id: "oldblk1", d: days(2).toISOString(), s: "Hoodline", k: "news", t: "CULTURE", h: "Fixture block: stored Asian American story from a blocked publisher", m: "", u: "https://news.google.com/rss/articles/BLOCKOLD1" },
   { id: "oldblk2", d: days(2).toISOString(), s: "Direct Outlet", k: "news", t: "CULTURE", h: "Fixture block: stored Asian American story on a blocked site", m: "", u: "https://www.history.com/stored-asian-american" },

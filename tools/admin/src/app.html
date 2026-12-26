@@ -253,7 +253,6 @@ const kindLabel = k => D.tax.kinds[k] || ((D.taxBase || {}).kinds || {})[k] || k
 const topicLabel = k => (D.tax.topics.find(t => t.k === k) || ((D.taxBase || {}).topics || []).find(t => t.k === k) || {}).label || k || "";
 const cmLabel = k => (D.tax.communities.find(c => c.k === k) || ((D.taxBase || {}).communities || []).find(c => c.k === k) || {}).label || k;
 const BF = { topic: "topics", community: "communities", kind: "kinds" }; // where the changes to the built-in ones are kept (settings.builtin)
-const stName = k => (D.tax.states.find(s => s[0] === k) || [])[1] || k;
 
 async function loadAll() {
   const names = ["feed", "pending", "state", "taxonomy", "sources"];
@@ -572,7 +571,7 @@ async function openEditor(row) {
   const tEl = h("select", { id: "f-t" }, D.tax.topics.map(t => h("option", { value: t.k }, t.label))); tEl.value = it.t || D.tax.default; if (tEl.value !== (it.t || D.tax.default)) tEl.value = D.tax.default; // a topic the owner has since removed: the catch-all instead
   // Policy items: how closely the item concerns AAPIs. Everything else: what kind of research it is on the Research page (automatic = decided from the headline and summary, as on the public site).
   const rlEl = h("select", { id: "f-rl" }, !RLAB[it.rl] && h("option", { value: "" }, "Not set"), Object.entries(RLAB).map(([v, l]) => h("option", { value: v }, l))); rlEl.value = RLAB[it.rl] ? it.rl : "";
-  const rtEl = h("select", { id: "f-rt" }); const rtTag = h("div", { class: "hint" });
+  const rtEl = h("select", { id: "f-rt" });
   const fillRt = () => {
     const keep = rtEl.value, auto = autoRes({ ...it, k: kEl.value, rt: undefined }), RT = rtLabels();
     clearNode(rtEl); rtEl.append(h("option", { value: "" }, "Automatic (" + (auto ? RT[auto] : "not on the Research page") + ")"), h("option", { value: "report" }, RT.report), h("option", { value: "poll" }, RT.poll), h("option", { value: "data" }, RT.data), kEl.value !== "research" && h("option", { value: "none" }, "Not on the Research page"));

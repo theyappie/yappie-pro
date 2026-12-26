@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <!-- The content of the next tag is written by scripts/pages.sh (run it after every change to this file): the page's own scripts, by fingerprint, are the only scripts the browser will run. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7lQepSoHZ58YFcb7ybZj5DAt1gM57mUJXEg9S8JS/cY=' 'sha256-hwXa75AAEue53JwNOnDHuxIDKF4yDFC1BEnJMuOH09U=' 'sha256-LSPAp6EvBLf7+gSYQxpdDD50wHgRbiTlS9B1KcfzuuA=' 'sha256-FAMBYN/ZHs2e2/lEPG/ecDff4lwLrFxK37m7ByMCxh0='; style-src 'unsafe-inline' https://use.typekit.net https://p.typekit.net; font-src https://use.typekit.net; img-src 'self' data: https:; connect-src 'self' https://theyappie.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7lQepSoHZ58YFcb7ybZj5DAt1gM57mUJXEg9S8JS/cY=' 'sha256-hwXa75AAEue53JwNOnDHuxIDKF4yDFC1BEnJMuOH09U=' 'sha256-LSPAp6EvBLf7+gSYQxpdDD50wHgRbiTlS9B1KcfzuuA=' 'sha256-TQYea9lzN2wL5w3xtCXOo2MSrWspEf92pPmAiaX6UKk='; style-src 'unsafe-inline' https://use.typekit.net https://p.typekit.net; font-src https://use.typekit.net; img-src 'self' data: https:; connect-src 'self' https://theyappie.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#111525"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Calendar | The Yappie Pro</title>
 <meta name="description" content="Hearings, comment deadlines, funding deadlines, voting dates and community events.">
@@ -483,12 +483,11 @@ visit();addEventListener("visibilitychange",()=>{if(document.hidden){seenNow();r
 const isNew=x=>x.k!="ballot"&&(SINCE!=null?msOf(x)>SINCE:new Date(GEN)-pd(x.d)<1728e5);const fd=d=>pd(d).toLocaleDateString("en-US",{month:"short",day:"numeric"});
 let SN={}; /* source names the owner changed in the admin dashboard (original -> shown); the outlets listed by name below are looked up under their new names */
 const dn=n=>SN[n]||n,YAP=()=>dn("The Yappie");
-const MAIN=()=>["The Yappie","AsAmNews","The Rebel Yellow","Joysauce"].map(dn),isMain=x=>MAIN().includes(x.s);
 const F0=()=>({t:"",s:"",q:"",c:"",st:"",k:"",r:"",d:"",n:""});const PAGE=20;let FEEDST=0 /* the stories: 0 on their way, 1 here, -1 could not be loaded */,FULL=0 /* 1 once every month of the archive is in */;let READY=0,BOOTV="",F=F0(),VIEW="feed",sel=0,L=[],shown=PAGE,sig="",gsel="",HUBS=[],HUB="",STMT=[];
 const FK=["t","c","st","k","s","r","d"],$$=s=>[...document.querySelectorAll(s)];
 const selT=$("#selT"),selS=$("#selS"),selC=$("#selC"),selST=$("#selST"),selK=$("#selK"),selR=$("#selR"),selD=$("#selD"),selSTd=$("#selSTd"),isMob=()=>matchMedia("(max-width:1000px)").matches;
 const fdl=d=>pd(d).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
-const tl=t=>TL[t]||cap(t),kl=k=>KL[k||"news"]||KL.news||"Mainstream",ks=k=>KS[k||"news"]||KS.news||"Mainstream";
+const tl=t=>TL[t]||cap(t),ks=k=>KS[k||"news"]||KS.news||"Mainstream";
 // a story has one main topic (x.t) and may have extra ones (x.tx, set by the site owner in the admin dashboard): each is a button that filters by it
 const tbtns=(x,c,aria)=>[x.t].concat(x.tx||[]).map(t=>`<button type="button" class="${c}" data-f="t" data-v="${esc(t)}" ${aria?"aria-label":"title"}="Show only ${esc(tl(t))} stories">${esc(tl(t))}</button>`).join(", ");
 const MAINS=()=>(VIEW=="research"?["AAPI Data","Pew Research Center","AP-NORC","Associated Press"]:["The Yappie","AsAmNews","The Rebel Yellow","Joysauce"]).map(dn),isMainV=x=>MAINS().includes(x.s); // the outlets listed by name in the Sources filter, in this order; every other outlet is one combined "Other sources" row (News and Research each have their own list)
@@ -909,7 +908,6 @@ async function copyOut(text,html){try{if(html&&window.ClipboardItem&&navigator.c
 if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(text);return 1}}catch(e){}
 try{const a=document.createElement("textarea");a.value=text;a.setAttribute("readonly","");a.style.cssText="position:fixed;left:-9999px;top:0";document.body.appendChild(a);a.select();const ok=document.execCommand("copy");a.remove();return ok}catch(e){return 0}}
 const doCopy=(text,html,msg)=>copyOut(text,html).then(ok=>toast(ok?msg:"Couldn’t copy. Select the text and copy it by hand."));
-const origin=()=>location.origin&&location.origin!="null"?location.origin:"";
 // ---- URL state: ?t=IMMIGRATION&c=SEA&st=MN&k=statement&s=AsAmNews&q=text ----
 const QSK=["t","c","st","k","s","r","d","n","q"];
 // a filter on a topic, community or category the site owner has since removed (an old link, or a page left open) is dropped
@@ -921,7 +919,6 @@ if(F.k=="research"){F.k="";if(secOf()=="feed"&&!location.hash)history.replaceSta
 if(F.c||F.st||F.k||F.r||F.d){$("#fmore").hidden=false;$("#fbtn").setAttribute("aria-expanded","true")}}
 function syncQS(){try{const p=new URLSearchParams(location.search);const dir=VIEW=="hubs"&&!HUB||VIEW=="events"||VIEW=="thread"||VIEW=="orgs"||VIEW=="home";QSK.forEach(k=>{p.delete(k);if(F[k]&&!dir)p.set(k,k=="q"?$("#q").value.trim():F[k])});if(secOf()!="hubs")p.delete("h");else if(VIEW=="hubs"){if(HUB)p.set("h",HUB);else p.delete("h")}if(VIEW=="thread"||secOf()!="thread")p.delete("th");if(VIEW=="thread"&&_tid)p.set("th",_tid);if(VIEW=="orgs"||secOf()!="orgs")["og","oc","oi","ot","ost","oq","osr"].forEach(k=>p.delete(k));if(VIEW=="orgs"){if(O.g)p.set("og",O.g);if(O.c)p.set("oc",O.c);if(O.i)p.set("oi",O.i);if(O.t)p.set("ot",O.t);if(O.st)p.set("ost",O.st);if(O.q.trim())p.set("oq",O.q.trim());if(O.sr)p.set("osr",O.sr)}if(VIEW=="events"||secOf()!="events")["ek","ev","em","ed","eh","ep","es"].forEach(k=>p.delete(k));if(VIEW=="events"){if(E.k)p.set("ek",E.k);if(E.st)p.set("es",E.st);if(E.v!="list")p.set("ev",E.v);if(E.m)p.set("em",E.m);if(E.day)p.set("ed",E.day);if(E.hub)p.set("eh",E.hub);if(E.past)p.set("ep","1")}const s=p.toString(),u=location.pathname+(s?"?"+s:"")+location.hash;if(u!==location.pathname+location.search+location.hash)history.replaceState(history.state,"",u)}catch(e){}}
 // ---- story detail (desktop side pane), "also covered by", "more in this topic" ----
-const tagChips=(x,nost)=>{const a=[].concat((x.cm||[]).map(k=>["c",k,CL[k]]),nost?[]:(x.st||[]).map(k=>["st",k,SLB[k]])).filter(a=>a[2]);return a.length?`<div class="tc">${a.map(([f,v,l])=>`<button type="button" class="tag" data-f="${f}" data-v="${esc(v)}" title="Show only ${esc(l)} stories">${esc(l)}</button>`).join("")}</div>`:""};
 const actRow=(x,rd)=>{const s=isSv(x);return `<div class="acts2"><button type="button" data-act="save" aria-pressed="${s}">${s?"Saved ✓":"Save"}</button>${rd?'<button type="button" data-act="link">Copy link</button>':""}</div>`};
 const detailHTML=x=>`${stag(x)}<div class="meta">${fdl(x.d)} · <button type="button" class="lk" data-f="s" data-v="${esc(x.s)}" title="Show only ${esc(x.s)} stories">${esc(x.s)}</button> · ${tbtns(x,"lk ac")}</div><h2>${esc(x.h)}</h2>${fx(x)}<div class="acts">${x.v?`<a class="open" href="#a/${esc(uid(x))}">Read here</a>`:""}<a class="open${x.v?" alt":""}" href="${esc(x.u)}" target="_blank" rel="noopener">Open source ↗</a></div>${actRow(x)}`;
 const DLB={official:"Published",order:"Signed",govstmt:"Posted",hearing:"Published"};
@@ -1132,7 +1129,6 @@ $("#more").onclick=e=>{if(e.target.closest("button")){const first=shown;shown+=P
 const DATAURL=BASE+OUTBASE,LATEST=DATAURL+"latest.json",FEEDURL=DATAURL+"feed.json";
 const getJ=(u,o)=>fetch(u,o||{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()});
 const normT=a=>(Array.isArray(a)?a:[]).filter(x=>tidy(x)&&isS(x.s)&&x.s&&isS(x.d)&&!isNaN(pd(x.d))).map(x=>{if(!TAGS.includes(x.t))x.t="CULTURE";if(x.tx){x.tx=x.tx.filter(k=>TAGS.includes(k)&&k!=x.t);if(!x.tx.length)delete x.tx};x.s=SRCALIAS[x.s]||x.s;x.rs=resOf(x);return x});
-const fts=d=>{const p=pd(d);if(isNaN(p))return"";const f=o=>new Intl.DateTimeFormat("en-US",Object.assign({timeZone:"America/New_York"},o)),day={year:"numeric",month:"numeric",day:"numeric"};return(f(day).format(p)==f(day).format(new Date())?"":f({month:"short",day:"numeric"}).format(p)+", ")+f({hour:"numeric",minute:"2-digit",timeZoneName:"short"}).format(p)};
 let LATE=[],OLDER=[],CHK=""; // the first file's stories, the months of the archive it names, and when the site last checked its sources (data/run.json)
 const ARCH=new Map(); // month -> { v: fingerprint, items }
 const byNew=(a,b)=>a.d<b.d?1:a.d>b.d?-1:(a.id||"")<(b.id||"")?-1:(a.id||"")>(b.id||"")?1:0; // newest first, as the collector writes them

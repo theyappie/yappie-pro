@@ -2,7 +2,7 @@
 // usage: node outputs_stable_test.mjs <repo> <tmp dir>
 import { execFileSync } from "node:child_process"; import { mkdirSync, rmSync, cpSync, readFileSync, writeFileSync, readdirSync } from "node:fs";
 const REPO = process.argv[2], TMP = process.argv[3]; rmSync(TMP, { recursive: true, force: true }); mkdirSync(TMP + "/scripts", { recursive: true }); mkdirSync(TMP + "/data", { recursive: true });
-for (const f of ["build-outputs.mjs", "admin.mjs"]) cpSync(`${REPO}/scripts/${f}`, `${TMP}/scripts/${f}`);
+for (const f of ["build-outputs.mjs", "admin.mjs", "util.mjs"]) cpSync(`${REPO}/scripts/${f}`, `${TMP}/scripts/${f}`);
 for (const f of ["taxonomy.json", "sources.json"]) cpSync(`${REPO}/${f}`, `${TMP}/${f}`);
 cpSync(REPO + "/package.json", TMP + "/package.json");
 const ok = [], chk = (n, c, x = "") => { console.log(c ? "PASS" : "FAIL", n, c ? "" : (typeof x === "string" ? x : JSON.stringify(x)).slice(0, 500)); ok.push(!!c); };

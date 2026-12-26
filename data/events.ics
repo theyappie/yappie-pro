@@ -1912,6 +1912,19 @@ URL:https://timeanddate.com/holidays/vietnam/tet-new-year
 CATEGORIES:Observance
 END:VEVENT
 BEGIN:VEVENT
+UID:obs-fred-korematsu-day-2028@pro.theyappie.com
+DTSTAMP:20280130T000000Z
+DTSTART;VALUE=DATE:20280130
+DTEND;VALUE=DATE:20280131
+SUMMARY:Fred Korematsu Day of Civil Liberties and the Constitution
+DESCRIPTION:Observance. From California Legislature. California's annual d
+ ay honoring civil rights litigant Fred Korematsu\, kept on his January 30
+  birthday\; a hook for civil liberties and immigration-policy coverage.
+URL:https://www.leginfo.ca.gov/pub/09-10/bill/asm/ab_1751-1800/ab_1775_bil
+ l_20100901_enrolled.html
+CATEGORIES:Observance
+END:VEVENT
+BEGIN:VEVENT
 UID:el-dnc-nv-2028@pro.theyappie.com
 DTSTAMP:20280201T000000Z
 DTSTART;VALUE=DATE:20280201

@@ -107,7 +107,7 @@ Common design words, matched to the site's own parts, so a request can name what
 | Tag | A topic under a row; selecting it filters by that topic | `.tg` |
 | Badge (label) | The coloured kind word on a row, such as RESEARCH | `.kp.k-*` |
 | Back link | "All issues" above an open issue | `.hback` |
-| Line clamp | Headlines cut to 2 lines (Issues) or 3 (recent items) | `-webkit-line-clamp` |
+| Line clamp | Headlines cut to 2 lines on the Issues page | `-webkit-line-clamp` |
 | Hairline | Every divider and border: 1 px in `--ln` | `--ln` |
 | Balanced text | Headings wrap to even lines; paragraphs avoid a lone last word | `text-wrap:balance`, `pretty` |
 | Skeleton | Grey shapes while stories load | `.skel` |

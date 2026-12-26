@@ -4,23 +4,6 @@ PRODID:-//The Yappie Pro//Events and funding//EN
 CALSCALE:GREGORIAN
 X-WR-CALNAME:The Yappie Pro: events and funding deadlines
 BEGIN:VEVENT
-UID:f0761206426e@pro.theyappie.com
-DTSTAMP:20261225T230000Z
-DTSTART:20261225T230000Z
-DTEND:20261226T010000Z
-SUMMARY:Kosher Chinese Christmas Comedy Show
-DESCRIPTION:Event or webinar. From Potluck Asian America. Skip stockings a
- nd carols for stand-up comedy and Chinese food at St. Marks Comedy Club
- ’s Christmas Day tradition for those not celebrating Kosher Chinese is 
- back for their 3rd year running at St. Marks Comedy Club! Who needs stock
- ings and carols when you’ve got stand-up comedy and Chinese food?…
-LOCATION:St. Marks Comedy Club\, 12 Saint Marks Place\, New York\, NY\, 10
- 003\, United States
-URL:https://potluckasianamerica.org/event/kosher-chinese-christmas-comedy-
- show/
-CATEGORIES:Event or webinar
-END:VEVENT
-BEGIN:VEVENT
 UID:f4ab5b0454ab@pro.theyappie.com
 DTSTAMP:20261227T190000Z
 DTSTART:20261227T190000Z

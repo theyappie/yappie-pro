@@ -11,7 +11,7 @@
 <!-- the site's own fonts (Adobe Fonts kit): Corsario for headlines, Tablet Gothic for text. If this address is not on the kit's domain list, the fallback fonts below are used. -->
 <link rel="stylesheet" href="https://use.typekit.net/uug3ias.css">
 <style nonce="{{NONCE}}">
-:root{--s0h:2px;--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:40px;--s8:48px;--s9:64px;--s10:80px;--t-x2:.6875rem;--t-x1:.75rem;--t-f:.8125rem;--t-s:.9375rem;--t-c:1rem;--t-b:1.0625rem;--t-3:1.25rem;--t-2:1.375rem;--t-1:1.75rem;--t-l:2.125rem;--r:4px;
+:root{--acs:#0a5fe0;--s0h:2px;--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:40px;--s8:48px;--s9:64px;--s10:80px;--t-x2:.6875rem;--t-x1:.75rem;--t-f:.8125rem;--t-s:.9375rem;--t-c:1rem;--t-b:1.0625rem;--t-3:1.25rem;--t-2:1.375rem;--t-1:1.75rem;--t-l:2.125rem;--r:4px;
   --bg:#0b0e1a;--pn:#111525;--in:#070a14;--ln:#2a3150;--ln2:#3a4468;
   --tx:#e9ecf5;--dm:#aab3cc;--ac:#0a67f1;--ac2:#4d94ff;--bt:#fff;
   --err:#ff9d94;--errbg:#3a1613;--warn-bg:#3a2a0b;--warn-tx:#f3d9a4;
@@ -34,7 +34,7 @@ main{flex:1;display:flex;justify-content:center;align-items:flex-start;padding:c
 .card{width:100%;max-width:560px;background:var(--pn);border:1px solid var(--ln);border-radius:var(--r);padding:clamp(24px,5vw,48px);box-shadow:0 24px 60px rgba(0,0,0,.45)}
 h1{font:400 clamp(34px,6vw,46px)/1.1 var(--head);letter-spacing:-.015em;margin:0 0 var(--s5)}
 .lead{margin:0 0 var(--s6);color:var(--dm)}
-.msg{margin:0 0 var(--s5);padding:var(--s3) var(--s4);border-radius:var(--r);font-size:var(--t-c);border-left:4px solid}
+.msg{margin:0 0 var(--s5);padding:var(--s3) var(--s4);border-radius:var(--r);font-size:var(--t-c);border:1px solid}
 .msg[hidden]{display:none}
 .err{background:var(--errbg);color:var(--err);border-color:var(--err)}
 .warn{background:var(--warn-bg);color:var(--warn-tx);border-color:#d9972b}
@@ -52,7 +52,7 @@ input#pw:focus-visible{outline:3px solid color-mix(in srgb,var(--ac2) 55%,transp
 .hint{margin:var(--s3) 0 0;color:var(--dm);font-size:var(--t-c)}
 .actions{display:flex;justify-content:flex-end;margin-top:var(--s6)}
 button.go{font:inherit;font-weight:700;min-width:104px;height:50px;padding:0 var(--s6);border:0;border-radius:var(--r);background:var(--ac);color:var(--bt);cursor:pointer}
-button.go:hover{background:#2478f5}
+button.go:hover{background:var(--acs)}
 button.go:disabled{background:#2a3150;color:#8a94b3;cursor:default}
 button.go:focus-visible{outline:3px solid var(--ac2);outline-offset:3px}
 footer{padding:0 var(--s4) var(--s6);text-align:center;color:#8791ae;font-size:var(--t-s)}

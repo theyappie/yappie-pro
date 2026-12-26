@@ -133,6 +133,10 @@ An address that is not one of these (an old or mistyped link) opens the Dashboar
   - Your profile → Settings → Pages → Add a domain: verify `theyappie.com`. It stops any other GitHub user from publishing a site on an address of yours ([GitHub's page](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages)).
   - The admin dashboard has its second lock (`tools/admin/README.md`, step 8).
 
+## Design
+
+Every page follows one design spec, [DESIGN.md](DESIGN.md): spacing on one 4-pixel scale, Apple's text styles, one corner radius, Material's breakpoints and 44-pixel touch targets. `tests/design_test.mjs` fails when a page uses a value outside it.
+
 ## Story fields
 
 Every story in `data/feed.json`, `data/latest.json` and `data/archive/*.json` is a small object with short field names (short to keep the files small). The collector writes them, and the page, the RSS and calendar builders, the admin dashboard and the admin Worker read them, so renaming one breaks the others. `tests/fields_test.mjs` fails when a data file has a field that is not in this table: add the field here when you add it to the collector.

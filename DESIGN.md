@@ -92,6 +92,31 @@ Rules:
 - Colour never carries meaning alone; a word or shape goes with it (HIG).
 - Every page is checked in light and dark.
 
+## 7. Names for the parts of the site
+
+Common design words, matched to the site's own parts, so a request can name what it means ("line-clamp the Issues headlines to 1 line"). Class names are in `index.html`.
+
+| Word | On the site | In the code |
+|---|---|---|
+| Sticky header | The dark top bar with the tabs and search | `.bar`, `.tabs` |
+| Sticky toolbar | The bar above a list (title, Filters, sort) | `.fbar` |
+| Command palette | The search box; Ctrl+K, Cmd+K or "/" opens it | `.cmd` |
+| Three panes | Filters, the list, the open story, from 1200 px | `.g`, `.vside`, `#dtlw` |
+| Full-screen detail | The open story on a phone, with its own back button | `.msheet .side` |
+| Filter chip | An active filter above the list, with × to remove it | `.chp` |
+| Tag | A topic under a row; selecting it filters by that topic | `.tg` |
+| Badge (label) | The coloured kind word on a row, such as RESEARCH | `.kp.k-*` |
+| Back link | "All issues" above an open issue | `.hback` |
+| Line clamp | Headlines cut to 2 lines (Issues) or 3 (recent items) | `-webkit-line-clamp` |
+| Hairline | Every divider and border: 1 px in `--ln` | `--ln` |
+| Balanced text | Headings wrap to even lines; paragraphs avoid a lone last word | `text-wrap:balance`, `pretty` |
+| Skeleton | Grey shapes while stories load | `.skel` |
+| Empty state | The sentence shown when a list has nothing, saying what will appear | `.empty` |
+| Toast | The short "Saved" message that goes away by itself | `#toast` |
+| Focus ring | The outline on the element the keyboard is on | `:focus-visible` |
+
+Words this site does not use, because they read as decoration on a news index: bento grid, mesh gradient, grain, backdrop blur (frosted glass), eyebrow labels above titles, marquee, parallax, scroll reveal, stagger.
+
 ## Sources
 
 - Apple HIG: [Layout](https://developer.apple.com/design/human-interface-guidelines/layout), [Typography](https://developer.apple.com/design/human-interface-guidelines/typography), [Accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility), [Buttons](https://developer.apple.com/design/human-interface-guidelines/buttons)

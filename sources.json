@@ -2453,7 +2453,6 @@
     "grants": { "enabled": true, "everyMinutes": 360, "rows": 40, "max": 80, "keywords": ["Asian American", "Native Hawaiian", "Pacific Islander", "AANAPISI", "Hmong", "Southeast Asian"] },
     "feedsEveryMinutes": 60,
     "feeds": [
-      { "name": "Potluck Asian America", "url": "https://potluckasianamerica.org/events/?ical=1" },
       { "name": "AAPIP (Asian Americans / Pacific Islanders in Philanthropy)", "url": "https://aapip.org/?post_type=tribe_events&ical=1&eventDisplay=list" }
     ]
   }

@@ -57,10 +57,10 @@ for (const [m, list] of [...months].sort((a, b) => b[0].localeCompare(a[0]))) {
   older.push({ m, n: list.length, v: createHash("sha1").update(text).digest("hex").slice(0, 10) });
 }
 for (const f of await readdir(adir)) if (f.endsWith(".json") && !months.has(f.slice(0, -5))) await unlink(join(adir, f));
-// latest.json is the file every open page asks for again every ten minutes. It changes only when what a reader sees changes: the stories, or the list of sources (their names, sites and kinds).
+// latest.json is the file every open page asks for again every ten minutes. It changes only when what a reader sees changes: the stories, or the list of sources (their names, sites, kinds and pins).
 // Whether each source's last read worked is left out (it flips on most runs; feed.json has it), and "generated" stays what it was while nothing else differs. In the 24 hours to 21 Nov 2026, 13:20 UTC,
 // 137 runs changed this file, and so made every open page download it again; in 76 of them not one story was different.
-{ const file = join(DATA, "latest.json"), rows = (Array.isArray(feed.sources) ? feed.sources : []).filter(s => s && typeof s === "object").map(({ name, home, kind }) => ({ name, home, kind }));
+{ const file = join(DATA, "latest.json"), rows = (Array.isArray(feed.sources) ? feed.sources : []).filter(s => s && typeof s === "object").map(({ name, home, kind, pin }) => ({ name, home, kind, ...(pin ? { pin } : {}) })); // "pin" (sources.json) names the outlets in the Sources filter; it changes only when the owner edits it
   const make = generated => JSON.stringify({ ...feed, generated, sources: rows, items: latest, older });
   let before = "", was; try { before = await readFile(file, "utf8"); was = JSON.parse(before).generated; } catch { /* no file yet, or one that cannot be read: it is written anew */ }
   if (!(typeof was === "string" && was && make(was) === before)) await writeFile(file, make(feed.generated)); }

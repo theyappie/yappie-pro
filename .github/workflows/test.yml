@@ -12,7 +12,6 @@ on:
       - "tests/**"
       - "tools/**"
       - "index.html"
-      - "about.html"
       - "*.json"
       - "package*.json"
       - ".github/**"

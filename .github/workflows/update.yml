@@ -139,18 +139,6 @@ jobs:
         continue-on-error: true
         timeout-minutes: 1
         run: node scripts/securitytxt.mjs
-      - name: Collect events and funding deadlines
-        # hearings (Congress.gov), grant deadlines (Grants.gov), coalition calendars and the owner's own events (scripts/events.mjs). It cannot stop the update or hold it back for long:
-        # a source that fails keeps what it returned last time, and a step that fails or runs out of time is skipped (the news collected above is published all the same).
-        continue-on-error: true
-        timeout-minutes: 3
-        run: node scripts/events.mjs
-        env:
-          ADMIN_DIR: ${{ steps.admin.outputs.on == 'true' && 'admin-data' || '' }}
-          API_DATA_GOV_KEY: ${{ secrets.API_DATA_GOV_KEY }}
-          CONGRESS_API_KEY: ${{ secrets.CONGRESS_API_KEY }}
-          # started by hand with "backfill" ticked: ask every events source again now
-          EVENTS_FORCE: ${{ inputs.backfill && '1' || '' }}
       - name: Publish
         # one commit for everything this run changed (the pages are rebuilt by GitHub once per commit)
         timeout-minutes: 3

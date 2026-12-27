@@ -12,7 +12,7 @@ import { makeEnglishCheck } from "./lang.mjs";
 import { expandYears } from "./years.mjs";
 import { ordinal, isDay } from "./util.mjs";
 import { policyReaders, todayET, NO_OS_KEY } from "./policy.mjs";
-import { normalizeState, applyEdits, breakingOn, placeOf, withCustom, newsKindKeys, kindState, feedTaxo, hubList, hubTagger, feedHubs, renameMap, renamedTo, mergeOrgs, orgsChanged, sanitizeHtml, codePoint } from "./admin.mjs";
+import { normalizeState, applyEdits, breakingOn, placeOf, withCustom, newsKindKeys, kindState, feedTaxo, hubList, hubTagger, feedHubs, renameMap, renamedTo, sanitizeHtml, codePoint } from "./admin.mjs";
 
 const CFG = process.env.SOURCES ?? fileURLToPath(new URL("../sources.json", import.meta.url));
 const OUT = process.env.OUT ?? fileURLToPath(new URL("../data/feed.json", import.meta.url));
@@ -783,16 +783,7 @@ const pendOut = waiting.slice(0, PEND_MAX).map(({ g, art, ...rest }) => {
   return slim(a ? { ...rest, art: a } : rest);
 });
 if (JSON.stringify(pendOut) !== JSON.stringify(oldPending) && (pendOut.length || oldPending.length)) await writeFile(join(ADMIN_DIR, "pending.json"), JSON.stringify({ generated: new Date().toISOString(), items: pendOut }));
-// The Organizations tab: orgs.json in the repository is the starter list. When the owner has added, changed or removed anything in the dashboard, the merged list is published as data/orgs.json (the page reads that first); with no changes the file is removed and the page reads the starter list.
 await mkdir(dirname(OUT), { recursive: true });
-const ownedFile = async (name, starterPath, st, changed, merge) => {
-  const target = join(dirname(OUT), name);
-  if (!changed(st)) { await unlink(target).catch(() => {}); return; }
-  let doc; try { doc = JSON.parse(await readFile(starterPath, "utf8")); } catch (e) { console.error(`${name}: the starter list cannot be read (${e.message}); the owner's changes are left as they were this time.`); return; }
-  const text = JSON.stringify(merge(doc, st)); let cur = ""; try { cur = await readFile(target, "utf8"); } catch { /* not written yet */ }
-  if (cur !== text) { await writeFile(target, text); console.log(`Wrote ${name} with the owner's changes.`); }
-};
-await ownedFile("orgs.json", process.env.ORGS ?? fileURLToPath(new URL("../orgs.json", import.meta.url)), A.settings.orgs, orgsChanged, mergeOrgs);
 // What the page needs to know about each source: its name, home page, kind and whether its last read worked. The number of items a run read is in the run's log, not here:
 // it changes from run to run on its own (a search returns 98 results, then 100), and with it the whole feed file was rewritten, published and downloaded again by every open page although no story had changed.
 // "pin" in sources.json: the outlets the page lists by name in its Sources filter, per list ("news" or "research") and place (1 first); a pin is kept on the first row of the name only, so a source with several feeds is listed once

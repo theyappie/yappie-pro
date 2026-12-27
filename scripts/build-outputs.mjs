@@ -1,4 +1,4 @@
-// Builds what is made from data/feed.json: the page's own copies of the feed (data/latest.json and data/archive/), RSS per filter, a calendar of comment deadlines (.ics), and data/rss/index.json.
+// Builds what is made from data/feed.json: the page's own copies of the feed (data/latest.json and data/archive/), RSS per filter, and data/rss/index.json.
 // Usage: node scripts/build-outputs.mjs   (SITE_URL overrides "siteUrl" in sources.json; links in feeds always go to the original story)
 import { readFile, writeFile, mkdir, readdir, unlink } from "node:fs/promises";
 import { createHash } from "node:crypto";
@@ -6,7 +6,6 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { withFeedTaxo } from "./admin.mjs";
 import { isDay } from "./util.mjs";
-import { icsEsc as ics, fold } from "./ics.mjs";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const FEED = process.env.OUT ?? join(ROOT, "data/feed.json");
@@ -76,11 +75,4 @@ for (const [f, x] of out) if (!(await sameAs(join(dir, f), x))) await writeFile(
 for (const f of await readdir(dir)) if (f.endsWith(".xml") && !out.has(f)) await unlink(join(dir, f));
 { const text = JSON.stringify(index); if (!(await sameAs(join(dir, "index.json"), text))) await writeFile(join(dir, "index.json"), text); }
 
-// Calendar of comment deadlines (all-day events). Subscribe to the raw file URL in Outlook / Google Calendar / Apple Calendar.
-const ymd = d => d.replace(/-/g, ""), next = d => new Date(new Date(d + "T12:00:00Z").getTime() + 864e5).toISOString().slice(0, 10).replace(/-/g, "");
-const zOf = d => new Date(Date.parse(d) || stamp).toISOString().replace(/[-:]/g, "").replace(/\.\d+/, ""); // DTSTAMP is the story's own date, for the same reason
-const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//The Yappie Pro//Comment deadlines//EN", "CALSCALE:GREGORIAN", "X-WR-CALNAME:AAPI comment deadlines"];
-for (const x of dl) lines.push("BEGIN:VEVENT", `UID:${x.id}@yappie-pro`, `DTSTAMP:${zOf(x.d)}`, `DTSTART;VALUE=DATE:${ymd(x.dl)}`, `DTEND;VALUE=DATE:${next(x.dl)}`, `SUMMARY:${ics("Comments due: " + x.h)}`, `URL:${x.u}`, `DESCRIPTION:${ics([x.ty, x.ag, x.m].filter(Boolean).join(" | ") + "\n" + x.u)}`, "END:VEVENT");
-lines.push("END:VCALENDAR");
-{ const text = lines.map(fold).join("\r\n") + "\r\n", file = join(DATA, "deadlines.ics"); if (!(await sameAs(file, text))) await writeFile(file, text); }
-console.log(`Wrote ${out.size} RSS feeds and ${dl.length} calendar events; the page's first file has ${latest.length} of ${items.length} stories, and ${older.length} month files hold the rest.`);
+console.log(`Wrote ${out.size} RSS feeds; the page's first file has ${latest.length} of ${items.length} stories, and ${older.length} month files hold the rest.`);

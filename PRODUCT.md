@@ -10,13 +10,13 @@ web
 AAPI community members in the United States who want to keep up with the news and policy that affects them. (Confirmed by the owner, 26 Dec 2026.) The site's tabs also serve people who follow bills, comment deadlines and advocacy statements, but they are not the primary audience.
 
 ## Product Purpose
-The Yappie Pro is a free news and policy portal for Asian American, Native Hawaiian and Pacific Islander (AAPI) communities in the United States, run as a project of The Yappie (theyappie.com). It brings news, a policy tracker, advocacy statements, research and a calendar together so readers can follow what affects AAPI communities without checking dozens of sites. Success means a reader can see what matters today in one visit.
+The Yappie Pro is a free news and policy portal for Asian American, Native Hawaiian and Pacific Islander (AAPI) communities in the United States, run as a project of The Yappie (theyappie.com). It brings news, a policy tracker, advocacy statements and research together so readers can follow what affects AAPI communities without checking dozens of sites. Success means a reader can see what matters today in one visit.
 
 ## Positioning
 Everything AAPI in one place: news from AAPI and mainstream outlets, federal and state policy, statements from advocacy groups, research and dates, collected about every 10 minutes from more than 200 sources and sorted by topic, community and state. (Confirmed by the owner.)
 
 ## Operating Context
-Readers arrive on phones and desktops, often from a shared link to a tab or a filtered view (addresses keep their filters). Stories open at the outlet that published them; The Yappie's own stories open in the site's reader. The site has a Dashboard, News, Policy, Advocacy, Research, Issues, Calendar, Organizations and Saved tabs, and an About page. The owner manages stories, names and settings in a private admin dashboard.
+Readers arrive on phones and desktops, often from a shared link to a tab or a filtered view (addresses keep their filters). Stories open at the outlet that published them; The Yappie's own stories open in the site's reader. The site has a Dashboard, News, Policy, Advocacy, Research, Issues and Saved tabs. The owner manages stories, names and settings in a private admin dashboard.
 
 ## Capabilities and Constraints
 - The site must stay free and fully automated, within free hosting limits (GitHub Pages, GitHub Actions, a free Cloudflare Worker for the admin).
@@ -32,9 +32,8 @@ Readers arrive on phones and desktops, often from a shared link to a tab or a fi
 - Accent blue `#0a67f1`; navy bar `#111525`; light and dark themes.
 
 ## Evidence on Hand
-- Real, live content: collected stories (`data/`), The Yappie's articles with bylines (`data/articles/`), 72 organizations (`orgs.json`), issues (`hubs.json`), calendar events and voting dates.
+- Real, live content: collected stories (`data/`), The Yappie's articles with bylines (`data/articles/`), issues (`hubs.json`).
 - No testimonials, reader numbers or analytics exist (the site has no tracking). Do not invent any.
-- The About page lacks the names of the people who run the site, a mission statement and a corrections email; these are waiting on the owner. Do not invent them.
 
 ## Product Principles
 1. One place for everything AAPI: a reader should not need another site to know what matters today.

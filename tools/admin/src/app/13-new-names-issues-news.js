@@ -1,4 +1,4 @@
-// ---------------------------------------------------------------- new names: issues, news sources, events, topics, communities, sections
+// ---------------------------------------------------------------- new names: issues, news sources, topics, communities, sections
 const NAMES = { tab: "issues", q: "", lim: 40 };
 const CUSTOM_OP = { topic: "topics", community: "communities", kind: "newsKinds" };
 async function renameTax(type, k, label) {
@@ -9,10 +9,10 @@ async function renameTax(type, k, label) {
   const builtin = { ...b }; if (Object.keys(e).length) builtin[k] = e; else delete builtin[k];
   return act(op, { builtin });
 }
-// the name a renamed source or event was first collected under; "" when it shows its own name (also after it was changed back: the list then keeps the name as its own)
+// the name a renamed source was first collected under; "" when it shows its own name (also after it was changed back: the list then keeps the name as its own)
 const origOf = (map, n) => { const k = CORE.nameKey(n); if (map.some(e => CORE.nameKey(e.f) === k && CORE.nameKey(e.t) === k)) return ""; return (map.find(e => CORE.nameKey(e.t) === k) || {}).f || ""; };
 function namesCard() {
-  const S = D.S.settings, tabs = [["issues", "Issues"], ["sources", "News sources"], ["events", "Events"], ["topics", "Topics"], ["communities", "Communities"], ["sections", "Sections and types"]];
+  const S = D.S.settings, tabs = [["issues", "Issues"], ["sources", "News sources"], ["topics", "Topics"], ["communities", "Communities"], ["sections", "Sections and types"]];
   const bar = h("div", { class: "tabs2", role: "group", "aria-label": "What to rename" }), body = h("div");
   // one row: the name now (and what it was), a box for the new name, and a Rename button
   const nameRow = ({ name, was, hint, max = 80, aria, rename, reset }) => {
@@ -52,16 +52,6 @@ function namesCard() {
       for (const r of rows.slice(0, NAMES.lim)) list.append(nameRow({ name: r.n, was: r.was, hint: r.c ? stories(r.c) : "no stories now", aria: `New name for the source ${r.n}`, rename: v => doRename(r, v), reset: r.was ? () => act("renames", { sources: CORE.renameShown(map, r.n, r.was) }) : null }));
       if (!rows.length) list.append(h("div", { class: "empty" }, "No source matches."));
       body.append(list, more(rows.length, NAMES.lim, paint));
-    } else if (NAMES.tab === "events") {
-      const map = S.names.events, now = Date.now(), seen = new Map();
-      for (const e of (D.events.events || [])) { if (e.own || evEnd(e) < now) continue; const t = CORE.renamedTo(map, e.t); if (!seen.has(CORE.nameKey(t))) seen.set(CORE.nameKey(t), { t, d: e.d, e }); }
-      for (const e of map) if (!seen.has(CORE.nameKey(e.t))) seen.set(CORE.nameKey(e.t), { t: e.t, d: "", e: null });
-      const rows = [...seen.values()].filter(r => !needle || r.t.toLowerCase().includes(needle)).sort((a, b) => (a.d || "9").localeCompare(b.d || "9") || a.t.localeCompare(b.t));
-      body.append(h("p", { class: "hint" }, "Rename an event the site collected (a hearing, a deadline, a calendar entry). The new title is used for that event and for any later event with the same title, such as a weekly webinar. Events you typed yourself are edited under Events and funding."), searchBox("Find an event", paint));
-      for (const r of rows.slice(0, NAMES.lim)) { const was = origOf(map, r.t);
-        list.append(nameRow({ name: r.t, was, hint: r.e ? evWhen(r.e) : "", max: 160, aria: `New title for the event ${r.t}`, rename: v => act("renames", { events: CORE.renameShown(map, r.t, v) }), reset: was ? () => act("renames", { events: CORE.renameShown(map, r.t, was) }) : null })); }
-      if (!rows.length) list.append(h("div", { class: "empty" }, "No upcoming collected event matches."));
-      body.append(list, more(rows.length, NAMES.lim, paint));
     } else {
       const type = NAMES.tab === "topics" ? "topic" : NAMES.tab === "communities" ? "community" : "kind";
       const entries = type === "topic" ? D.tax.topics.map(t => [t.k, t.label, !!t.custom]) : type === "community" ? D.tax.communities.map(c => [c.k, c.label, !!c.custom]) : Object.entries(D.tax.kinds).map(([k, l]) => [k, l, S.newsKinds.some(x => x.k === k)]);
@@ -73,7 +63,7 @@ function namesCard() {
   };
   paint();
   return h("div", { class: "card", id: "card-names" }, h("h2", null, "Names"),
-    h("p", null, "Change the name of an issue, a news source, a collected event, a topic, a community, or a section such as Federal legislation. A new name applies to what is already on the site and to everything added later, and shows up after the next update. Organization names are changed under Organizations."),
+    h("p", null, "Change the name of an issue, a news source, a topic, a community, or a section such as Federal legislation. A new name applies to what is already on the site and to everything added later, and shows up after the next update. Organization names are changed under Organizations."),
     bar, body);
 }
 

@@ -2,7 +2,7 @@
 // usage: node outputs_stable_test.mjs <repo> <tmp dir>
 import { execFileSync } from "node:child_process"; import { mkdirSync, rmSync, cpSync, readFileSync, writeFileSync, readdirSync } from "node:fs";
 const REPO = process.argv[2], TMP = process.argv[3]; rmSync(TMP, { recursive: true, force: true }); mkdirSync(TMP + "/scripts", { recursive: true }); mkdirSync(TMP + "/data", { recursive: true });
-for (const f of ["build-outputs.mjs", "admin.mjs", "util.mjs", "ics.mjs"]) cpSync(`${REPO}/scripts/${f}`, `${TMP}/scripts/${f}`);
+for (const f of ["build-outputs.mjs", "admin.mjs", "util.mjs"]) cpSync(`${REPO}/scripts/${f}`, `${TMP}/scripts/${f}`);
 for (const f of ["taxonomy.json", "sources.json"]) cpSync(`${REPO}/${f}`, `${TMP}/${f}`);
 cpSync(REPO + "/package.json", TMP + "/package.json");
 const ok = [], chk = (n, c, x = "") => { console.log(c ? "PASS" : "FAIL", n, c ? "" : (typeof x === "string" ? x : JSON.stringify(x)).slice(0, 500)); ok.push(!!c); };
@@ -11,16 +11,12 @@ const items = [
   { id: "a2", h: "Older story", s: "Src", u: "https://example.org/a2", d: "2026-10-30T10:00:00Z", k: "news", t: "HEALTH", cm: ["CN"], st: ["NY"] },
   { id: "a3", h: "Open for comment", s: "Fed", u: "https://example.gov/a3", d: "2026-10-29T10:00:00Z", k: "rule", t: "IMMIGRATION", dl: "2099-01-01", ty: "Rule", ag: "DHS" }];
 const build = gen => { writeFileSync(TMP + "/data/feed.json", JSON.stringify({ generated: gen, sources: [], items })); execFileSync("node", [TMP + "/scripts/build-outputs.mjs"], { cwd: TMP, stdio: "pipe" }); };
-const snap = () => Object.fromEntries([...readdirSync(TMP + "/data/rss").map(f => ["rss/" + f, readFileSync(TMP + "/data/rss/" + f, "utf8")]), ["deadlines.ics", readFileSync(TMP + "/data/deadlines.ics", "utf8")]]);
+const snap = () => Object.fromEntries([...readdirSync(TMP + "/data/rss").map(f => ["rss/" + f, readFileSync(TMP + "/data/rss/" + f, "utf8")])]);
 build("2026-11-02T12:00:00.000Z"); const a = snap(); build("2026-11-02T12:10:00.000Z"); const b = snap();
-chk("RSS and calendar files are byte for byte the same when only the time of the run changed", JSON.stringify(a) === JSON.stringify(b) && Object.keys(a).length > 10, Object.keys(a).filter(k => a[k] !== b[k]));
+chk("RSS files are byte for byte the same when only the time of the run changed", JSON.stringify(a) === JSON.stringify(b) && Object.keys(a).length > 5, Object.keys(a).filter(k => a[k] !== b[k]));
 chk("lastBuildDate is the newest story's date", /<lastBuildDate>Mon, 02 Nov 2026 10:00:00 GMT<\/lastBuildDate>/.test(a["rss/all.xml"]) && /<lastBuildDate>Fri, 30 Oct 2026 10:00:00 GMT<\/lastBuildDate>/.test(a["rss/topic-health.xml"] ?? ""), a["rss/all.xml"].slice(0, 400));
-chk("DTSTAMP in the deadlines calendar is the story's date", /DTSTAMP:20261029T100000Z/.test(a["deadlines.ics"]), a["deadlines.ics"].slice(0, 400));
 items.push({ id: "a4", h: "A newer story", s: "Src", u: "https://example.org/a4", d: "2026-11-02T11:00:00Z", k: "news", t: "HEALTH", cm: ["CN"], st: ["NY"] }); build("2026-11-02T12:20:00.000Z"); const c = snap();
 chk("a new story changes the feeds it belongs to (and only those)", c["rss/all.xml"] !== b["rss/all.xml"] && c["rss/topic-health.xml"] !== b["rss/topic-health.xml"] && c["rss/topic-immigration.xml"] === b["rss/topic-immigration.xml"] && c["rss/community-ph.xml"] === b["rss/community-ph.xml"]);
-const EV = await import(REPO + "/scripts/events.mjs"), evs = [{ id: "e1", k: "event", t: "Webinar", d: "2026-11-12T19:00:00.000Z", u: "https://example.org/e" }, { id: "e2", k: "event", t: "Day", d: "2026-11-20", ad: 1 }];
-const i1 = EV.eventsIcs(evs, Date.parse("2026-11-02T12:00:00Z")), i2 = EV.eventsIcs(evs, Date.parse("2026-11-02T12:30:00Z"));
-chk("events calendar: DTSTAMP does not depend on the time of the run", i1 === i2 && /DTSTAMP:20261112T190000Z/.test(i1) && /DTSTAMP:20261120T000000Z/.test(i1), i1.slice(0, 500));
 // The page's first file (data/latest.json): every open page asks for it again every ten minutes, so it must not change when no story did.
 { const write = (gen, sources, its = items) => { writeFileSync(TMP + "/data/feed.json", JSON.stringify({ generated: gen, sources, items: its })); execFileSync("node", [TMP + "/scripts/build-outputs.mjs"], { cwd: TMP, stdio: "pipe" }); return readFileSync(TMP + "/data/latest.json", "utf8"); };
   const rows = ok => [{ name: "Src", home: "https://example.org", kind: "community", ok: true }, { name: "Org", home: "https://org.example", kind: "statement", ok, ...(ok ? {} : { r: 2 }) }];

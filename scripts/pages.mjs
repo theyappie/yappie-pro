@@ -2,14 +2,14 @@
 //  1. Writes the page's content security policy into index.html. The policy lists the page's own scripts by fingerprint, so the browser runs those and nothing else: a script that reached the page some other way
 //     (through a story's text, say) does not run, and the page can read data only from this site and from theyappie.com. The fingerprints change whenever a script changes, which is why this step exists.
 //  2. Makes the copies each address needs (each with its own title, description and canonical address; see 3 below). GitHub Pages serves policy.html at /policy, so every page address gets its own copy of the app, and 404.html answers every other address with the same app.
-//     events.html and elections.html are older addresses that now lead to the Calendar and Policy pages.
+//     elections.html is an older address that now leads to the ballot measures on Policy. (The Calendar, Organizations and About pages were removed on 27 Dec 2026; their old addresses are answered by 404.html, which opens the Dashboard.)
 // The update workflow runs this on every update, so an index.html changed on GitHub directly is put right within minutes. It writes a file only when the file would change.
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { join } from "node:path";
 import { SITE_URL } from "./site.mjs";
 
-const PAGES = ["news", "policy", "advocacy", "research", "hubs", "calendar", "events", "thread", "elections", "orgs", "saved", "404"];
+const PAGES = ["news", "policy", "advocacy", "research", "hubs", "thread", "elections", "saved", "404"];
 const dir = process.argv[2] ?? ".", file = join(dir, "index.html");
 if (!existsSync(file)) { console.error(`no index.html in ${dir}`); process.exit(1); }
 const raw = readFileSync(file, "utf8");
@@ -53,9 +53,7 @@ const META = {
   advocacy: ["Advocacy statements", "advocacy", "Statements and press releases from AAPI advocacy organizations, in one list."],
   research: ["Research", "research", "New surveys, reports and data about AAPI communities."],
   hubs: ["Issues", "hubs", "One page per issue: the stories, policy items and statements about each, and which groups have weighed in."],
-  calendar: ["Calendar", "calendar", "Hearings, comment deadlines, funding deadlines, voting dates and community events."],
-  events: ["Calendar", "calendar", null], elections: ["Calendar", "calendar", null],
-  orgs: ["Organizations", "orgs", "A directory of AAPI advocacy, research and community organizations, with their latest statements."],
+  elections: ["Policy tracker", "policy", null],
   thread: ["Story timeline", null, null], saved: ["Saved stories", null, null], 404: ["Page not found", null, null],
 };
 const readJ = f => { try { return JSON.parse(readFileSync(join(dir, f), "utf8")); } catch { return null; } };
@@ -67,7 +65,7 @@ const PK = new Set(TX.pk), RS = TX.rs, RSX = new RegExp(RS.ignore, "gi"), RSR = 
 // the page's resOf(): a policy item is never research; the owner's choice (rt) wins; otherwise the headline and summary are matched, and a story typed "research" always counts
 const isRes = x => { if (PK.has(x.k)) return false; if (x.rt && RS.labels?.[x.rt]) return true; if (x.rt === "none" && x.k !== "research") return false; const s = (String(x.h ?? "") + " " + String(x.m ?? "")).replace(RSX, " "); return RSR.some(r => r.test(s)) || x.k === "research"; };
 const KINDS = { news: x => x.k === "news" || x.k === "community", policy: x => PK.has(x.k), advocacy: x => x.k === "statement", research: isRes };
-let latest, events, orgs;
+let latest;
 function listFor(p) {
   const li = (h, u, extra) => `<li>${u ? `<a href="${esc(u)}">${esc(h)}</a>` : esc(h)}${extra ? ` <small>${esc(extra)}</small>` : ""}</li>`;
   if (KINDS[p]) {
@@ -80,17 +78,6 @@ function listFor(p) {
     const a = (latest?.hubs ?? []).filter(h => h && typeof h.k === "string" && typeof h.label === "string");
     return a.length ? `<h2>Issues</h2><ul>${a.map(h => li(h.label, `${SITE}/hubs?h=${encodeURIComponent(h.k)}`, h.blurb)).join("")}</ul>` : "";
   }
-  if (p === "calendar" || p === "events" || p === "elections") {
-    events ??= readJ("data/events.json");
-    const today = new Date().toISOString().slice(0, 10);
-    const a = (events?.events ?? []).filter(e => e && typeof e.t === "string" && String(e.e || e.d || "") >= today).sort((x, y) => String(x.d).localeCompare(String(y.d))).slice(0, 30);
-    return a.length ? `<h2>Coming up</h2><ul>${a.map(e => li(e.t, okU(e.u) ? e.u : "", [String(e.d ?? "").slice(0, 10), e.o].filter(Boolean).join(", "))).join("")}</ul>` : "";
-  }
-  if (p === "orgs") {
-    orgs ??= readJ("data/orgs.json");
-    const a = (orgs?.orgs ?? []).filter(o => o && typeof o.n === "string" && typeof o.id === "string");
-    return a.length ? `<h2>Organizations</h2><ul>${a.map(o => li(o.n, `${SITE}/orgs?og=${encodeURIComponent(o.id)}`, o.ab)).join("")}</ul>` : "";
-  }
   return "";
 }
 function pageCopy(p, html) {
@@ -101,19 +88,18 @@ function pageCopy(p, html) {
     .replace(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${esc(title)}">`);
   if (desc) h = h.replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(desc)}">`)
     .replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${esc(desc)}">`);
-  // the canonical address: the section's own (the Calendar's older addresses point to it); none on a page that is not one address (a timeline, saved stories, the not-found page), which also stays out of search results
+  // the canonical address: the section's own (an older address points to the page it leads to); none on a page that is not one address (a timeline, saved stories, the not-found page), which also stays out of search results
   h = h.replace(/<link rel="canonical" href="[^"]*">/, path ? `<link rel="canonical" href="${SITE}/${path}">` : `<meta name="robots" content="noindex">`);
   const list = listFor(p);
   if (list) h = h.replace(/(<noscript><div[^>]*>)([\s\S]*?)(<\/div><\/noscript>)/, (m, a, b, c) => `${a}${b}<h1 style="font-size:18px;margin-top:20px">${esc(label)}</h1>${list}${c}`);
   return h;
 }
-// the sitemap: the sections, every issue page and every organization page
+// the sitemap: the sections and every issue page
 function sitemap() {
-  latest ??= readJ("data/latest.json"); orgs ??= readJ("data/orgs.json");
+  latest ??= readJ("data/latest.json");
   if (!latest) return "";
-  const urls = ["", "news", "policy", "advocacy", "research", "hubs", "calendar", "orgs", "about"].map(p => `${SITE}/${p}`)
-    .concat((latest.hubs ?? []).filter(h => typeof h?.k === "string").map(h => `${SITE}/hubs?h=${encodeURIComponent(h.k)}`))
-    .concat((orgs?.orgs ?? []).filter(o => typeof o?.id === "string").map(o => `${SITE}/orgs?og=${encodeURIComponent(o.id)}`));
+  const urls = ["", "news", "policy", "advocacy", "research", "hubs"].map(p => `${SITE}/${p}`)
+    .concat((latest.hubs ?? []).filter(h => typeof h?.k === "string").map(h => `${SITE}/hubs?h=${encodeURIComponent(h.k)}`));
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${esc(u)}</loc></url>`).join("\n")}\n</urlset>\n`;
 }
 

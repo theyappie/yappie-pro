@@ -2,7 +2,7 @@
 
 One set of rules for every page of the site and the admin dashboard. Apple's Human Interface Guidelines (HIG) are the base. Where the HIG has no web rule, the spec takes one rule from one other system and uses it alone, so no two scales are mixed. Usability and accessibility win every tie.
 
-The values live as CSS custom properties in `:root` (index.html, about.html, tools/admin/src/app/app.css). Use a token, never a raw number. Where a number has to be written out (a media query cannot read a custom property), it must be one of the values below.
+The values live as CSS custom properties in `:root` (index.html, tools/admin/src/app/app.css). Use a token, never a raw number. Where a number has to be written out (a media query cannot read a custom property), it must be one of the values below.
 
 ## 1. Spacing: one 4-pixel scale
 
@@ -36,7 +36,7 @@ The sizes are the HIG's iOS and iPadOS Dynamic Type styles at the default "Large
 
 | Token | px | HIG style | Use |
 |---|---|---|---|
-| `--t-l` | 34 | Large Title | the one title on About and the reader |
+| `--t-l` | 34 | Large Title | the title in the reader |
 | `--t-1` | 28 | Title 1 | page titles (`--t-2` on phones) |
 | `--t-2` | 22 | Title 2 | section titles (Dashboard sections) |
 | `--t-3` | 20 | Title 3 | panel titles, lead headlines |

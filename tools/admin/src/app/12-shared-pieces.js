@@ -1,4 +1,4 @@
-// ---------------------------------------------------------------- shared pieces for the Names and Organizations cards
+// ---------------------------------------------------------------- shared pieces for the Names card
 const clientX = () => ({ states: new Set(D.tax.states.map(s => s[0])), communities: new Set(D.tax.communities.map(c => c.k)), topics: new Set(D.tax.topics.map(t => t.k)) });
 // a short list of choices with a filter box, for a form: states, communities, issues
 function checkList(options, selected, aria) {

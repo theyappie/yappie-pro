@@ -9,8 +9,8 @@ const BF = { topic: "topics", community: "communities", kind: "kinds" }; // wher
 
 async function loadAll() {
   const names = ["feed", "pending", "state", "taxonomy", "sources"];
-  const [feed, pend, state, tax, src, hubs, evs, orgs] = await Promise.all(names.map(n => api("/api/raw/" + n)).concat(api("/api/raw/hubs").catch(() => null), api("/api/raw/events").catch(() => null), api("/api/raw/orgs").catch(() => null)));
-  D.feed = feed.items || []; D.pending = pend.items || []; D.S = CORE.normalizeState(state); D.taxBase = tax; D.srcKinds = src.kinds || {}; D.srcCfg = src.sources || []; D.hubsBase = hubs; D.orgsBase = orgs && Array.isArray(orgs.orgs) ? orgs : null; D.events = evs && Array.isArray(evs.events) ? evs : { events: [], status: {} }; D.srcEvents = src.events || {}; RSC = null; D.ready = true;
+  const [feed, pend, state, tax, src, hubs] = await Promise.all(names.map(n => api("/api/raw/" + n)).concat(api("/api/raw/hubs").catch(() => null)));
+  D.feed = feed.items || []; D.pending = pend.items || []; D.S = CORE.normalizeState(state); D.taxBase = tax; D.srcKinds = src.kinds || {}; D.srcCfg = src.sources || []; D.hubsBase = hubs; RSC = null; D.ready = true;
   rebuild();
 }
 // a blocked source: its stories are not listed, and the site still holding some is a change not on the site yet (names are compared the way the collector does, so "Hoodline.com" and "Hoodline" are one)

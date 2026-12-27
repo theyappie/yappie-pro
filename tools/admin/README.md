@@ -132,5 +132,5 @@ To read them: Cloudflare, **Workers & Pages**, this Worker, **Observability**. L
 | `worker.js` | The file to paste into Cloudflare (generated). |
 | `build.mjs` | Builds `worker.js` from `src/` and `scripts/admin.mjs`. |
 | `src/worker-main.js` | Login, sessions, GitHub access and the API. |
-| `src/login.html`, `src/app.html` | The login page and the dashboard. |
+| `src/login.html`, `src/app/` | The login page, and the dashboard in parts: `page.html` (markup), `app.css`, and the script in numbered parts (`00-setup.js` …), which `app-page.mjs` joins in number order. |
 | `src/yappie-pro-logo.svg` | The wordmark shown on the login page (built into `worker.js`). |

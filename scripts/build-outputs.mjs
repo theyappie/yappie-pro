@@ -40,10 +40,10 @@ for (const [k, l] of Object.entries(tax.kinds)) add(`kind-${slug(k)}.xml`, `The 
 const POLK = new Set(tax.policyKinds ?? []);
 
 // The page's copies of the feed. data/feed.json holds every story since "keepFrom" (several megabytes), and a visitor used to download all of it before seeing a single headline.
-// data/latest.json is what the page needs first: the last "latestDays" days (14), every bill, rule, order and hearing (the Policy tracker lists those in full), research, and whatever is featured or marked breaking.
+// data/latest.json is what the page needs first: the last "latestDays" days (7; it was 14 until 27 Dec 2026, when the file was 245 KB compressed and 7 days halved that), every bill, rule, order and hearing (the Policy tracker lists those in full), research, and whatever is featured or marked breaking.
 // Everything else is in data/archive/<year>-<month>.json, which the page reads afterwards, in the background. "older" in latest.json lists those files with a short fingerprint of each,
 // so the page asks for a month again only when something in it changed. The cut between the two moves once a day (at midnight UTC), not on every run, so a month's file changes at most daily.
-const DATA = dirname(FEED), LATEST_DAYS = Number.isFinite(cfg.latestDays) && cfg.latestDays >= 1 ? cfg.latestDays : 14;
+const DATA = dirname(FEED), LATEST_DAYS = Number.isFinite(cfg.latestDays) && cfg.latestDays >= 1 ? cfg.latestDays : 7;
 const cut = new Date(Date.UTC(stamp.getUTCFullYear(), stamp.getUTCMonth(), stamp.getUTCDate()) - LATEST_DAYS * 864e5).toISOString(), nowIso = stamp.toISOString();
 const first = x => String(x.d) >= cut || (POLK.has(x.k) && x.k !== "govstmt") || x.k === "research" || !!x.v || !!x.fe || (typeof x.bu === "string" && x.bu > nowIso); // "v": a story that is read on this site (a link to it must open at once)
 const latest = [], months = new Map();

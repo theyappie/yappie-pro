@@ -562,6 +562,7 @@
  "policyKinds": [
   "bill",
   "statebill",
+  "ballot",
   "official",
   "order",
   "govstmt",

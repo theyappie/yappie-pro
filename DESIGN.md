@@ -2,7 +2,7 @@
 
 One set of rules for every page of the site and the admin dashboard. Apple's Human Interface Guidelines (HIG) are the base. Where the HIG has no web rule, the spec takes one rule from one other system and uses it alone, so no two scales are mixed. Usability and accessibility win every tie.
 
-The values live as CSS custom properties in `:root` (index.html, about.html, tools/admin/src/app.html). Use a token, never a raw number. Where a number has to be written out (a media query cannot read a custom property), it must be one of the values below.
+The values live as CSS custom properties in `:root` (index.html, about.html, tools/admin/src/app/app.css). Use a token, never a raw number. Where a number has to be written out (a media query cannot read a custom property), it must be one of the values below.
 
 ## 1. Spacing: one 4-pixel scale
 

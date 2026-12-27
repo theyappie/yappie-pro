@@ -1,14 +1,17 @@
 // The pages' styles follow DESIGN.md: spacing on one scale, type from the text-style tokens, one radius and only the agreed breakpoints.
 // usage: node tests/design_test.mjs <repo>
 import { readFileSync } from "node:fs";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 const R = process.argv[2] ?? ".";
-const FILES = ["index.html", "about.html", "tools/admin/src/app.html", "tools/admin/src/login.html"];
+const FILES = ["index.html", "about.html", "tools/admin/src/app (joined)", "tools/admin/src/login.html"];
+// the dashboard is kept in parts (tools/admin/src/app/); it is checked as the page the build makes of them
+const { appPage } = await import(pathToFileURL(resolve(R, "tools/admin/app-page.mjs")).href);
 const SPACING = new Set([0, 2, 4, 8, 12, 16, 24, 32, 40, 48, 64, 80]);
 const WIDTHS = new Set([599, 600, 839, 840, 1199, 1200, 1599, 1600]);
 let bad = 0; const fail = (f, m) => { bad++; console.log(`FAIL ${f}: ${m}`); };
 for (const f of FILES) {
-  const src = readFileSync(join(R, f), "utf8");
+  const src = f.endsWith("(joined)") ? appPage() : readFileSync(join(R, f), "utf8");
   const css = [...src.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map(m => m[1]).join("\n") + "\n" + [...src.matchAll(/style="([^"]*)"/g)].map(m => "x{" + m[1] + "}").join("\n");
   for (const m of css.matchAll(/(?<![\w-])(padding|margin|gap|row-gap|column-gap)(-[a-z-]+)?\s*:\s*([^;}]+)/g)) {
     const val = m[3].replace(/env\([^)]*\)/g, "");

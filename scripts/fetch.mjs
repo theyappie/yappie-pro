@@ -587,7 +587,12 @@ const lastRunAt = Date.parse(lastNote?.at), lastPlanAt = Date.parse(lastNote?.pl
 const lastEnd = Number.isNaN(lastRunAt) ? oldGenerated : Number.isNaN(oldGenerated) ? lastRunAt : Math.max(lastRunAt, oldGenerated);
 // "planned" is believed when the note is the last run's own: not later than its "at", and the feed not written after it (a note left behind by an older run says nothing about the last one).
 const lastRun = !Number.isNaN(lastPlanAt) && lastPlanAt <= lastRunAt && !(oldGenerated > lastRunAt) ? lastPlanAt : lastEnd;
-const noteRun = () => writeFile(RUN_FILE, JSON.stringify({ at: new Date().toISOString(), planned: new Date(planAt).toISOString() }) + "\n");
+// "failed" in run.json: each source whose last read failed, with why ("HTTP 404", "rate limited (HTTP 429)"), so a source that keeps failing can be seen without the run's log.
+// A source that waited its turn in this run keeps the reason noted when it was last read. It is kept here, not in feed.json, because the reason changes from run to run and feed.json is written only when the stories change.
+const failedNote = () => { const was = new Map(Array.isArray(lastNote?.failed) ? lastNote.failed.filter(x => Array.isArray(x) && x.length === 2).map(([n, e]) => [n, e]) : []), out = [];
+  for (const s of status) if (s.ok === false) out.push([s.name, String((s.wait && was.get(s.name)) || s.error || "unknown").slice(0, 160)]);
+  return out; };
+const noteRun = () => writeFile(RUN_FILE, JSON.stringify({ at: new Date().toISOString(), planned: new Date(planAt).toISOString(), failed: failedNote() }) + "\n");
 const plan = todo.map(s => {
   const base = { name: s.name, home: s.home, kind: s.kind ?? kindOf(s.asName ?? s.name) }, k = rowKey(base.name, base.home, base.kind), n = rowSeen.get(k) ?? 0, prev = prevRows.get(k)?.[n];
   rowSeen.set(k, n + 1);

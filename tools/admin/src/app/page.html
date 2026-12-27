@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="light dark">
+<meta name="csrf" content="{{CSRF}}">
+<title>Admin · The Yappie Pro</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style nonce="{{NONCE}}">
+{{CSS}}</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="mk" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8l7 9 7-9M16 17v8"/></svg></span><span>The Yappie Pro <small>Admin</small></span></div>
+  <div class="status" id="status" role="status"><i></i><span>Loading…</span></div>
+  <button class="btn" id="publish" type="button">Update the site now</button>
+  <a class="btn" id="site" target="_blank" rel="noopener noreferrer">View site ↗</a>
+  <details class="menu" id="acct"><summary class="btn">Account</summary>
+    <div class="pop"><button type="button" id="logout">Log out</button><button type="button" id="logoutAll">Log out on every device</button></div></details>
+</header>
+<div id="banner" role="alert" hidden></div>
+<nav class="tabs" role="tablist" id="tabs" aria-label="Sections"></nav>
+<main id="main"><div class="empty">Loading…</div></main>
+<div id="bulkwrap"></div>
+<div id="toast" aria-live="polite"></div>
+<dialog id="dlg" aria-labelledby="dlgTitle"></dialog>
+<script id="cfg" type="application/json" nonce="{{NONCE}}">{{CFG}}</script>
+<script nonce="{{NONCE}}">
+{{SCRIPT}}</script>
+</body>
+</html>

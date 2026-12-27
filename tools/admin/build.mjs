@@ -1,9 +1,10 @@
 // Builds tools/admin/worker.js, the single file to paste into a Cloudflare Worker.
-// It joins src/worker-main.js, the shared rules in scripts/admin.mjs, and the two pages (src/login.html, src/app.html).
+// It joins src/worker-main.js, the shared rules in scripts/admin.mjs, and the two pages (src/login.html, and the dashboard from its parts in src/app/: see app-page.mjs).
 // Run it after changing any of those:  node tools/admin/build.mjs
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { appPage } from "./app-page.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url)), root = join(here, "..", "..");
 const read = p => readFileSync(join(here, p), "utf8");
@@ -25,7 +26,7 @@ if (/<\/script/i.test(coreForPage)) throw new Error("scripts/admin.mjs contains 
 const logo = read("src/yappie-pro-logo.svg").trim();
 if (!/^<svg[\s>]/.test(logo) || /<script|on\w+\s*=/i.test(logo)) throw new Error("src/yappie-pro-logo.svg is not a plain SVG");
 const logoUri = "data:image/svg+xml;base64," + Buffer.from(logo).toString("base64");
-const login = read("src/login.html").replace("{{LOGO}}", () => logoUri), app = read("src/app.html").replace("{{CORE}}", () => coreForPage);
+const login = read("src/login.html").replace("{{LOGO}}", () => logoUri), app = appPage().replace("{{CORE}}", () => coreForPage);
 if (login.includes("{{LOGO}}")) throw new Error("login.html: {{LOGO}} was not replaced");
 for (const [n, t] of [["login.html", login], ["app.html", app]]) if (/<\/script\s*>\s*<\/script/i.test(t)) throw new Error(n + " looks wrong");
 

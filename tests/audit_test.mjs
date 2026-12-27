@@ -207,6 +207,8 @@ const feedOf = (items, sources = []) => ({ generated: ago(0.2).toISOString(), so
   chk("a third failure in a row is the last quick try", asked(d3) && slowRow(d3).r === 3 && !/asked again on the next run/.test(d3.out), [slowRow(d3), d3.out.slice(-200)]);
   const d4 = await go("every", cfg, bad, { dir, env: { STUB_LOG: "1" } });
   chk("after three failures it waits for its turn again, and a run in which nothing else changed writes nothing", !asked(d4) && /WAIT Slow Org: read every 360 minutes \(the last read failed\)/.test(d4.out) && slowRow(d4).r === 3 && /No changes\./.test(d4.out) && d4.raw === d3.raw && d4.items.length === 2, [slowRow(d4), d4.out.slice(-200)]);
+  const failedIn = () => { try { return JSON.parse(readFileSync(join(b.d, "data/run.json"), "utf8")).failed ?? null; } catch { return null; } };
+  chk("run.json names each source whose last read failed, with why, also while it waits its turn (the reason from when it was read)", JSON.stringify(failedIn()) === JSON.stringify([["Slow Org", "HTTP 500"]]), failedIn());
   writeFileSync(join(d4.d, "data/run.json"), JSON.stringify({ at: new Date(now - 7 * 36e5).toISOString() })); // as if the last run had been seven hours ago (the feed file's own time too)
   const d5 = await go("every", cfg, routes, { dir, env: { STUB_LOG: "1" }, feed: JSON.stringify({ ...d4.feed, generated: new Date(now - 7 * 36e5).toISOString() }) });
   chk("when it answers again at its next turn the count is gone", asked(d5) && slowRow(d5).ok === true && !("r" in slowRow(d5)) && d5.items.length === 2, [slowRow(d5), d5.out.slice(-200)]);
@@ -299,7 +301,7 @@ const feedOf = (items, sources = []) => ({ generated: ago(0.2).toISOString(), so
   const routes = { [feed]: { body: rss(item("Asian American community statement on the turn", "https://turn.example/a", 3)) } };
   const a = await go("turns", cfg, routes), dir = `${caseNo}-turns`;
   let note = {}; try { note = JSON.parse(readFileSync(join(a.d, "data/run.json"), "utf8")); } catch { /* reported below */ }
-  chk("a run notes when it made its plan and when it finished", a.code === 0 && Date.parse(note.planned) <= Date.parse(note.at) && Date.parse(note.at) - Date.parse(note.planned) < 60e3 && Date.parse(note.at) <= Date.now() && Object.keys(note).sort().join() === "at,planned", note);
+  chk("a run notes when it made its plan and when it finished", a.code === 0 && Date.parse(note.planned) <= Date.parse(note.at) && Date.parse(note.at) - Date.parse(note.planned) < 60e3 && Date.parse(note.at) <= Date.now() && Object.keys(note).sort().join() === "at,failed,planned" && Array.isArray(note.failed), note);
   const prev = (planned, at, generated = at - 1000) => { writeFileSync(join(a.d, "data/run.json"), JSON.stringify(planned === null ? { at: new Date(at).toISOString() } : { at: new Date(at).toISOString(), planned: new Date(planned).toISOString() })); return JSON.stringify({ ...a.feed, generated: new Date(generated).toISOString() }); };
   const b = await go("turns", cfg, routes, { dir, feed: prev(B - 30e3, B + 30e3) }); // the last run made its plan 30 s before the turn began and finished 30 s after it
   chk("a turn that began while the last run was at work is taken by the next run", b.code === 0 && /OK   Turn Org/.test(b.out) && !/WAIT Turn Org/.test(b.out), { tail: b.out.slice(-300) });

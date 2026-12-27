@@ -556,9 +556,11 @@
     {
       "name": "Asian Americans Advancing Justice Southern California",
       "home": "https://ajsocal.org",
-      "feed": "https://ajsocal.org/category/announcements/feed/",
+      "feed": "https://news.google.com/rss/search?q=site%3Aajsocal.org+when%3A30d&hl=en-US&gl=US&ceid=US:en",
+      "google": true,
+      "asName": "Asian Americans Advancing Justice Southern California",
       "kind": "statement",
-      "every": 30
+      "every": 180
     },
     {
       "name": "Asian Americans Advancing Justice-Atlanta",
@@ -1277,9 +1279,11 @@
     {
       "name": "Samoa News",
       "home": "https://www.samoanews.com",
-      "feed": "https://www.samoanews.com/rss1.xml",
+      "feed": "https://news.google.com/rss/search?q=site%3Asamoanews.com+when%3A30d&hl=en-US&gl=US&ceid=US:en",
+      "google": true,
+      "asName": "Samoa News",
       "filter": true,
-      "every": 30
+      "every": 60
     },
     {
       "name": "Hawaii Governor",
@@ -1645,6 +1649,18 @@
       "match": "communityPattern",
       "backfill": {"site": "vi.gov", "terms": "\"Asian American\" OR AAPI OR \"Pacific Islander\" OR \"Native Hawaiian\" OR \"Asian Pacific American\""},
       "every": 30
+    },
+    {
+      "name": "U.S. Virgin Islands Government",
+      "home": "https://www.vi.gov",
+      "feed": "https://news.google.com/rss/search?q=site%3Avi.gov+when%3A30d&hl=en-US&gl=US&ceid=US:en",
+      "google": true,
+      "asName": "U.S. Virgin Islands Government",
+      "kind": "govstmt",
+      "filter": true,
+      "communityOnly": true,
+      "match": "communityPattern",
+      "every": 180
     },
     {
       "name": "Governor of Guam",

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <!-- The content of the next tag is written by scripts/pages.sh (run it after every change to this file): the page's own scripts, by fingerprint, are the only scripts the browser will run. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7lQepSoHZ58YFcb7ybZj5DAt1gM57mUJXEg9S8JS/cY=' 'sha256-hwXa75AAEue53JwNOnDHuxIDKF4yDFC1BEnJMuOH09U=' 'sha256-LSPAp6EvBLf7+gSYQxpdDD50wHgRbiTlS9B1KcfzuuA=' 'sha256-DE1gYK3geRInIzafNNQb8QOLSsKjJV2CZb2rsmDeflI='; style-src 'unsafe-inline' https://use.typekit.net https://p.typekit.net; font-src https://use.typekit.net; img-src 'self' data: https:; connect-src 'self' https://theyappie.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7lQepSoHZ58YFcb7ybZj5DAt1gM57mUJXEg9S8JS/cY=' 'sha256-hwXa75AAEue53JwNOnDHuxIDKF4yDFC1BEnJMuOH09U=' 'sha256-LSPAp6EvBLf7+gSYQxpdDD50wHgRbiTlS9B1KcfzuuA=' 'sha256-uQfk6y7LfzNyO5hipLuZlTEQTk408FA6wQv3HLuXJPg='; style-src 'unsafe-inline' https://use.typekit.net https://p.typekit.net; font-src https://use.typekit.net; img-src 'self' data: https:; connect-src 'self' https://theyappie.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#111525"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Research | The Yappie Pro</title>
 <meta name="description" content="New surveys, reports and data about AAPI communities.">
@@ -1125,7 +1125,7 @@ addEventListener("popstate",()=>{if(ck()==rkey)return;if(!/^#a\//.test(location.
 addEventListener("keydown",e=>{if(e.key=="Escape"&&viewing)closeArticle()});
 $("#more").onclick=e=>{if(e.target.closest("button")){const first=shown;shown+=PAGE;render();if(e.detail==0){const n=$('#rows .row[data-i="'+first+'"] .hla');if(n)n.focus({preventScroll:true})}}};
 // ---- The site's data ----
-// data/latest.json is read first: the last two weeks of stories, the whole Policy tracker, research, and whatever is featured. It also names the months of the archive ("older", with a fingerprint of each),
+// data/latest.json is read first: the last 7 days of stories, the whole Policy tracker, research, and whatever is featured. It also names the months of the archive ("older", with a fingerprint of each),
 // which are read afterwards, in the background (data/archive/<month>.json). A month whose fingerprint has not changed comes from the browser's own store without a request. A site that has not built
 // latest.json yet is read from the one big data/feed.json, as before.
 const DATAURL=BASE+OUTBASE,LATEST=DATAURL+"latest.json",FEEDURL=DATAURL+"feed.json";

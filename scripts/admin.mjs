@@ -11,7 +11,7 @@ export const STATE_FILE = "admin.json", PENDING_FILE = "pending.json";
 export const EDIT_FIELDS = ["h", "m", "s", "u", "d", "k", "t", "tx", "cm", "st", "rl", "rt"]; // headline, summary, source, link, date, section, topic, extra topics, communities, states, policy relevancy, research type
 export const MAX_EXTRA_TOPICS = 4; // a story has one main topic ("t") and up to this many more ("tx")
 export const RESEARCH_TYPES = ["poll", "report", "data", "none"]; // rt: a survey ("poll"), a report, data, or "none" (not a research item); no rt = the site's rules decide
-export const LIMITS = { topics: 30, communities: 30, newsKinds: 8, words: 40, sourceKinds: 500, blocked: 200, hubs: 40, events: 300, eventsOff: 1000, feeds: 30, renames: 500, orgs: 300, orgEdits: 300 };
+export const LIMITS = { topics: 30, communities: 30, newsKinds: 8, words: 40, sourceKinds: 500, blocked: 200, hubs: 40, events: 300, eventsOff: 1000, feeds: 30, renames: 500 };
 export const NEWS_BASE_KINDS = ["community", "news"]; // "AAPI Media" and "Mainstream": the News page's two built-in categories
 export const BREAKING_LABELS = { breaking: "Breaking", urgent: "Urgent", important: "Important" }; // the red, flashing label an item carries while it is marked
 export const BREAKING_HOURS = [2, 6, 12, 24, 48]; // what the dashboard offers; any whole number of hours from 2 to 72 is accepted (the shortest is 2 so the item is on the page for at least an hour even after the few minutes the site needs to update)
@@ -35,7 +35,6 @@ export const emptySettings = () => ({
   eventFeedsOff: [], // web addresses of starter calendar feeds the owner stopped following
   builtin: { topics: {}, communities: {}, kinds: {} }, // changes to the built-in ones, by key: { label?: a new name, off?: true (removed), to?: for a removed News category, the category its sources go to }
   names: { sources: [], events: [], hubs: {} }, // new names: sources.. [{ f, t }] (f: a name the source was collected under, t: the name shown; applied to stories already stored and to future ones), events.. the same for collected events (by title), hubs.. { starter issue key: new name }
-  orgs: { own: [], edit: {}, off: [] },   // the Organizations tab: organizations the owner added (see cleanOrg), changes to the starter ones in orgs.json by id (only the fields that differ), and starter ones the owner removed
 });
 export const emptyState = () => ({
   v: 1, updated: "",
@@ -119,7 +118,6 @@ export function normalizeState(raw) {
       s.settings.names.sources = cleanRenames(nm.sources, { max: LIMITS.renames, noun: "source" }); s.settings.names.events = cleanRenames(nm.events, { max: LIMITS.events, noun: "event" });
       if (isObj(nm.hubs)) for (const [k, v] of Object.entries(nm.hubs)) { const l = line(v, 40); if (HUB_KEY.test(k) && k.length <= HUB_KEY_MAX && l && Object.keys(s.settings.names.hubs).length < 100) s.settings.names.hubs[k] = l; }
     }
-    if (isObj(raw.settings.orgs)) s.settings.orgs = normOrgs(raw.settings.orgs);
   }
   for (const k of ["edits", "orig", "article", "approved", "held", "pinned", "featured", "deleted"]) if (isObj(raw[k])) for (const [id, v] of Object.entries(raw[k])) if (validId(id) && v != null && (k === "approved" || k === "held" || k === "pinned" || isObj(v) || (k === "featured" && typeof v === "string"))) s[k][id] = v;
   if (isObj(raw.breaking)) for (const [id, b] of Object.entries(raw.breaking)) if (validId(id) && isObj(b) && typeof b.at === "string" && !Number.isNaN(Date.parse(b.at)) && Object.keys(s.breaking).length < 500) s.breaking[id] = cleanBreaking(b, b.at);
@@ -128,8 +126,7 @@ export function normalizeState(raw) {
 }
 
 /** Sets of valid values, built from taxonomy.json. The label maps are used to keep the owner's own names apart from the built-in ones. */
-export const taxSets = (t, hubs, events, orgs) => ({
-  orgs: new Map(arr(orgs?.orgs).filter(o => isObj(o) && typeof o.id === "string" && ORG_ID.test(o.id)).map(o => [o.id, o])), // the starter organizations (orgs.json)
+export const taxSets = (t, hubs, events) => ({
   feeds: new Map(arr(events?.feeds).filter(f => isObj(f) && httpsUrl(f.url)).map(f => [httpsUrl(f.url), { name: line(f.name, 80), url: httpsUrl(f.url) }])), // the starter calendar feeds (sources.json, "events")
   hubs: new Map(arr(hubs?.hubs).filter(h => isObj(h) && typeof h.k === "string" && typeof h.label === "string").map(h => [h.k, h])), // the starter topic hubs (hubs.json)
   topics: new Set(arr(t?.topics).map(x => x.k)), communities: new Set(arr(t?.communities).map(x => x.k)),
@@ -472,88 +469,6 @@ function cleanHubNames(raw, starter, strict) {
   return out;
 }
 
-// ---------------------------------------------------------------- the Organizations tab: the starter list (orgs.json), plus what the owner adds, changes and removes
-export const ORG_SCOPES = ["national", "regional", "state", "local", "government"];
-export const ORG_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/, ORG_ID_MAX = 60;
-const slug = (v, max) => String(v ?? "").toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, max).replace(/-+$/, "");
-export const orgIdOf = name => slug(name, ORG_ID_MAX);
-/** The fields of one organization that are present in raw, checked (the keys of topics, communities and states must exist when X is given). null (or an AdminError when strict) for something unusable. */
-function cleanOrgFields(raw, X, bad) {
-  const out = {}, nm = () => line(raw.n, 120) || "this organization";
-  if ("n" in raw) { const v = line(raw.n, 120); if (!v) return bad("Every organization needs a name."); out.n = v; }
-  if ("u" in raw) { const v = httpsUrl(String(raw.u ?? "").trim()); if (!v) return bad(`The website of “${nm()}” must be a web address that starts with https://.`); out.u = v; }
-  if ("ab" in raw) out.ab = line(raw.ab, 400);
-  if ("sc" in raw) { const v = typeof raw.sc === "string" ? raw.sc : ""; if (!ORG_SCOPES.includes(v)) return bad(`Choose where “${nm()}” works: nationally, in a region, in a state, locally, or as a government body.`); out.sc = v; }
-  if ("hq" in raw) out.hq = line(raw.hq, 80);
-  if ("ty" in raw) out.ty = line(raw.ty, 40).toLowerCase();
-  if ("fd" in raw) { const v = String(raw.fd ?? "").trim(); if (v && !/^(1[6-9]|20)\d\d$/.test(v)) return bad(`The year “${nm()}” was founded must be four digits, such as 1991.`); out.fd = v; }
-  if ("o" in raw) out.o = line(raw.o, 160);
-  for (const [f, set, max] of [["st", X?.states, 60], ["c", X?.communities, 12], ["is", X?.topics, 12]]) if (f in raw) out[f] = uniq(arr(raw[f]).filter(k => typeof k === "string" && (!set || set.has(k)))).slice(0, max);
-  if ("src" in raw) out.src = uniq(arr(raw.src).map(x => line(x, 80)).filter(Boolean)).slice(0, 8);
-  return out;
-}
-/** One whole organization, as orgs.json lists it. strict: throw an AdminError that says what is wrong; otherwise null for something unusable. */
-export function cleanOrg(raw, X, strict = true) {
-  const bad = m => { if (strict) throw new AdminError(m); return null; };
-  if (!isObj(raw)) return bad("The organization could not be read.");
-  const f = cleanOrgFields(raw, X, bad); if (!f) return null;
-  if (!f.n) return bad("Every organization needs a name.");
-  if (!f.u) return bad(`Add the website of “${f.n}”. It must start with https://.`);
-  const id = typeof raw.id === "string" && raw.id.length <= ORG_ID_MAX && ORG_ID.test(raw.id) ? raw.id : "";
-  return { id, n: f.n, ab: f.ab ?? "", u: f.u, sc: f.sc ?? "national", hq: f.hq ?? "", st: f.st ?? [], c: f.c ?? [], is: f.is ?? [], ty: f.ty ?? "", ...(f.fd ? { fd: f.fd } : {}), ...(f.src?.length ? { src: f.src } : {}), ...(f.o ? { o: f.o } : {}) };
-}
-/** The starter organization with the owner's changes on top. */
-export const orgNow = (starter, edit) => edit ? { ...starter, ...edit } : starter;
-/** Only the fields of a changed starter organization that differ from the starter. */
-/** The same value, where a list is the same when it has the same entries in any order (the form lists states and issues in its own order). */
-const sameVal = (a, b) => Array.isArray(a) && Array.isArray(b) ? JSON.stringify([...a].sort()) === JSON.stringify([...b].sort()) : JSON.stringify(a) === JSON.stringify(b);
-function orgDiff(starter, now) {
-  const d = {}; for (const f of ["n", "ab", "u", "sc", "hq", "ty", "fd", "o", "st", "c", "is", "src"]) { const a = f === "u" ? (httpsUrl(starter.u) || starter.u || "") : starter[f] ?? (Array.isArray(now[f]) ? [] : ""), b = now[f] ?? (Array.isArray(a) ? [] : ""); if (!sameVal(a, b)) d[f] = b; }
-  return d;
-}
-function cleanOrgs(raw, X, old, strict = true) {
-  const bad = m => { if (strict) throw new AdminError(m); return null; }, starter = X?.orgs ?? new Map();
-  if (!isObj(raw)) { bad("The list could not be read."); return { own: [], edit: {}, off: [] }; }
-  if (arr(raw.own).length > LIMITS.orgs) bad(`You can add at most ${LIMITS.orgs} organizations of your own.`);
-  const used = new Set(starter.keys()), oldIds = new Set(arr(old?.own).map(o => o.id)), own = [];
-  for (const it of arr(raw.own).slice(0, LIMITS.orgs)) {
-    const c = cleanOrg(it, X, strict); if (!c) continue;
-    let id = c.id && (oldIds.has(c.id) || !used.has(c.id)) ? c.id : orgIdOf(c.n) || "organization";
-    if (used.has(id)) { let i = 2; while (used.has(`${id.slice(0, ORG_ID_MAX - 4)}-${i}`)) i++; id = `${id.slice(0, ORG_ID_MAX - 4)}-${i}`; }
-    used.add(id); own.push({ ...c, id });
-  }
-  const edit = {}, off = [];
-  for (const [id, v] of Object.entries(isObj(raw.edit) ? raw.edit : {})) {
-    const st = starter.get(id); if (!st) { if (strict) bad("Unknown organization."); continue; }
-    if (!isObj(v)) continue;
-    const c = cleanOrg({ ...st, ...v, id }, X, strict); if (!c) continue;
-    const d = orgDiff(st, c); if (Object.keys(d).length) edit[id] = d;
-  }
-  if (Object.keys(edit).length > LIMITS.orgEdits) bad("Too many changes to the starter list.");
-  for (const id of arr(raw.off)) if (typeof id === "string" && (starter.size ? starter.has(id) : ORG_ID.test(id)) && !off.includes(id)) off.push(id);
-  // no two organizations that stay on the site may have the same name
-  const seen = new Set();
-  for (const n of [...[...starter.values()].filter(o => !off.includes(o.id)).map(o => orgNow(o, edit[o.id]).n), ...own.map(o => o.n)]) { const k = nameKey(n); if (k && seen.has(k)) bad(`There is already an organization called “${n}”.`); seen.add(k); }
-  return { own, edit, off };
-}
-/** orgs.json (the starter file) with the owner's changes: what the site lists. */
-export function mergeOrgs(doc, st) {
-  const edit = isObj(st?.edit) ? st.edit : {}, off = new Set(arr(st?.off)), out = [], ids = new Set();
-  for (const o of arr(doc?.orgs)) { if (!isObj(o) || typeof o.id !== "string") continue; ids.add(o.id); if (!off.has(o.id)) out.push(orgNow(o, edit[o.id])); }
-  for (const o of arr(st?.own)) if (!ids.has(o.id)) out.push(o);
-  return { ...(isObj(doc) ? doc : {}), orgs: out };
-}
-export const orgsChanged = st => !!st && (arr(st.own).length > 0 || Object.keys(st.edit ?? {}).length > 0 || arr(st.off).length > 0);
-
-/** Reading what was saved: anything unusable is left out, nothing is checked against the starter lists (the collector does not know them when it reads the state). */
-function normOrgs(o) {
-  const out = { own: [], edit: {}, off: [] }, ids = new Set();
-  for (const e of arr(o.own)) { const c = cleanOrg(e, null, false); if (c && c.id && !ids.has(c.id) && out.own.length < LIMITS.orgs) { ids.add(c.id); out.own.push(c); } }
-  if (isObj(o.edit)) for (const [id, v] of Object.entries(o.edit)) { if (!ORG_ID.test(id) || id.length > ORG_ID_MAX || !isObj(v) || Object.keys(out.edit).length >= LIMITS.orgEdits) continue; const f = cleanOrgFields(v, null, () => null); if (f && Object.keys(f).length) out.edit[id] = f; }
-  out.off = uniq(arr(o.off).filter(id => typeof id === "string" && ORG_ID.test(id) && id.length <= ORG_ID_MAX)).slice(0, 400);
-  return out;
-}
-
 // ---------------------------------------------------------------- cleaning what the owner types
 
 export function cleanUrl(v, { httpsOnly = false } = {}) {
@@ -888,19 +803,6 @@ export function applyOp(state, op, args, ctx) {
       }
       const one = (xs, noun) => xs.length === 1 ? `Renamed the ${noun} “${xs[0].from}” to “${xs[0].to}”` : `Renamed ${plural(xs.length, noun)}`;
       out.summary = [cs.length && one(cs, "source"), ce.length && one(ce, "event")].filter(Boolean).join(", ") || "Changed the list of new names"; break;
-    }
-    case "orgs": {
-      const old = s.settings.orgs, raw = { own: args?.own ?? old.own, edit: args?.edit ?? old.edit, off: args?.off ?? old.off };
-      const next = cleanOrgs(raw, X, old, true);
-      if (JSON.stringify(next) === JSON.stringify(old)) throw new AdminError("Nothing to change.");
-      const was = new Map(old.own.map(o => [o.id, o])), nowM = new Set(next.own.map(o => o.id)), st = BX.orgs ?? new Map();
-      const added = next.own.filter(o => !was.has(o.id)), gone = old.own.filter(o => !nowM.has(o.id)), changed = next.own.filter(o => was.has(o.id) && JSON.stringify(was.get(o.id)) !== JSON.stringify(o));
-      const editedNow = Object.keys(next.edit).filter(id => JSON.stringify(next.edit[id]) !== JSON.stringify(old.edit[id])), editedGone = Object.keys(old.edit).filter(id => !next.edit[id]);
-      const hid = next.off.filter(id => !old.off.includes(id)), shown = old.off.filter(id => !next.off.includes(id));
-      s.settings.orgs = next;
-      const nm = id => orgNow(st.get(id) ?? { n: id }, next.edit[id] ?? old.edit[id]).n, one = (xs, verb, f = x => x.n) => xs.length === 1 ? `${verb} the organization “${f(xs[0])}”` : `${verb} ${plural(xs.length, "organization")}`;
-      out.summary = sentence([added.length && one(added, "Added"), gone.length && one(gone, "Removed"), [...changed, ...editedNow, ...editedGone].length && ([...changed, ...editedNow, ...editedGone].length === 1 ? one([changed[0] ?? editedNow[0] ?? editedGone[0]], "Changed", x => typeof x === "string" ? nm(x) : x.n) : `Changed ${plural(changed.length + editedNow.length + editedGone.length, "organization")}`),
-        hid.length && one(hid, "Hid", nm), shown.length && one(shown, "Showed", nm)]); break;
     }
     case "events": {
       const old = s.settings.events, list = args?.list === undefined ? old : cleanEvents(args.list, old);

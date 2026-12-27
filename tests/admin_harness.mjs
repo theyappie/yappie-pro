@@ -108,7 +108,6 @@ export function makeRepoDir(dir, { repo, items, pending = [], state, articles = 
   writeFileSync(join(dir, "taxonomy.json"), readFileSync(join(repo, "taxonomy.json")));
   writeFileSync(join(dir, "sources.json"), readFileSync(join(repo, "sources.json")));
   writeFileSync(join(dir, "hubs.json"), readFileSync(join(repo, "hubs.json")));
-  for (const f of ["orgs.json"]) writeFileSync(join(dir, f), readFileSync(join(repo, f)));
   writeFileSync(join(dir, "data/feed.json"), JSON.stringify({ generated: new Date().toISOString(), sources: [], items }));
   writeFileSync(join(dataDir, "README.md"), "private admin data\n");
   if (pending.length) writeFileSync(join(dataDir, "pending.json"), JSON.stringify({ generated: new Date().toISOString(), items: pending }));

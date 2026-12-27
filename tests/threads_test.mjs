@@ -201,7 +201,7 @@ if (existsSync(FEED)) {
   const kept = s.feed.items.find(i => i.id === "0123456789ab");
   chk("collector: a story kept from the last run with an old, wrong 'th' is stored without it, and the real thread is recomputed", kept && !("th" in kept) && s.feed.items.find(i => i.h.startsWith("Asian American groups sue")).th === t1.th, s.feed.items.map(i => [i.h.slice(0, 25), i.th]));
   // a broken clustering module must never stop a run
-  cpSync(REPO + "/scripts", TMP + "/broken/scripts", { recursive: true }); symlinkSync(REPO + "/node_modules", TMP + "/broken/node_modules"); for (const f of ["taxonomy.json", "hubs.json", "orgs.json", "package.json"]) copyFileSync(REPO + "/" + f, TMP + "/broken/" + f);
+  cpSync(REPO + "/scripts", TMP + "/broken/scripts", { recursive: true }); symlinkSync(REPO + "/node_modules", TMP + "/broken/node_modules"); for (const f of ["taxonomy.json", "hubs.json", "package.json"]) copyFileSync(REPO + "/" + f, TMP + "/broken/" + f);
   writeFileSync(TMP + "/broken/scripts/threads.mjs", 'export function assignThreads() { throw new Error("boom"); }\n');
   const bk = await go(TMP + "/w3", TMP + "/broken/scripts", "data/feed.json", { generated: "2026-01-01T00:00:00Z", sources: [], items: stale });
   chk("collector: when the clustering code throws, the run still finishes, writes the feed, says so, and no story keeps a 'th' (not even an old one)", bk.feed.items.length === 5 && !bk.feed.items.some(i => "th" in i) && /Story threads skipped: boom/.test(bk.err + bk.log), bk.err.slice(-200));

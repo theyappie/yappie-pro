@@ -186,7 +186,7 @@ async function taxonomy(env, now) {
   const r = await rawFile(env, "taxonomy.json", "site");
   if (!r.ok) throw await ghProblem(env, r, "taxonomy.json");
   let hubs = null; try { const h = await rawFile(env, "hubs.json", "site"); if (h.ok) hubs = await h.json(); } catch { /* no starter hubs: the owner's own hubs still work */ }
-  taxCache = { at: now, X: taxSets(await r.json(), hubs, null, null) }; // (the Calendar and Organizations were removed from the site on 27 Dec 2026; the saved settings for them are kept as they are)
+  taxCache = { at: now, X: taxSets(await r.json(), hubs, null) };
   return taxCache.X;
 }
 

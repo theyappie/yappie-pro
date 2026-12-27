@@ -1,7 +1,7 @@
 // Tests of the new names (sources, events, issues, sections), the Organizations tab and the Numbers tab in scripts/admin.mjs. usage: node admin_names_test.mjs <repo>
 import { readFileSync } from "node:fs";
 const REPO = process.argv[2], A = await import(REPO + "/scripts/admin.mjs"), rd = f => JSON.parse(readFileSync(REPO + "/" + f, "utf8"));
-const TAX = rd("taxonomy.json"), HUBS = rd("hubs.json"), ORGS = rd("orgs.json"), X = A.taxSets(TAX, HUBS, null, ORGS);
+const TAX = rd("taxonomy.json"), HUBS = rd("hubs.json"), X = A.taxSets(TAX, HUBS, null);
 const ok = [], chk = (n, c, x = "") => { console.log(c ? "PASS" : "FAIL", n, c ? "" : String(x).slice(0, 500)); ok.push(!!c); };
 const NOW = Date.parse("2026-11-01T12:00:00Z"), ctx = { X, now: NOW }, go = (s, op, args) => A.applyOp(s, op, args, ctx);
 const thr = (f, m) => { try { f(); return false; } catch (e) { return e instanceof A.AdminError && (!m || m.test(e.message)); } };
@@ -53,37 +53,12 @@ chk("kinds: a section cannot be removed, only renamed; a name in use is refused"
 chk("kinds: renaming a section does not stop News categories from being removed (their sources go to a News category)", (() => { const q = go(r.state, "newsKinds", { builtin: { ...r.state.settings.builtin.kinds, news: { off: true, to: "community" } } }); return q.state.settings.builtin.kinds.news.off === true && q.state.settings.builtin.kinds.bill.label === "Federal bills"; })());
 chk("kinds: the name of a custom News category cannot be a renamed section's name", thr(() => go(r.state, "newsKinds", { list: [{ label: "Federal bills" }] }), /There is already a category|too close/));
 
-// ---------------- organizations
-const so = ORGS.orgs[0], so2 = ORGS.orgs[1];
-const newOrg = { n: "Test Community Center", u: "https://tcc.example.org", sc: "local", hq: "Tulsa, OK", ty: "Direct Services", fd: "1999", st: ["OK", "ZZ"], c: ["KR", "NOPE"], is: ["EDUCATION"], src: ["TCC News", "TCC News"] };
-r = go(E0, "orgs", { own: [newOrg] });
-const mine = r.state.settings.orgs.own[0];
-chk("orgs: an organization is added with a name-based id, a checked shape, and unknown tags dropped", mine.id === "test-community-center" && mine.ty === "direct services" && JSON.stringify(mine.st) === '["OK"]' && JSON.stringify(mine.c) === '["KR"]' && JSON.stringify(mine.src) === '["TCC News"]' && mine.ab === "" && mine.fd === "1999" && r.summary === "Added the organization “Test Community Center”", JSON.stringify(mine) + r.summary);
-{ const m = A.mergeOrgs(ORGS, r.state.settings.orgs);
-  chk("orgs: the merged list has the starter ones in their order and the new one at the end, in the shape the site reads", m.orgs.length === ORGS.orgs.length + 1 && m.orgs[0].id === so.id && m.orgs.at(-1).id === mine.id && typeof m.orgs.at(-1).ab === "string" && /^https:\/\//.test(m.orgs.at(-1).u) && m.note === ORGS.note); }
-chk("orgs: a website without https, a missing name, an unknown place, a bad year and a duplicate name are refused", thr(() => go(E0, "orgs", { own: [{ ...newOrg, u: "http://x.example" }] }), /https/) && thr(() => go(E0, "orgs", { own: [{ ...newOrg, n: "  " }] }), /needs a name/) && thr(() => go(E0, "orgs", { own: [{ ...newOrg, sc: "galaxy" }] }), /Choose where/) && thr(() => go(E0, "orgs", { own: [{ ...newOrg, fd: "91" }] }), /four digits/) && thr(() => go(E0, "orgs", { own: [{ ...newOrg, n: so.n.toUpperCase() }] }), /There is already an organization/) && thr(() => go(E0, "orgs", { own: [newOrg, { ...newOrg, u: "https://other.example.org" }] }), /There is already an organization/));
-chk("orgs: nothing changed is refused", thr(() => go(r.state, "orgs", { own: r.state.settings.orgs.own }), /Nothing to change/));
-{ const q = go(E0, "orgs", { edit: { [so.id]: { ...so, n: "A New Name", hq: "Reno, NV", is: ["HEALTH"] } } }), e = q.state.settings.orgs.edit[so.id];
-  chk("orgs: changing a starter organization saves only the fields that differ", JSON.stringify(Object.keys(e).sort()) === '["hq","is","n"]' && e.n === "A New Name" && q.summary === "Changed the organization “A New Name”", JSON.stringify(e) + q.summary);
-  const m = A.mergeOrgs(ORGS, q.state.settings.orgs);
-  chk("orgs: the merged list shows the change, and the id stays the same", m.orgs[0].id === so.id && m.orgs[0].n === "A New Name" && m.orgs[0].hq === "Reno, NV" && m.orgs[0].u === so.u);
-  chk("orgs: putting the starter values back removes the change", Object.keys(go(q.state, "orgs", { edit: { [so.id]: so } }).state.settings.orgs.edit).length === 0);
-  chk("orgs: a name another organization has is refused after a rename too", thr(() => go(E0, "orgs", { edit: { [so.id]: { ...so, n: so2.n } } }), /There is already an organization/));
-  chk("orgs: an unknown starter id is refused", thr(() => go(E0, "orgs", { edit: { nope: { ...so } } }), /Unknown organization/)); }
-{ const q = go(E0, "orgs", { off: [so.id, "nope", so.id] });
-  chk("orgs: a starter organization is hidden (once; unknown ids are ignored), shown again, and says so", JSON.stringify(q.state.settings.orgs.off) === JSON.stringify([so.id]) && q.summary === `Hid the organization “${so.n}”` && A.mergeOrgs(ORGS, q.state.settings.orgs).orgs.length === ORGS.orgs.length - 1 && go(q.state, "orgs", { off: [] }).summary === `Showed the organization “${so.n}”`, q.summary);
-  const w = go(r.state, "orgs", { own: [] });
-  chk("orgs: an organization you added is removed", w.summary === "Removed the organization “Test Community Center”" && w.state.settings.orgs.own.length === 0 && !A.orgsChanged(w.state.settings.orgs)); }
-chk("orgs: renaming an added organization keeps its id; two with the same name get different ids", (() => { const q = go(r.state, "orgs", { own: [{ ...mine, n: "Test Community Centre" }] }); return q.state.settings.orgs.own[0].id === mine.id && q.state.settings.orgs.own[0].n === "Test Community Centre"; })());
-chk("orgs: an id that collides with a starter id is made different", (() => { const q = go(E0, "orgs", { own: [{ ...newOrg, id: so.id }] }); return q.state.settings.orgs.own[0].id !== so.id && /^[a-z0-9-]+$/.test(q.state.settings.orgs.own[0].id); })());
-chk("orgs: the whole state survives a round trip through JSON", (() => { const s = go(go(r.state, "orgs", { edit: { [so.id]: { ...so, n: "Zed" } } }).state, "orgs", { off: [so2.id] }).state, back = A.normalizeState(JSON.parse(JSON.stringify(s))); return JSON.stringify(back.settings.orgs) === JSON.stringify(s.settings.orgs) && back.settings.orgs.own.length === 1; })());
-chk("orgs: unreadable saved entries are dropped, not fatal", (() => { const s = A.normalizeState({ settings: { orgs: { own: [{ n: "x" }, 5, { id: "ok-one", n: "Fine", u: "https://fine.example" }], edit: { "a b": { n: "x" }, good: { u: "http://no" }, good2: { n: "Two" } }, off: [1, "ok-id"] } } }); return s.settings.orgs.own.length === 1 && s.settings.orgs.own[0].id === "ok-one" && Object.keys(s.settings.orgs.edit).join() === "good2" && s.settings.orgs.off.join() === "ok-id"; })());
-
 // ---------------- sizes, state
-chk("limits: too many organizations or figures of your own are refused", thr(() => go(E0, "orgs", { own: Array.from({ length: A.LIMITS.orgs + 1 }, (_, i) => ({ ...newOrg, n: "Org " + i })) }), /at most/));
-chk("an empty settings object has the new parts, and an old saved state without them still reads", (() => { const s = A.normalizeState({ settings: { approval: { mode: "off" } } }).settings; return s.names.sources.length === 0 && s.orgs.own.length === 0 && !("numbers" in s); })());
+chk("an empty settings object has the new parts, and an old saved state without them still reads", (() => { const s = A.normalizeState({ settings: { approval: { mode: "off" } } }).settings; return s.names.sources.length === 0 && !("orgs" in s) && !("numbers" in s); })());
 
-chk("numbers removed: a state saved with figures still reads and the figures are left out", (() => { const s = A.normalizeState({ settings: { numbers: { own: [{ id: "pop-x", v: "1", t: "t", y: "2024", cat: "pop", s: "census" }], off: ["a"], cats: { pop: "People" } }, orgs: { off: [ORGS.orgs[0].id] } } }); return !("numbers" in s.settings) && s.settings.orgs.off.length === 1; })());
+chk("numbers removed: a state saved with figures still reads and the figures are left out", (() => { const s = A.normalizeState({ settings: { numbers: { own: [{ id: "pop-x", v: "1", t: "t", y: "2024", cat: "pop", s: "census" }], off: ["a"], cats: { pop: "People" } } } }); return !("numbers" in s.settings); })());
 chk("numbers removed: the old dashboard's \"numbers\" change is refused, not applied", (() => { try { go(E0, "numbers", { off: ["x"] }); return false; } catch (e) { return true; } })());
+chk("organizations removed: a state saved with organizations still reads and they are left out", (() => { const s = A.normalizeState({ settings: { orgs: { own: [{ id: "x", n: "X", u: "https://x.example" }], edit: {}, off: [] } } }).settings; return !("orgs" in s); })());
+chk("organizations removed: the old dashboard's \"orgs\" change is refused, not applied", (() => { try { go(E0, "orgs", { off: ["x"] }); return false; } catch (e) { return true; } })());
 console.log(ok.every(Boolean) ? "ALL PASS" : "SOME FAILED");
 

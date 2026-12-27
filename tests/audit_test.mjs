@@ -21,10 +21,10 @@ let caseNo = 0;
 async function go(name, cfg, routes, o = {}) {
   const d = join(TMP, o.dir ?? `${++caseNo}-${name}`); mkdirSync(join(d, "data"), { recursive: true });
   writeFileSync(join(d, "cfg.json"), JSON.stringify({ ...BASE, ...cfg })); writeFileSync(join(d, "routes.json"), JSON.stringify(routes));
-  for (const f of ["nohubs.json"]) writeFileSync(join(d, f), '{"hubs":[]}'); writeFileSync(join(d, "noorgs.json"), '{"orgs":[]}');
+  for (const f of ["nohubs.json"]) writeFileSync(join(d, f), '{"hubs":[]}');
   if (o.feed !== undefined) writeFileSync(join(d, "data/feed.json"), typeof o.feed === "string" ? o.feed : JSON.stringify(o.feed));
   if (o.admin) writeFileSync(join(d, "data/admin.json"), JSON.stringify(o.admin));
-  const env = { ...process.env, SOURCES: join(d, "cfg.json"), OUT: join(d, "data/feed.json"), STUB_ROUTES: join(d, "routes.json"), HUBS: join(d, "nohubs.json"), ORGS: join(d, "noorgs.json"), ADMIN_DIR: "", API_DATA_GOV_KEY: "", CONGRESS_API_KEY: "", OPENSTATES_API_KEY: "", HOST_GAP_MS: "0", ...(o.env ?? {}) }; // no pause between requests to one site, except in the case that tests the pause
+  const env = { ...process.env, SOURCES: join(d, "cfg.json"), OUT: join(d, "data/feed.json"), STUB_ROUTES: join(d, "routes.json"), HUBS: join(d, "nohubs.json"), ADMIN_DIR: "", API_DATA_GOV_KEY: "", CONGRESS_API_KEY: "", OPENSTATES_API_KEY: "", HOST_GAP_MS: "0", ...(o.env ?? {}) }; // no pause between requests to one site, except in the case that tests the pause
   const t0 = Date.now(); let code = 0, out = "";
   try { const r = await run("node", ["--import", STUB, join(REPO, "scripts/fetch.mjs")], { env, timeout: o.timeout ?? 120000, maxBuffer: 64e6 }); out = r.stdout + r.stderr; } catch (e) { code = e.code ?? 1; out = (e.stdout ?? "") + (e.stderr ?? "") + (e.killed ? "\nKILLED (timeout)" : ""); }
   let feed = null, raw = ""; try { raw = readFileSync(join(d, "data/feed.json"), "utf8"); feed = JSON.parse(raw); } catch { /* none or unreadable */ }

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <!-- The content of the next tag is written by scripts/pages.sh (run it after every change to this file): the page's own scripts, by fingerprint, are the only scripts the browser will run. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7lQepSoHZ58YFcb7ybZj5DAt1gM57mUJXEg9S8JS/cY=' 'sha256-SHPb1LuaUdLAKaq0KH4nGnuYsTLgWnKmJij9JCGWReY=' 'sha256-9Rjp/xuIbDIi4ZddMX9YvPtuflbeAYDhX7X1oyn6L40=' 'sha256-XZrBlYd75/3e0WVIGeDujpgME4YB69ZOefXhe3NTQ8w='; style-src 'unsafe-inline' https://use.typekit.net https://p.typekit.net; font-src https://use.typekit.net; img-src 'self' data: https:; connect-src 'self' https://theyappie.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7lQepSoHZ58YFcb7ybZj5DAt1gM57mUJXEg9S8JS/cY=' 'sha256-SHPb1LuaUdLAKaq0KH4nGnuYsTLgWnKmJij9JCGWReY=' 'sha256-9Rjp/xuIbDIi4ZddMX9YvPtuflbeAYDhX7X1oyn6L40=' 'sha256-jh9en+0rkIwcYvjyFwfzKdIGdOBI5BcqcSuVhKJVLnU='; style-src 'unsafe-inline' https://use.typekit.net https://p.typekit.net; font-src https://use.typekit.net; img-src 'self' data: https:; connect-src 'self' https://theyappie.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#111525"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Issues | The Yappie Pro</title>
 <meta name="description" content="One page per issue: the stories, policy items and statements about each, and which groups have weighed in.">
@@ -677,7 +677,6 @@ const dayFmt=(s,o)=>ymd(s).toLocaleDateString(undefined,o||{weekday:"short",mont
 
 document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[data-ehub]");if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();closeSheet(()=>{try{history.pushState(null,"",a.getAttribute("href"))}catch(x){location.href=a.getAttribute("href");return}route();window.scrollTo(0,0)})});
 
-/* orgs.json: the list with the owner's changes from the admin dashboard is published in data/; without changes only the starter list at the top level exists */
 
 /* ---- Story timeline (/thread?th=…): one story across outlets, from the "th" id the collector gives stories that two or more outlets reported ---- */
 let _tid="",_th2="",_thx=null;const THID=/^[0-9a-f]{7}$/;

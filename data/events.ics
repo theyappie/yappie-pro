@@ -4,21 +4,6 @@ PRODID:-//The Yappie Pro//Events and funding//EN
 CALSCALE:GREGORIAN
 X-WR-CALNAME:The Yappie Pro: events and funding deadlines
 BEGIN:VEVENT
-UID:f4ab5b0454ab@pro.theyappie.com
-DTSTAMP:20261227T190000Z
-DTSTART:20261227T190000Z
-DTEND:20261227T210000Z
-SUMMARY:Tuna Cutting Show
-DESCRIPTION:Event or webinar. From Potluck Asian America. Our free annual 
- Tuna Cutting Show is back at Japan Village! Watch our chef break down a w
- hole tuna LIVE . Get an up-close look at the different cuts of tuna and l
- earn more about this Japanese culinary tradition. Don’t miss this excit
- ing live demonstration! After the show\, stick around to enjoy…
-LOCATION:Japan Village\, 934 3rd Avenue\, Brooklyn\, NY\, 11232
-URL:https://potluckasianamerica.org/event/tuna-cut-show/
-CATEGORIES:Event or webinar
-END:VEVENT
-BEGIN:VEVENT
 UID:g0e7ea991d81@pro.theyappie.com
 DTSTAMP:20261228T000000Z
 DTSTART;VALUE=DATE:20261228
@@ -29,89 +14,6 @@ DESCRIPTION:Funding or fellowship deadline (Federal grant). From DOT-FMCSA
  2026-10-29\, posted.
 URL:https://www.grants.gov/search-results-detail/364171
 CATEGORIES:Funding or fellowship deadline
-END:VEVENT
-BEGIN:VEVENT
-UID:f84f7af6cf13@pro.theyappie.com
-DTSTAMP:20261228T230000Z
-DTSTART:20261228T230000Z
-DTEND:20261229T000000Z
-SUMMARY:Chinese Folk Dance Master Class with Red Silk Dancers
-DESCRIPTION:Event or webinar. From Potluck Asian America. We are delighted
-  to partner with Red Silk Dancers to present another Chinese Folk Dance M
- aster Class led by Associate Professor Pik-yim Yu\, an award-winning chor
- eographer\, educator\, and researcher from Hong Kong. Join us for a speci
- al opportunity to explore the beauty\, artistry\, and rich cultural…
-LOCATION:Abrons Arts Center\, 466 Grand Street\, New York\, NY\, 10002\, U
- nited States
-URL:https://potluckasianamerica.org/event/chinese-folk-dance-master-class-
- with-red-silk-dancers/
-CATEGORIES:Event or webinar
-END:VEVENT
-BEGIN:VEVENT
-UID:f36461634ce7@pro.theyappie.com
-DTSTAMP:20261231T000000Z
-DTSTART;VALUE=DATE:20261231
-DTEND;VALUE=DATE:20270101
-SUMMARY:New Years Eve Party at Indochine
-DESCRIPTION:Event or webinar. From Potluck Asian America. Join us for ONE 
- NIGHT IN SAIGON! 🇻🇳🎊🧧 Ring in the new year and celebrate the 
- Vietnamese way\, No passport required!❌✈️ 🎉Dinner Reservation op
- tions and general admission tickets available on Resy! (Link in bio) 💃
-  The evening includes a very special NYE prix fixe menu featuring Lobster
- \, Steak…
-LOCATION:Indochine\, 430 Lafayette St\, New York\, NY\, 10003
-URL:https://potluckasianamerica.org/event/new-years-eve-party-at-indochine
- /
-CATEGORIES:Event or webinar
-END:VEVENT
-BEGIN:VEVENT
-UID:fc3a69490028@pro.theyappie.com
-DTSTAMP:20270101T000000Z
-DTSTART;VALUE=DATE:20270101
-DTEND;VALUE=DATE:20270108
-SUMMARY:Goodbye South\, Goodbye
-DESCRIPTION:Event or webinar. From Potluck Asian America. Arriving midway 
- through Hou Hsiao-hsien’s 1990s run of unassailable masterpieces\, Good
- bye South\, Goodbye is one of his great contemporary films\, and a defini
- tive generational portrait\, following the schemes and plots of a group o
- f small-time gangsters in the age of get-rich-quick late-capitalism…
-LOCATION:Film at Lincoln Center’s Walter Reade Theater\, 165 W. 65th Str
- eet\, New York\, NY\, 10023
-URL:https://potluckasianamerica.org/event/goodbye-south-goodbye/
-CATEGORIES:Event or webinar
-END:VEVENT
-BEGIN:VEVENT
-UID:fc630ef09671@pro.theyappie.com
-DTSTAMP:20270101T030000Z
-DTSTART:20270101T030000Z
-DTEND:20270101T070000Z
-SUMMARY:Mando-Pop vs. Canto-Pop: NYE Countdown Party
-DESCRIPTION:Event or webinar. From Potluck Asian America. MANDO-POP VS. CA
- NTO-POP: NYE COUNTDOWN PARTY Ring in 2027 with the music we grew up with.
-  This New Year’s Eve\, we’re taking over two floors of Hue House — 
- Traveler and 929 — and transforming the house into a one-night-only nig
- htclub dedicated to Mando-pop and Canto-pop. Throughout the night\, our
- …
-LOCATION:Hue House\, 56 E 41st St\, New York\, NY
-URL:https://potluckasianamerica.org/event/mando-pop-vs-canto-pop-nye-count
- down-party/
-CATEGORIES:Event or webinar
-END:VEVENT
-BEGIN:VEVENT
-UID:f77ee5fb934b@pro.theyappie.com
-DTSTAMP:20270101T180000Z
-DTSTART:20270101T180000Z
-DTEND:20270101T220000Z
-SUMMARY:Japan Village New Year Celebration
-DESCRIPTION:Event or webinar. From Potluck Asian America. Our annual Japan
- ese New Year Celebration is BACK! 🇯🇵🎍 Ring in 2027 with a taste 
- of Japanese tradition right here in Brooklyn! 🎉 Join us for a day fill
- ed with Japanese cultural experiences\, including mochi pounding\, sake b
- arrel breaking (Kagami Biraki)\, and kimono rentals for women and men…
-LOCATION:Japan Village\, 934 3rd Avenue\, Brooklyn\, NY\, 11232
-URL:https://potluckasianamerica.org/event/japan-village-new-year-celebrati
- on/
-CATEGORIES:Event or webinar
 END:VEVENT
 BEGIN:VEVENT
 UID:ann-saund-takes-seat-2027@pro.theyappie.com
@@ -125,21 +27,6 @@ DESCRIPTION:Anniversary. From HISTORY (A&E Networks). Saund of California\
 URL:https://www.history.com/this-day-in-history/dalip-singh-saund-elected-
  to-congress
 CATEGORIES:Anniversary
-END:VEVENT
-BEGIN:VEVENT
-UID:f69018ecb5fa@pro.theyappie.com
-DTSTAMP:20270103T190000Z
-DTSTART:20270103T190000Z
-DTEND:20270103T210000Z
-SUMMARY:Satan's Slaves w/ Joko Anwar
-DESCRIPTION:Event or webinar. From Potluck Asian America. Satan’s Slaves
-  Joko Anwar\, Indonesia\, 2017\, DCP\, 107 min. In Indonesian with Englis
- h subtitles. Followed by a Q&A with Joko Anwar After their matriarch dies
-  by a mysterious illness\, the members of a rural family begin to experie
- nce surreal and haunting visions. What they discover about a sinister…
-LOCATION:Asia Society\, 725 Park Avenue\, New York\, NY\, 10021
-URL:https://potluckasianamerica.org/event/satans-slaves-w-joko-anwar/
-CATEGORIES:Event or webinar
 END:VEVENT
 BEGIN:VEVENT
 UID:ann-mink-sworn-in-2027@pro.theyappie.com
@@ -181,21 +68,6 @@ URL:https://www.grants.gov/search-results-detail/364231
 CATEGORIES:Funding or fellowship deadline
 END:VEVENT
 BEGIN:VEVENT
-UID:fe66d41fd5c1@pro.theyappie.com
-DTSTAMP:20270107T000000Z
-DTSTART;VALUE=DATE:20270107
-DTEND;VALUE=DATE:20270110
-SUMMARY:Even Cowboys Get the Blues
-DESCRIPTION:Event or webinar. From Potluck Asian America. Even Cowboys Get
-  the Blues By Ankita Sharma Made in collaboration with Danny Archibald an
- d Isa Hussain Thursday\, January 7 at 7 PM Friday\, January 8 at 7 PM Sat
- urday\, January 9 at 2 PM and 7 PM Saddle up! The best Telehealth Therapi
- st in town is taking a Cowboy and his trusty steed on a joyride to…
-LOCATION:The Brick\, 579 Metropolitan Ave\, Brooklyn\, NY\, 11211
-URL:https://potluckasianamerica.org/event/even-cowboys-get-the-blues/
-CATEGORIES:Event or webinar
-END:VEVENT
-BEGIN:VEVENT
 UID:g8adb732bd11@pro.theyappie.com
 DTSTAMP:20270107T000000Z
 DTSTART;VALUE=DATE:20270107
@@ -220,38 +92,6 @@ DESCRIPTION:Funding or fellowship deadline (Federal grant). From HHS-NIH11
  -01-22\, posted.
 URL:https://www.grants.gov/search-results-detail/358373
 CATEGORIES:Funding or fellowship deadline
-END:VEVENT
-BEGIN:VEVENT
-UID:fb38d44bc331@pro.theyappie.com
-DTSTAMP:20270107T223000Z
-DTSTART:20270107T223000Z
-DTEND:20270108T000000Z
-SUMMARY:Teaching Cambodian-American History in the Bronx
-DESCRIPTION:Event or webinar. From Potluck Asian America. Join LHP staff\,
-  Youth Researchers\, and Education Fellows to learn about the history of 
- the Cambodian-American community in NYC! Join Localized History Project s
- taff\, Youth Researchers\, and Education Fellows to learn about the histo
- ry of the Cambodian-American community of the Bronx! At this event…
-LOCATION:Mekong NYC\, 84 West 197th St\, Bronx\, NY
-URL:https://potluckasianamerica.org/event/teaching-cambodian-american-hist
- ory-in-the-bronx/
-CATEGORIES:Event or webinar
-END:VEVENT
-BEGIN:VEVENT
-UID:fa49913c5469@pro.theyappie.com
-DTSTAMP:20270107T233000Z
-DTSTART:20270107T233000Z
-DTEND:20270108T020000Z
-SUMMARY:Your Mother Your Mother Your Mother
-DESCRIPTION:Event or webinar. From Potluck Asian America. Join us for a sp
- ecial screening of the acclaimed film Your Mother Your Mother Your Mother
- featuring filmmaker Bassam Tariq in-person. Your Mother Your Mother Your 
- Mother Bassam Tariq\, USA/UK\, 2026\, 35mm\, 112 min. Followed by a Q&A w
- ith Bassam Tariq moderated by film critic Tomris Laffly. From…
-LOCATION:Asia Society\, 725 Park Avenue\, New York\, NY\, 10021
-URL:https://potluckasianamerica.org/event/your-mother-your-mother-your-mot
- her/
-CATEGORIES:Event or webinar
 END:VEVENT
 BEGIN:VEVENT
 UID:g51c0be8f72c@pro.theyappie.com
@@ -296,21 +136,6 @@ URL:https://www.federalregister.gov/documents/2026/12/10/2026-25089/submis
  sion-for-omb-review-comment-request-proposed-collection-imls-native-hawai
  ian-library-services
 CATEGORIES:Comment deadline
-END:VEVENT
-BEGIN:VEVENT
-UID:f90775df55d7@pro.theyappie.com
-DTSTAMP:20270109T160000Z
-DTSTART:20270109T160000Z
-DTEND:20270109T230000Z
-SUMMARY:Indonesian Food Bazaar
-DESCRIPTION:Event or webinar. From Potluck Asian America. Let’s welcome 
- 2027 with a renewed spirit\, hearts filled with happiness\, positive ener
- gy\, and togetherness! Join us for our first NY Indonesian Food Bazaar of
-  2027! Bring your family and friends\, enjoy authentic Indonesian cuisine
- \, traditional snacks\, refreshing drinks\, and create wonderful…
-LOCATION:NY
-URL:https://potluckasianamerica.org/event/indonesian-food-bazaar/
-CATEGORIES:Event or webinar
 END:VEVENT
 BEGIN:VEVENT
 UID:cmt-9b585772cf75@pro.theyappie.com

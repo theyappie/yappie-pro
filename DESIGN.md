@@ -30,14 +30,14 @@ Rules:
 
 ## 2. Type: the HIG text styles
 
-The fonts stay Tablet Gothic (sans, everything) and Corsario (serif, page and section titles only). The HIG asks for as few typefaces as possible, and two is the limit.
+The fonts stay Tablet Gothic (sans, everything) and Corsario (serif: page and section titles, and the text of The Yappie's own stories in the site's reader, which keeps the look of theyappie.com). The HIG asks for as few typefaces as possible, and two is the limit.
 
 The sizes are the HIG's iOS and iPadOS Dynamic Type styles at the default "Large" setting, written in `rem`. Text therefore grows with the reader's browser text-size setting, the web's equivalent of Dynamic Type.
 
 | Token | px | HIG style | Use |
 |---|---|---|---|
 | `--t-l` | 34 | Large Title | the one title on About and the reader |
-| `--t-1` | 28 | Title 1 | page titles |
+| `--t-1` | 28 | Title 1 | page titles (`--t-2` on phones) |
 | `--t-2` | 22 | Title 2 | section titles (Dashboard sections) |
 | `--t-3` | 20 | Title 3 | panel titles, lead headlines |
 | `--t-b` | 17 | Body / Headline | headlines in lists, reading text |

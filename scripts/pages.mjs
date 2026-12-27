@@ -19,7 +19,9 @@ const html = (() => {
   const m = raw.match(/\nconst TAXO=(\{.*?\});\n/); if (!m) return raw; // the check below stops with a message
   const page = JSON.parse(m[1]), { note, ...rs } = JSON.parse(readFileSync(tf, "utf8")).research ?? {};
   if (!rs.labels || !rs.data) return raw;
-  return raw.replace(m[0], () => `\nconst TAXO=${JSON.stringify({ ...page, rs })};\n`);
+  // and "cp", the community pattern from sources.json: the page uses it to tell research and grants that name AAPI communities from those that do not
+  let cp = page.cp; try { const c = JSON.parse(readFileSync(join(dir, "sources.json"), "utf8")).communityPattern; if (typeof c === "string" && c) { new RegExp(c, "i"); cp = c; } } catch { /* keep the page's copy */ }
+  return raw.replace(m[0], () => `\nconst TAXO=${JSON.stringify({ ...page, rs, ...(cp ? { cp } : {}) })};\n`);
 })();
 // every script the browser runs (a <script type="application/json"> block is data, not a script)
 const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].filter(m => !/\btype\s*=\s*["']?application\/(?:ld\+)?json/i.test(m[1]));
